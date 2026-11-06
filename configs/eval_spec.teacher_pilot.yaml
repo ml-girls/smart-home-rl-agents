@@ -1,0 +1,39 @@
+schema: simuhome-eval-spec-v1
+
+# Teacher pilot: big model (Fireworks gpt-oss-120b) runs ReAct on 5 generated training
+# episodes. Successful trajectories become SFT data (paper: 204 GPT-5.1 successes).
+
+run:
+  id: teacher_pilot_gptoss120b
+  output_root: experiments
+
+episode:
+  dir: data/train/pilot_qt4-1_feasible_fw/episodes
+  qt: qt4-1
+  case: feasible
+  seed: "1001-1005"
+
+strategy:
+  name: react
+  timeout: 120
+  temperature: 0.0
+  max_steps: 20
+
+orchestration:
+  max_workers: 5
+  simulator_start_timeout: 60
+  simulator_start_retries: 1
+  evaluation_retries: 1
+  allow_partial_start: true
+
+api:
+  base: https://api.fireworks.ai/inference/v1
+  key: env:FIREWORKS_API_KEY
+
+judge:
+  model: accounts/fireworks/models/gpt-oss-120b
+  api_base: https://api.fireworks.ai/inference/v1
+  api_key: env:FIREWORKS_API_KEY
+
+models:
+  - model: accounts/fireworks/models/gpt-oss-120b

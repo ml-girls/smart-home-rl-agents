@@ -1,0 +1,35 @@
+schema: simuhome-gen-spec-v1
+
+run:
+  id: train_qt4-1_feasible_seed_1001_1300
+  output_root: data/train
+
+episode:
+  qt: qt4-1
+  case: feasible
+  seed: "1001-1300"
+  base_date: "2025-08-23"
+  home:
+    room_count: 5
+    devices_per_room:
+      min: 4
+      max: 7
+    environment:
+      temperature_c:  # Temperature in Celsius (allowed: 18.0-36.0)
+        min: 22
+        max: 32
+      humidity_pct:  # Humidity in percent (allowed: 15.0-85.0)
+        min: 35
+        max: 65
+      illuminance_lux:  # Illuminance in lux (allowed: 10.0-3000.0)
+        min: 100
+        max: 1500
+      pm10_ugm3:  # PM10 in ug/m3 (allowed: 5.0-120.0)
+        min: 20
+        max: 100
+
+llm:
+  model: accounts/fireworks/models/gpt-oss-120b
+  api_base: https://api.fireworks.ai/inference/v1
+  api_key: env:FIREWORKS_API_KEY
+  temperature: 1  # gpt-oss-120b via Fireworks (paper used gpt-5-mini)
