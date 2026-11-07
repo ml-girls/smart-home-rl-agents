@@ -9,3 +9,7 @@ experiments/
 checkpoints/
 *.safetensors
 wandb/
+data/
+adapters*/
+*.jsonl
+*.log
