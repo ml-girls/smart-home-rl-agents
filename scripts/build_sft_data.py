@@ -54,21 +54,27 @@ def main() -> None:
     args = ap.parse_args()
 
     episodes = {p.name: p for d in args.episodes for p in Path(d).glob("*.json")}
-    n_ok = n_total = 0
+    n_ok = n_total = n_mismatch = 0
     rows = []
     for f in (p for d in args.runs for p in Path(d).rglob("*_seed_*.json")):
         result = json.loads(f.read_text())
         if "evaluation_result" not in result or f.name not in episodes:
             continue
+        episode = json.loads(episodes[f.name].read_text())
+        # Filenames repeat across episode sets (e.g. benchmark vs train seeds), so check content too.
+        if result.get("query") != episode["query"]:
+            n_mismatch += 1
+            continue
         n_total += 1
         if result["evaluation_result"].get("score") != 1:
             continue
-        ex = examples(result, json.loads(episodes[f.name].read_text()))
+        ex = examples(result, episode)
         n_ok += bool(ex)
         rows += ex
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
-    print(f"{n_ok}/{n_total} successful trajectories -> {len(rows)} examples -> {args.out}")
+    print(f"{n_ok}/{n_total} successful trajectories -> {len(rows)} examples -> {args.out}"
+          f" ({n_mismatch} results skipped: query differs from same-named episode)")
 
 
 if __name__ == "__main__":
