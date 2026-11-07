@@ -1,0 +1,171 @@
+Teacher/eval robustness: per-request timeouts and no SDK retry multiplication (openai_provider), resume reruns score -1 infra failures only, opt-in SIMUHOME_ERROR_DETAIL (simulator error detail in tool errors) and SIMUHOME_TEACHER_HINT (argument-probe hint for schedule_workflow, teacher data collection only). Apply after 02, from the SimuHome-main root with patch -p1.
+
+--- a/src/agents/providers/openai_provider.py
++++ b/src/agents/providers/openai_provider.py
+@@ -8,6 +8,7 @@
+ 
+ _openai_module = importlib.import_module("openai")
+ APIStatusError = _openai_module.APIStatusError
++APITimeoutError = _openai_module.APITimeoutError
+ OpenAI = _openai_module.OpenAI
+ 
+ from src.agents.providers.base import (
+@@ -103,10 +104,17 @@
+             "OPENROUTER_ENABLE_RESPONSE_HEALING", True
+         )
+ 
++        # Never wait forever on one call: local servers (Ollama) can take minutes per step.
++        if timeout is None:
++            is_local = any(h in resolved_base for h in ("127.0.0.1", "localhost"))
++            timeout = float(os.getenv("LLM_REQUEST_TIMEOUT", 300 if is_local else 120))
++        self.max_timeout_retries = int(os.getenv("LLM_TIMEOUT_RETRIES", "2"))
++        # max_retries=0: the loop in generate() owns retries (SDK default 2 multiplied them).
+         self._client = OpenAI(
+             api_key=resolved_key,
+             base_url=resolved_base,
+             timeout=timeout,
++            max_retries=0,
+         )
+ 
+     def generate(
+@@ -135,6 +143,7 @@
+ 
+         last_error: BaseException | None = None
+         retries = 0
++        timeouts = 0
+         max_attempts = self.max_retries + 1
+ 
+         while retries < max_attempts:
+@@ -175,6 +184,10 @@
+                     raise NonRetryableLLMError(
+                         f"LLM context window exceeded: {message}"
+                     ) from e
++                if isinstance(e, APITimeoutError):
++                    timeouts += 1
++                    if timeouts > self.max_timeout_retries:
++                        break
+ 
+                 retries += 1
+                 if retries >= max_attempts:
+--- a/src/clients/smarthome_client.py
++++ b/src/clients/smarthome_client.py
+@@ -15,6 +15,19 @@
+     return resolved[:-1] if resolved.endswith("/") else resolved
+ 
+ 
++def _raise_for_status(r: requests.Response) -> None:
++    # Opt-in: surface the simulator's error detail (e.g. "Expected parameters: [...]")
++    # instead of the bare "400 Client Error" text. Off by default to keep benchmark runs unchanged.
++    if r.status_code >= 400 and os.getenv("SIMUHOME_ERROR_DETAIL"):
++        try:
++            detail = r.json().get("detail")
++        except ValueError:
++            detail = None
++        if detail:
++            raise requests.HTTPError(f"{r.status_code} {detail}", response=r)
++    r.raise_for_status()
++
++
+ class SmartHomeClient:
+     def __init__(self, base_url: Optional[str] = None, timeout: float = 10.0):
+         resolved_base = resolve_simulator_base_url(base_url)
+@@ -147,7 +160,7 @@
+         r = requests.get(
+             f"{self.base_url}{path}", params=params or {}, timeout=self.timeout
+         )
+-        r.raise_for_status()
++        _raise_for_status(r)
+         return r.json()
+ 
+     def post(self, path: str, json: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+@@ -156,14 +169,14 @@
+         r = requests.post(
+             f"{self.base_url}{path}", json=json or {}, timeout=self.timeout
+         )
+-        r.raise_for_status()
++        _raise_for_status(r)
+         return r.json()
+ 
+     def delete(self, path: str) -> Dict[str, Any]:
+         if not path.startswith("/"):
+             path = "/" + path
+         r = requests.delete(f"{self.base_url}{path}", timeout=self.timeout)
+-        r.raise_for_status()
++        _raise_for_status(r)
+         return r.json()
+ 
+     def schedule_workflow(
+--- a/prompts/agents/react.py
++++ b/prompts/agents/react.py
+@@ -86,4 +86,12 @@
+ - Output exactly ONE JSON object per response.
+ - action_input must be a JSON-formatted string.
+ - End with 'finish' when fully resolved, based on tool observations.
+-"""
+\ No newline at end of file
++"""
++
++# Opt-in addendum for teacher data collection only (SIMUHOME_TEACHER_HINT=1).
++# Pair with SIMUHOME_ERROR_DETAIL=1 so the probe error text reaches the agent.
++TEACHER_HINT = """
++[SCHEDULED COMMAND ARGUMENTS]
++schedule_workflow does not validate step arguments: a step with a wrong argument name is accepted now and fails silently at the scheduled time. Command argument names in this home can differ from the names in cluster documentation.
++Before scheduling an execute_command step, look up its exact argument names: call execute_command on the same device_id, endpoint_id, cluster_id and command_id with args {"_probe": 0}. This does not change the device; the error lists "Expected parameters". Use exactly those names, with values in the units the names imply, in the scheduled step.
++"""
+--- a/src/agents/strategies/react_agent.py
++++ b/src/agents/strategies/react_agent.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import json
++import os
+ import time
+ from dataclasses import dataclass
+ from typing import Any, Callable, Dict, List, Optional, Sequence
+@@ -23,7 +24,7 @@
+     run_tool,
+ )
+ from src.agents.types import ChatMessage
+-from prompts.agents.react import SYSTEM_PROMPT, USER_PROMPT
++from prompts.agents.react import SYSTEM_PROMPT, TEACHER_HINT, USER_PROMPT
+ 
+ 
+ @dataclass(slots=True)
+@@ -346,6 +347,8 @@
+         self._workflow_poll_counts = {}
+ 
+         system_content = SYSTEM_PROMPT.format(tools=render_tool_markdown_table())
++        if os.getenv("SIMUHOME_TEACHER_HINT"):
++            system_content += TEACHER_HINT
+         user_content = USER_PROMPT.format(
+             user_query=user_query,
+             user_location=user_location or "None",
+--- a/src/cli/episode_evaluator.py
++++ b/src/cli/episode_evaluator.py
+@@ -146,10 +146,7 @@
+     if not isinstance(evaluation_result, dict):
+         return False
+ 
+-    error_type = evaluation_result.get("error_type")
+-    if isinstance(error_type, str) and error_type.strip():
+-        return False
+-
++    # Infra failures are score -1 (rerun on resume); score-0 model failures stay done.
+     score = evaluation_result.get("score")
+     if not isinstance(score, (int, float)):
+         return False
+--- a/src/cli/parallel_model_evaluation.py
++++ b/src/cli/parallel_model_evaluation.py
+@@ -1150,10 +1150,8 @@
+         safe_name = get_safe_model_name(model["model"])
+         status_entry = model_status.get(safe_name)
+         if isinstance(status_entry, dict):
+-            status = str(status_entry.get("status", "pending"))
+-            if status == "success":
+-                continue
+-
++            # Skip only when every episode has a non-error result, so resume
++            # retries infra failures (score -1) even after a "successful" run.
+             progress = status_entry.get("episode_progress")
+             if isinstance(progress, dict):
+                 total = progress.get("total")

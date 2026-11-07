@@ -1,0 +1,36 @@
+get_cluster_doc: with SIMUHOME_EMBED=ollama, embed with local nomic-embed-text via Ollama and use a separate index (data/vector_db/matter_index_nomic) instead of OpenAI embeddings, which returned 401 without an OpenAI key. Apply from the SimuHome-main root with patch -p1.
+
+--- a/src/agents/tools.py
++++ b/src/agents/tools.py
+@@ -41,13 +41,20 @@
+         raise ValueError("Docs directory does not exist")
+ 
+ 
++def _embeddings():
++    # SIMUHOME_EMBED=ollama -> free local nomic-embed-text via Ollama's OpenAI-compatible API
++    if os.getenv("SIMUHOME_EMBED") == "ollama":
++        return OpenAIEmbeddings(model="nomic-embed-text", base_url=os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434/v1"), api_key="ollama", check_embedding_ctx_length=False, chunk_size=32)
++    return OpenAIEmbeddings()
++
++
+ def load_faiss():
+-    index_path = project_root / "data" / "vector_db" / "matter_index"
++    index_path = project_root / "data" / "vector_db" / ("matter_index_nomic" if os.getenv("SIMUHOME_EMBED") == "ollama" else "matter_index")
+     faiss_file = index_path / "index.faiss"
+     pkl_file = index_path / "index.pkl"
+ 
+     if faiss_file.exists() and pkl_file.exists():
+-        embeddings = OpenAIEmbeddings()
++        embeddings = _embeddings()
+         db = FAISS.load_local(
+             str(index_path), embeddings, allow_dangerous_deserialization=True
+         )
+@@ -59,7 +66,7 @@
+             chunk_size=1000, chunk_overlap=200
+         )
+         split_docs = text_splitter.split_documents(docs)
+-        embeddings = OpenAIEmbeddings()
++        embeddings = _embeddings()
+         db = FAISS.from_documents(split_docs, embeddings)
+         index_path.mkdir(parents=True, exist_ok=True)
+         db.save_local(str(index_path))

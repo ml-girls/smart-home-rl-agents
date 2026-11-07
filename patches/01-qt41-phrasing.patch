@@ -1,0 +1,57 @@
+QT4-1 feasible generator: phrase 'N minutes after the previous <device> action' per device (matching how gold chains timings) and group each device's actions, so queries are unambiguous. Apply from the SimuHome-main root with patch -p1.
+
+--- a/prompts/qt4_1/feasible/generation.py
++++ b/prompts/qt4_1/feasible/generation.py
+@@ -7,7 +7,8 @@
+ - The minute values in the timing phrases MUST be preserved exactly as provided
+ - Natural phrasing variations are acceptable (e.g., 'in X minutes', 'X minutes from now', 'at X minutes from now')
+ - NEVER use ambiguous terms: 'later', 'after that', 'in a while', 'soon', 'next', 'roughly', 'like', 'about', 'approximately'
+-- For non-first actions, you MUST express timing relative to the previous action (e.g. 'X minutes after the previous action'). NEVER say 'X minutes from now' for subsequent actions.
++- Use 'X minutes from now' only where the provided timing says 'from now'. Where it says 'X minutes after the previous <device> action', express it relative to that SAME device's previous action and mention it right after that device's earlier action (e.g. 'switch the light on 10 minutes from now and 12 minutes after switching it on dim it to 30%'). Never chain one device's timing onto a different device's action.
++- Mention the actions in exactly the listed order.
+ 
+ CONTENT RULES:
+ - Include exact device names and room locations as provided
+--- a/src/pipelines/episode_generation/qt4_1/feasible_prompt_builder.py
++++ b/src/pipelines/episode_generation/qt4_1/feasible_prompt_builder.py
+@@ -18,14 +18,15 @@
+ })
+ 
+ def _format_timing_naturally(
+-    reference_minutes: int, relation: str, offset_minutes: int
++    reference_minutes: int, relation: str, offset_minutes: int, device_name: str = ""
+ ) -> str:
+     
+     if reference_minutes == 0:
+         return f"{offset_minutes} minutes from now"
+     else:
+         if relation == "after":
+-            return f"{offset_minutes} minutes after the previous action"
++            # Gold chains to the previous action on the SAME device, not the globally previous one.
++            return f"{offset_minutes} minutes after the previous {device_name} action".replace("  ", " ")
+         elif relation == "before":
+             return (
+                 f"{offset_minutes} minutes before {reference_minutes} minutes from now"
+@@ -37,6 +38,13 @@
+ def build_qt4_1_feasible_messages(payload: Dict[str, Any]) -> List[Message]:
+     user_location = format_room_name(payload.get("user_location", ""))
+     goals = payload.get("eval", {}).get("goals", [])
++    # Group each device's actions together (devices in order of first action) so
++    # "after the previous action" reads unambiguously as the same device's previous action.
++    first = {}
++    for g in goals:
++        for t in g.get("targets", []):
++            first.setdefault(t.get("device_id"), len(first))
++    goals = sorted(goals, key=lambda g: first.get((g.get("targets") or [{}])[0].get("device_id"), 0))
+ 
+     device_actions = ""
+ 
+@@ -67,7 +75,7 @@
+             offset_minutes = when.get("offset_minutes", 0)
+ 
+             natural_timing = _format_timing_naturally(
+-                reference_minutes, relation, offset_minutes
++                reference_minutes, relation, offset_minutes, f"{room_name} {device_name}"
+             )
+ 
+             device_actions += DEVICE_ACTION_LINE.format(
