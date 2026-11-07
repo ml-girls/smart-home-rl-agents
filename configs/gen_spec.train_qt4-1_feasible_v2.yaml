@@ -1,13 +1,13 @@
 schema: simuhome-gen-spec-v1
 
 run:
-  id: train_qt4-1_feasible_seed_1001_1300
+  id: train_qt4-1_feasible_v2_seed_2001_2400
   output_root: data/train
 
 episode:
   qt: qt4-1
   case: feasible
-  seed: "1001-1300"
+  seed: "2001-2400"
   base_date: "2025-08-23"
   home:
     room_count: 5

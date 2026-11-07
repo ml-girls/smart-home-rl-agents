@@ -1,0 +1,41 @@
+schema: simuhome-eval-spec-v1
+
+# Zero-shot ReAct baseline, local Ollama models, all feasible episodes of one QT split.
+# Feasible qt4 episodes are scored by simulator state, so the judge is never called;
+# it points at local Ollama only so no OpenAI key is needed.
+
+run:
+  id: baseline_ollama_qt4-1_feasible
+  output_root: experiments
+
+episode:
+  dir: data/benchmark
+  qt: qt4-1
+  case: feasible
+  seed: "1-500"
+
+strategy:
+  name: react
+  timeout: 300
+  temperature: 0.0
+  max_steps: 20
+
+orchestration:
+  max_workers: 1
+  simulator_start_timeout: 60
+  simulator_start_retries: 1
+  evaluation_retries: 1
+  allow_partial_start: true
+
+api:
+  base: http://127.0.0.1:11434/v1
+  key: null
+
+judge:
+  model: qwen3-4b-16k
+  api_base: http://127.0.0.1:11434/v1
+  api_key: null
+
+models:
+  - model: qwen3-4b-16k
+  - model: llama3.2-3b-16k

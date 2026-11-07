@@ -1,17 +1,17 @@
 schema: simuhome-eval-spec-v1
 
-# Teacher pilot: big model (Fireworks gpt-oss-120b) runs ReAct on 5 generated training
+# Teacher run: deepseek-v4p1-flash on all 300 QT4-1 feasible training episodes (approved ~$9).
 # episodes. Successful trajectories become SFT data (paper: 204 GPT-5.1 successes).
 
 run:
-  id: teacher_pilot_gptoss120b
+  id: teacher_v2_deepseek_qt4-1_feasible
   output_root: experiments
 
 episode:
-  dir: data/train/pilot_qt4-1_feasible_fw/episodes
+  dir: data/train/train_qt4-1_feasible_v2_clean/episodes
   qt: qt4-1
   case: feasible
-  seed: "1001-1005"
+  seed: "2001-2349"
 
 strategy:
   name: react
@@ -20,7 +20,7 @@ strategy:
   max_steps: 20
 
 orchestration:
-  max_workers: 5
+  max_workers: 1
   simulator_start_timeout: 60
   simulator_start_retries: 1
   evaluation_retries: 1
@@ -36,4 +36,4 @@ judge:
   api_key: env:FIREWORKS_API_KEY
 
 models:
-  - model: accounts/fireworks/models/gpt-oss-120b
+  - model: accounts/fireworks/models/deepseek-v4p1-flash
