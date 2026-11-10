@@ -20,6 +20,19 @@ project_root = root_dir.parent  # repo root
 load_dotenv()
 
 
+def _make_embeddings() -> OpenAIEmbeddings:
+    # EMBEDDING_* env vars switch to any OpenAI-compatible embeddings endpoint.
+    base = os.getenv("EMBEDDING_API_BASE")
+    if not base:
+        return OpenAIEmbeddings()
+    return OpenAIEmbeddings(
+        model=os.environ["EMBEDDING_MODEL"],
+        base_url=base,
+        api_key=os.environ["EMBEDDING_API_KEY"],
+        check_embedding_ctx_length=False,
+    )
+
+
 def load_docs():
     docs_path = project_root / "docs" / "clusters"
     docs = []
@@ -42,12 +55,14 @@ def load_docs():
 
 
 def load_faiss():
-    index_path = project_root / "data" / "vector_db" / "matter_index"
+    # Custom embeddings have a different dimension, so they get their own index.
+    index_name = "matter_index_custom" if os.getenv("EMBEDDING_API_BASE") else "matter_index"
+    index_path = project_root / "data" / "vector_db" / index_name
     faiss_file = index_path / "index.faiss"
     pkl_file = index_path / "index.pkl"
 
     if faiss_file.exists() and pkl_file.exists():
-        embeddings = OpenAIEmbeddings()
+        embeddings = _make_embeddings()
         db = FAISS.load_local(
             str(index_path), embeddings, allow_dangerous_deserialization=True
         )
@@ -59,7 +74,7 @@ def load_faiss():
             chunk_size=1000, chunk_overlap=200
         )
         split_docs = text_splitter.split_documents(docs)
-        embeddings = OpenAIEmbeddings()
+        embeddings = _make_embeddings()
         db = FAISS.from_documents(split_docs, embeddings)
         index_path.mkdir(parents=True, exist_ok=True)
         db.save_local(str(index_path))
