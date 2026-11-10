@@ -1,9 +1,5 @@
 #!/bin/bash
-export PATH=$HOME/.local/bin:$PATH
-cd ~/SimuHome; set -a; . ./.env; set +a
-for strat in react hi_agent; do for case in feasible infeasible; do
-  id=base_${strat}_qt4-1_${case}
-  specs/make_spec.sh $id $strat $case qwen3-1.7b
-  uv run simuhome eval-start --spec specs/$id.yaml > ~/logs/$id.log 2>&1
-done; done
+cd ~/SimuHome
+for strat in react hi_agent; do for case in feasible infeasible; do for sh in 1 2 3 4 5; do echo "$strat $case $sh"; done; done; done \
+  | xargs -P 5 -L 1 specs/run_shard.sh
 echo ALLDONE > ~/logs/baselines.done

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from typing import Any, Dict, List, Optional
 
 from src.clients.smarthome_client import SmartHomeClient
@@ -124,7 +125,12 @@ def _build_checkpoints(at_tick: int, tolerance_ticks: int) -> List[int]:
 
     start_tick = max(0, at_tick - tolerance_ticks)
     end_tick = at_tick + tolerance_ticks
-    return list(range(start_tick, end_tick + 1))
+    # EVAL_CHECKPOINT_STRIDE>1 is for fast RL rollout rewards only; official eval keeps stride 1.
+    stride = max(1, int(os.getenv("EVAL_CHECKPOINT_STRIDE", "1")))
+    ticks = list(range(start_tick, end_tick + 1, stride))
+    if ticks[-1] != end_tick:
+        ticks.append(end_tick)
+    return ticks
 
 
 def _resolve_monotonic_cursor_tick(

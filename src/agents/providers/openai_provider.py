@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import os
 import time
 import importlib
@@ -118,9 +119,16 @@ class OpenAIChatProvider(LLMProvider):
         kwargs: Dict[str, Any] = {
             "model": self.model,
             "temperature": self.temperature,
-            "seed": self.seed,
+            "seed": int(os.getenv("LLM_SEED", self.seed)),
             "messages": oa_msgs,
         }
+        # Env knobs for rollout sampling, reasoning-model token budgets, and call tracing.
+        if os.getenv("LLM_MAX_TOKENS"):
+            kwargs["max_tokens"] = int(os.environ["LLM_MAX_TOKENS"])
+        if os.getenv("LLM_REASONING_EFFORT"):
+            kwargs["reasoning_effort"] = os.environ["LLM_REASONING_EFFORT"]
+        if os.getenv("LLM_TEMPERATURE"):
+            kwargs["temperature"] = float(os.environ["LLM_TEMPERATURE"])
         if response_format:
             kwargs["response_format"] = response_format
 
@@ -143,6 +151,10 @@ class OpenAIChatProvider(LLMProvider):
                 content = resp.choices[0].message.content
                 if not content:
                     raise EmptyLLMResponseError("LLM response content was empty")
+                trace_file = os.getenv("LLM_TRACE_FILE")
+                if trace_file:
+                    with open(trace_file, "a") as fh:
+                        fh.write(json.dumps({"messages": oa_msgs, "response": content}) + "\n")
                 return content
             except EmptyLLMResponseError as e:
                 raise
