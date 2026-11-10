@@ -41,3 +41,15 @@ SFT score=-1 episodes are all "explicit finish action is required" (20 steps wit
 Held-out (50 eps): mean reward 0.265 -> 0.119, exact 2% -> 0%. Train reward by 10-step window:
 0.253, 0.199, 0.206, 0.325, 0.169, 0.126; groups with non-zero variance fell from 20/20 to 5/20
 (policy collapsed to tied, mostly zero-reward outputs). No KL penalty; lr/LoRA scale likely too high.
+
+### Toy GRPO run 2 (2026-11-09, lr 2e-6, beta 0.04 k3 KL, 60 steps, G=6, 2 prompts/step)
+- Held-out (50) mean R: .265 -> .285 (step 20) -> .325 (step 40, best adapter) -> .314 (final). Exact: 2% -> 6%.
+- Groups with reward variance: 18/20 first 10 steps -> 14/20 last 10 (run 1: 20/20 -> 5/20). Train reward .232 -> .309.
+- Out: sft/v2/grpo_toy2_qwen3-4b/{metrics.jsonl,adapters.safetensors,adapters_best.safetensors}
+
+### Toy GRPO runs 3-4 (2026-11-10 overnight, sft/overnight3.sh; same seed/prompts/held-out as run 2)
+| Run | lr | beta | Steps | Held-out R (evals) | Exact | Variance groups first10 -> last10 |
+|---|---|---|---|---|---|---|
+| 3 | 5e-6 | 0.04 | 100 | .265 -> .232 (25) -> .284 (50) -> .292 (75) -> .269 | 2% -> 4% | 16/20 -> 15/20 |
+| 4 | 2e-6 | 0 | 60 | .265 -> .291 (20) -> .298 (40) -> .304 | 2% -> 2% | 18/20 -> 15/20 |
+Takeaway: lr is what fixed run 1's collapse (run 4 stable without KL). KL at 2e-6 adds little (.314 vs .304, within noise on 50 tasks). 5e-6 noisy, no net gain.
