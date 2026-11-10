@@ -10,7 +10,7 @@ Can RL feedback from the simulator fix failures that SFT cannot, for small (1-2B
 - **Scoring:** feasible is programmatic (required calls + device-state asserts at goal ticks). Infeasible uses a 3-judge panel (`gpt-oss-120b` via Fireworks, not the paper's judge).
 - **Train data:** 298 generated qt4-1 feasible episodes (seeds 1001-1300, disjoint from the benchmark).
 - **SFT data:** ReAct traces from a teacher (gpt-oss-120b), 5 sampling passes, kept only if the episode passed and every response was valid. v1 = 50 episodes (passes C-D-E), v2 = 122 records / 66 unique episodes (all passes). Teacher pass rate is only 9-13%.
-- **GRPO:** 8 rollouts per episode at T=1.0 on 48 episodes, advantage = (r - mean) / std per episode, one episode-level advantage applied to every assistant turn, LoRA (r=32), no KL term.
+- **GRPO-style update (not full GRPO):** 8 rollouts per episode at T=1.0 on 48 episodes; GRPO's group-normalised advantage (r - mean) / std per episode, applied to every assistant turn of the rollout. The update itself is plain REINFORCE on mean token log-prob (LoRA r=32): no PPO ratio/clipping, no KL term, and 80 minibatch steps on one batch of rollouts, so it drifts off-policy. Variants: `NEG_SCALE` damps negative advantages; RFT trains on successes only.
 - **GRPO reward:** 1 if the episode passes; otherwise 0.3 x fraction of goals met, minus 0.1 for a format error; -0.2 if the agent stalls (never calls `finish`) or overflows the context; simulator errors are dropped.
 
 ## Results (success rate, seeds 1-50, one run each)
@@ -19,9 +19,9 @@ Can RL feedback from the simulator fix failures that SFT cannot, for small (1-2B
 | Base Qwen3-1.7B | 0/50 (0%) | 0/50 | 0/50 | 0/50 |
 | SFT v1 (50 teacher episodes, 4 epochs) | **11/50 (22.0%)** | 0/50 | not run | not run |
 | SFT-more (v2, 122 records, 3 epochs) | pending | pending | not run | not run |
-| GRPO v1 from SFT (buggy reward, 2 updates) | 0/50 (collapsed) | 0/50 | not run | not run |
-| GRPO v2 from SFT (fixed reward, 1 update) | pending | pending | not run | not run |
-| GRPO only (from base) | not run | not run | not run | not run |
+| GRPO-style v1 from SFT (buggy reward, 2 updates) | 0/50 (collapsed) | 0/50 | not run | not run |
+| GRPO-style v2 from SFT (fixed reward, 1 update) | pending | pending | not run | not run |
+| GRPO-style only (from base) | not run | not run | not run | not run |
 
 Base failures (ReAct feasible): 29 format errors, 11 goals not met, 10 simulator/context errors. SFT removes most format errors; 39 of 50 still miss timing or parameters (71 of 151 goals met).
 SFT does not help infeasible because it only saw feasible traces.

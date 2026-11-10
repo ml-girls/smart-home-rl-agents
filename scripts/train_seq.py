@@ -1,6 +1,6 @@
 """Multi-turn LoRA training, loss on all post-task assistant turns, weighted by 'adv' (SFT: adv=1; RL: group advantage).
 usage: train_seq.py data.jsonl out_dir epochs lr [base_model] [init_adapter]"""
-import json, random, sys, torch
+import json, os, random, sys, torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import LoraConfig, get_peft_model, PeftModel
 
@@ -8,6 +8,7 @@ data_path, out_dir, epochs, LR = sys.argv[1], sys.argv[2], int(sys.argv[3]), flo
 base = sys.argv[5] if len(sys.argv) > 5 else "Qwen/Qwen3-1.7B"
 init = sys.argv[6] if len(sys.argv) > 6 else None
 MAXLEN, ACC = 14000, 4
+NEG = float(os.getenv("NEG_SCALE", "1.0"))  # <1 damps negative-advantage updates (collapse guard)
 MARK = "This is your actual task"
 tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-1.7B")
 THINK = "<think>\n\n</think>\n\n"
@@ -49,7 +50,7 @@ for ep in range(epochs):
         h = inner.model(input_ids=x).last_hidden_state[0, :-1][m[1:]]
         tgt = x[0, 1:][m[1:]]
         logp = -torch.nn.functional.cross_entropy(inner.lm_head(h).float(), tgt, reduction="none")
-        loss = -adv * logp.mean()
+        loss = -(adv if adv > 0 else NEG * adv) * logp.mean()
         (loss / ACC).backward(); run.append(-logp.mean().item())
         if (i + 1) % ACC == 0 or i == len(data) - 1:
             for g in opt.param_groups: g["lr"] = LR * max(0.1, 1 - step / total)
