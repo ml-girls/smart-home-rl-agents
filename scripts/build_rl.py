@@ -20,7 +20,10 @@ def reward(er):
     if er.get("score") == 1: return 1.0
     tot = er.get("total_goals") or 0
     r = 0.3 * (er.get("satisfied_goals", 0) / tot) if tot else 0.0
-    return r - (0.1 if er.get("error_type") == "Model Output Format Error" else 0.0)
+    r -= 0.1 if er.get("error_type") == "Model Output Format Error" else 0.0
+    if os.getenv("SHAPE_REQ") and er.get("required_actions"):  # small credit for the required discovery calls (RL-from-base ablation)
+        ra = er["required_actions"]; r += 0.1 * sum(1 for a in ra if a.get("invoked")) / len(ra)
+    return r
 
 groups = collections.defaultdict(list)
 for pat in trace_glob.split(","):

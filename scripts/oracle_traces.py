@@ -20,20 +20,40 @@ def describe(step):
         return "%s %s%s" % (c, dev, (" (" + extra + ")") if extra else "")
     return "set %s %s to %s" % (a["attribute_id"], dev, a["value"])
 
-def make_plan(ep):
+import random
+
+DISCOVER = ["I should first look at which rooms exist before touching any device.", "Let me list the rooms so I only use ids that really exist.",
+            "First I confirm the rooms in this home.", "I need the room ids before I can look up devices."]
+ROOM = ["Check the devices in the {room} to get the exact device ids.", "Now I list the devices in the {room} to find the right ids.",
+        "Looking up the {room} devices so I can use real device ids.", "I need the device ids in the {room}."]
+STRUCT = ["Before scheduling, let me look at the structure of {dev} to see which commands it supports.", "I will check what clusters and commands {dev} offers.",
+          "To be sure I use a valid command, I inspect {dev} first."]
+SCHED = ["The current time is {now}. {m} minutes from now is {st}. I schedule one workflow at that absolute time: {txt}.",
+         "Now is {now}; adding {m} minutes gives {st}. Scheduling at {st}: {txt}.",
+         "Start time = {now} + {m} min = {st}. The workflow does: {txt}.",
+         "Using the current time {now} as reference, {m} minutes later is {st}, so I schedule: {txt}."]
+FIN = ["All requested actions are scheduled with absolute times computed from the current time.", "Every request is now queued as a workflow at its computed time.",
+       "Everything the user asked for is scheduled, so I can finish."]
+
+def make_plan(ep, rng=None):
+    rng = rng or random.Random(0)
     base = datetime.strptime(ep["initial_home_config"]["base_time"], F); plan = []
-    plan.append(("The task refers to rooms and devices, so I first confirm which rooms exist before using any device id.", "get_rooms", {}))
+    if rng.random() < 0.8: plan.append((rng.choice(DISCOVER), "get_rooms", {}))
     for r in ep["eval"]["required_actions"]:
         room = r["params"]["room_id"]
-        plan.append(("Check the devices in %s to get the exact device ids." % room.replace("_", " "), "get_room_devices", {"room_id": room}))
-    goals = sorted(ep["eval"]["goals"], key=lambda g: g["when"]["at_minutes"]); done = []
+        plan.append((rng.choice(ROOM).format(room=room.replace("_", " ")), "get_room_devices", {"room_id": room}))
+    goals = list(ep["eval"]["goals"])
+    if rng.random() < 0.7: goals = sorted(goals, key=lambda g: g["when"]["at_minutes"])
+    targets = [t["device_id"] for g in goals for t in g["targets"]]
+    if targets and rng.random() < 0.4:
+        dev = rng.choice(targets); plan.append((rng.choice(STRUCT).format(dev=dev.replace("_", " ")), "get_device_structure", {"device_id": dev}))
+    done = []
     for g in goals:
         m = g["when"]["at_minutes"]; st = (base + timedelta(minutes=m)).strftime(F); steps = build_steps(g)
-        txt = "; ".join(describe(s) for s in steps)
-        plan.append(("The current time is %s. %s minutes from now is %s. I schedule one workflow at that absolute time: %s." % (ep["initial_home_config"]["base_time"], m, st, txt),
-                     "schedule_workflow", {"start_time": st, "steps": steps}))
+        txt = "; ".join(describe(x) for x in steps)
+        plan.append((rng.choice(SCHED).format(now=ep["initial_home_config"]["base_time"], m=m, st=st, txt=txt), "schedule_workflow", {"start_time": st, "steps": steps}))
         done.append("%s at %s" % (txt, st))
-    plan.append(("All requested actions are scheduled with the absolute times computed from the current time.", "finish", {"answer": "I scheduled: " + " | ".join(done) + "."}))
+    plan.append((rng.choice(FIN), "finish", {"answer": "I scheduled: " + " | ".join(done) + "."}))
     return plan
 
 class ScriptedLLM(LLMProvider):
@@ -61,7 +81,7 @@ for seed in range(lo, hi + 1):
     if not os.path.exists(fp): continue
     ep = json.load(open(fp)); n += 1
     try:
-        out = run_single_config(cfg_path=fp, base_url=base_url, timeout=30, max_steps=20, agent_strategy="react", main_llm=ScriptedLLM(make_plan(ep), trace_file), judge_llms=[])
+        out = run_single_config(cfg_path=fp, base_url=base_url, timeout=30, max_steps=20, agent_strategy="react", main_llm=ScriptedLLM(make_plan(ep, random.Random(seed)), trace_file), judge_llms=[])
         json.dump(out, open("%s/qt4-1_feasible_seed_%d.json" % (out_dir, seed), "w")); ok += out["evaluation_result"].get("score") == 1
     except Exception as e:
         print("seed", seed, "error", repr(e)[:160], flush=True)

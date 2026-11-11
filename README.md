@@ -1,5 +1,7 @@
 # SimuHome: RL from Simulator Feedback (qt4-1)
 
+Phase 1 (Qwen3-1.7B, teacher traces) is below; **Phase 2 (Qwen3-4B, expert traces, QT4-1/2/3) is at the end.** The LaTeX report is in `report/`.
+
 ## Question
 Can RL feedback from the simulator improve small (1-2B) agents on **qt4-1** (multi-step timed scheduling) beyond what SFT gives?
 
@@ -23,9 +25,7 @@ Can RL feedback from the simulator improve small (1-2B) agents on **qt4-1** (mul
 | SFT (50 teacher episodes) | **11/50 (22.0%)** | 71/151 | 0/50 |
 | SFT + GRPO-style (damped negatives) | 10/50 (20.0%) | 68/138 | 0/50 |
 | SFT + RFT (successes only) | 8/50 (16.0%) | 61/134 | 0/50 |
-| SFT-more (122 teacher records) | running | - | - |
-| SFT on expert traces (298 train episodes, all device types) | next | - | - |
-| Expert-SFT + GRPO-style | next | - | - |
+| SFT-more (122 teacher records) | not finished (1.7B stopped) | - | - |
 
 HiAgent base: 0/50 feasible, 0/50 infeasible; HiAgent was not trained. Infeasible stays at 0 because training only used feasible episodes.
 With 50 episodes per cell, 8-11 successes are statistically indistinguishable (22% has roughly a 12-36% interval).
@@ -43,3 +43,24 @@ Goal success by device type for the SFT model: on/off light 19/23, air purifier 
 - Rollouts and expert replays use `EVAL_CHECKPOINT_STRIDE=50` (stricter scoring, never looser); reported benchmark numbers use stride 1.
 - The expert traces are programmatic demonstrations, not LLM output. SFT episodes and GRPO rollouts share the 298 train seeds; the benchmark seeds are never used for training.
 - Scripts: `specs/run_policy.sh`, `scripts/build_sft.py`, `scripts/build_rl.py`, `scripts/train_seq.py`, `scripts/oracle.py`, `scripts/oracle_traces.py`, `scripts/summarize.py`. Secrets live in `.env` (git-ignored); cluster-doc embeddings use Fireworks `qwen3-embedding-8b`.
+
+## Phase 2: Qwen3-4B on QT4-1/2/3 (expert-trace SFT, GRPO with clipping and KL)
+**Setup.** Qwen3-4B (thinking off, bf16, vLLM), ReAct, greedy, 1024-token cap per step, 50 benchmark episodes per split (missing or infrastructure-failed episodes count as failures). Training uses QT4-1 only; QT4-2/3 are held-out. Metrics: S (score = 1), St (S and every goal's nearest scheduled workflow within 60 s of gold) and mean reward R (Eq. 1; no timing term for QT4-2/3).
+
+**Steps.**
+1. **Baseline.** Zero-shot: 0, 2 and 0 successes. 102 of 150 episodes end in a model-output format error.
+2. **SFT.** 398 verified expert episodes (programmatic recipes per device type, replayed through the real ReAct agent with paraphrased thoughts, optional exploratory calls and shuffled goal order). LoRA r=32, 1 epoch, lr 1.5e-4, final NLL 0.014.
+3. **GRPO.** From the SFT model: 4 iterations of 24 fresh QT4-1 episodes x 8 rollouts at T=1, Eq. 1 reward, group-normalised advantages, PPO clipping (0.2 / 0.28), KL (k3, beta 0.02) to the SFT reference, token-level loss, +-0.5 credit on `schedule_workflow` turns, dev-based checkpoint selection (40 held-out episodes; iteration 1 won).
+
+| Model | QT4-1 S / St / R | QT4-2 S / St / R | QT4-3 S / St / R |
+|---|---|---|---|
+| Qwen3-4B ReAct | 0 / 0 / .035 | 2 / 0 / .092 | 0 / 0 / .023 |
+| Qwen3-4B SFT | **41** / 37 / 1.296 | 31 / 0 / .988 | 0 / 0 / .233 |
+| Qwen3-4B SFT + GRPO | **41** / 35 / 1.294 | 32 / 0 / 1.031 | 0 / 0 / .233 |
+
+**Reading the results.**
+- SFT on expert traces is a large gain on the training task (41/50, 95% CI about 69-90%).
+- GRPO is a tie with SFT (within noise); mean KL to the reference was 7e-4 and the clip fraction below 0.2%, so the policy barely moved. Training rollout success rose from 64% to 80% but greedy dev success stayed at 34-35 of 40.
+- QT4-2 successes are mostly the evaluator loophole: the model applies the QT4-1 template ("N minutes from now") to "20 minutes after the dishwasher finishes", schedules at the wrong time (St = 0) and persistent goals still pass when fired early. QT4-3 is 0.
+- Why RL did not help: the SFT policy is near the ceiling on its training task, and the missing skill on QT4-2/3 (reading a running device's remaining time) never shows up in rollouts, so there is nothing for GRPO to reinforce.
+- Llama-3.2-3B was skipped. Earlier 1.7B notes above are kept for history.

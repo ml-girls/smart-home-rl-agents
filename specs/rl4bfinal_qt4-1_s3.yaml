@@ -1,0 +1,31 @@
+schema: simuhome-eval-spec-v1
+run:
+  id: rl4bfinal_qt4-1_s3
+  output_root: experiments
+episode:
+  dir: data/benchmark
+  qt: qt4-1
+  case: feasible
+  seed: "21,22,23,24,25,26,27,28,29,30"
+strategy:
+  name: react
+  timeout: 180
+  temperature: 0.0
+  max_steps: 20
+orchestration:
+  max_workers: 2
+  simulator_start_timeout: 240
+  simulator_start_retries: 3
+  evaluation_retries: 1
+  allow_partial_start: true
+api:
+  base: http://127.0.0.1:8001/v1
+  key: null
+judge:
+  model: accounts/fireworks/models/gpt-oss-120b
+  api_base: https://api.fireworks.ai/inference/v1
+  api_key: env:FIREWORKS_API_KEY
+models:
+  - model: rl4bfinal
+    api_base: http://127.0.0.1:8001/v1
+    api_key: null

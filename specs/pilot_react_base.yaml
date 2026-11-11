@@ -14,8 +14,8 @@ strategy:
   max_steps: 20
 orchestration:
   max_workers: 2
-  simulator_start_timeout: 60
-  simulator_start_retries: 1
+  simulator_start_timeout: 240
+  simulator_start_retries: 3
   evaluation_retries: 1
   allow_partial_start: true
 api:

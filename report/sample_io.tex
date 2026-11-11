@@ -1,0 +1,27 @@
+\begin{figure}[t]
+\centering\scriptsize
+\textbf{Query} (QT4-1 seed 1, now = 2025-08-23 11:36:54): Quick heads up, I'm rinsing off and trying not to step into a glare. Set dimmer light 1 in the living room to power on at level 30 at 13 minutes from now, and 8 minutes after the previous action drop it to level 20 while keeping it powered on. Also turn on light 1 in the utility room at 29 minutes from now so the laundry area is lit when I check the dryer.\\[3pt]
+\begin{minipage}[t]{0.98\linewidth}\textbf{Qwen3-4B, ReAct} --- score 0, goals -/-\begin{verbatim}
+
+\end{verbatim}\end{minipage}
+\begin{minipage}[t]{0.98\linewidth}\textbf{Qwen3-4B, SFT} --- score 1, goals 3/3\begin{verbatim}
+get_rooms
+get_room_devices {"room_id": "living_room"}
+get_room_devices {"room_id": "utility_room"}
+schedule_workflow @11:49:54: dimmable_light_1.On; dimmable_light_1.MoveToLevel
+schedule_workflow @11:57:54: dimmable_light_1.On; dimmable_light_1.MoveToLevel
+schedule_workflow @11:55:54: off_light_1.On
+finish {"answer": "I scheduled: On living room dimmable l
+\end{verbatim}\end{minipage}
+\begin{minipage}[t]{0.98\linewidth}\textbf{Qwen3-4B, SFT + GRPO} --- score 1, goals 3/3\begin{verbatim}
+get_rooms
+get_room_devices {"room_id": "living_room"}
+get_room_devices {"room_id": "utility_room"}
+schedule_workflow @11:49:54: dimmable_light_1.On; dimmable_light_1.MoveToLevel
+schedule_workflow @11:57:54: dimmable_light_1.On; dimmable_light_1.MoveToLevel
+schedule_workflow @11:55:54: off_light_1.On
+finish {"answer": "I scheduled: On living room dimmable l
+\end{verbatim}\end{minipage}
+\caption{Sample input and agent trajectories on one held-out QT4-1 episode.}
+\label{fig:sample}
+\end{figure}
