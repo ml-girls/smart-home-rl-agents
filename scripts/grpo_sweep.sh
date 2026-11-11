@@ -1,9 +1,10 @@
 #!/bin/zsh
-# Overnight 2026-11-10: toy GRPO sweep. run3 = faster lr with KL; run4 = run2 lr without KL (KL ablation).
+# Toy GRPO sweep (ran overnight 2026-11-10). Usage: scripts/grpo_sweep.sh  (override P=project dir, EP=episodes dir).
+# run3 = faster lr with KL; run4 = run2 lr without KL (KL ablation).
 set -u
 P="${P:-$(cd "$(dirname "$0")/../.." && pwd)}"  # project root (repo checked out inside it)
 PY="$P/sft/.venv/bin/python"
-EP="$(cat "$P/sft/v2/EPISODES_DIR")"
+EP="${EP:-$P/SimuHome-main/data/train/train_qt4-1_feasible_v2_clean/episodes}"
 log() { echo "=== $1 $(date)"; }
 run() { n=$1; shift
   log "GRPO $n start"

@@ -19,6 +19,30 @@ Models under test: Qwen3-4B-Instruct and Llama-3.2-3B (local, 4-bit via Ollama /
 | `configs/` | SimuHome eval/generation specs and Ollama Modelfiles |
 | `scripts/` | Data pipeline (validate, sharded teacher runs, SFT data) and the Mac job queues |
 | `rl/` | Partial-credit reward and the toy single-turn GRPO |
+| `results/` | Result tables (`baseline_summary.md`), baseline failure audit, per-run toy GRPO metrics (`grpo_toy/`) |
+
+New to the repo? Start with [REPRODUCE.md](REPRODUCE.md), a one-page guide to rerunning our baselines, SFT model and toy GRPO.
+
+## Results so far (midway, Nov 2026)
+
+QT4 feasible benchmark, 50 episodes per split. Cells: successes / strict successes (every scheduled start within ~1 min of gold) / mean partial-credit reward. Full tables in [results/baseline_summary.md](results/baseline_summary.md).
+
+| Model | QT4-1 | QT4-2 (transfer) | QT4-3 (transfer) |
+|---|---|---|---|
+| Llama-3.2-3B, zero-shot ReAct | 0 / 0 / .087 | 1 / – / .096 | 0 / 0 / .094 |
+| Qwen3-4B, zero-shot ReAct | 0 / 0 / .074 | 0 / 0 / .106 | 0 / 0 / .166 |
+| Qwen3-4B + SFT (LoRA) | 3 / 3 / .300 | 10 / 5 / .409 | 0 / 0 / .193 |
+
+Strict success matters because SimuHome's evaluator checks device state only in a ±30 s window at the gold time, so a persistent goal ("turn the light on") also passes when it fires early.
+
+Toy single-turn GRPO (Qwen3-4B, predict action start times; 50 held-out tasks, start R = .265, exact 2%):
+
+| Run | lr | KL β | Steps | Held-out R | Exact | Outcome |
+|---|---|---|---|---|---|---|
+| 1 | 2e-5 | 0 | 60 | .119 | 0% | Collapsed (groups with reward variance 20/20 → 5/20) |
+| 2 | 2e-6 | 0.04 | 60 | **.314** | **6%** | Stable, best |
+| 3 | 5e-6 | 0.04 | 100 | .269 | 4% | Stable but noisy |
+| 4 | 2e-6 | 0 | 60 | .304 | 2% | Stable: the learning rate, not KL, fixed the collapse |
 
 ## Setup
 
@@ -74,8 +98,10 @@ All commands run from `SimuHome-main/` (`C=../smart-home-rl-agents`), with `SIMU
 | 4 | Build SFT data | `uv run python $C/scripts/build_sft_data.py --runs experiments/teacher_v2_deepseek_qt4-1_feasible_shard* --episodes data/train/train_qt4-1_feasible_v2_clean/episodes --out ../sft/v2/all.jsonl` | Successful trajectories only; one example per assistant turn with the exact inference-time prompt |
 | 5 | Prep SFT splits | `../sft/.venv/bin/python $C/scripts/prep_sft.py ../sft/v2/all.jsonl ../sft/v2/data --max-tokens 7168` | ~10% of trajectories held out; old observations shortened to fit the cap (16 GB Mac) |
 | 6 | SFT (LoRA) | `../sft/.venv/bin/python -m mlx_lm lora --model mlx-community/Qwen3-4B-Instruct-2507-4bit --train --data ../sft/v2/data --mask-prompt --max-seq-length 7168 --grad-checkpoint ...` | Full flags in `scripts/gpu_queue.sh`. Stop Ollama models first (Metal OOM otherwise) |
-| 7 | Toy GRPO | `../sft/.venv/bin/python $C/rl/toy_grpo.py --episodes data/train/train_qt4-1_feasible_v2_clean/episodes --out ../sft/v2/grpo_toy_qwen3-4b` | Single-turn start-time prediction, MLX + LoRA; sanity check before multi-turn RL |
-| 8 | Reward for any run | `uv run python $C/rl/reward.py experiments/<run_id> --episodes data/benchmark` | Partial credit: success, required actions, valid calls, goal states, schedule timing |
+| 7 | Export SFT adapter to Ollama | `$C/scripts/export_sft_gguf.sh ../sft/v2/adapters_qwen3-4b ../sft/v2 <llama.cpp checkout>`, then `ollama create qwen3-4b-sft-16k -f <Modelfile next to the .gguf>` | Fuse → GGUF bf16 → Q4_K_M → patched chat template. Needs ~18 GB free disk. Copy `configs/ollama/Modelfile.qwen3-4b-sft-16k` next to the `.gguf` (its `FROM` is relative) |
+| 8 | Evaluate SFT | `uv run simuhome eval-start --spec $C/configs/eval_spec.sft_v2_qwen_qt4-{1,2,3}_feasible.yaml` | Same harness as the Qwen v2 baseline; only the model differs |
+| 9 | Toy GRPO | `../sft/.venv/bin/python $C/rl/toy_grpo.py --episodes data/train/train_qt4-1_feasible_v2_clean/episodes --out ../sft/v2/grpo_toy2_qwen3-4b --lr 2e-6 --beta 0.04 --eval-every 20` | Single-turn start-time prediction, MLX + LoRA, ~2 min/step on an M4. `scripts/grpo_sweep.sh` runs the lr/KL sweep (runs 3–4) |
+| 10 | Reward for any run | `uv run python $C/rl/reward.py experiments/<run_id> --episodes data/benchmark` | Partial credit: success, required actions, valid calls, goal states, schedule timing |
 
 Baselines: `uv run simuhome eval-start --spec $C/configs/eval_spec.baseline_v2_<...>.yaml` (zero-shot ReAct, temperature 0, ≤20 steps, simulator scoring). Aggregate with `uv run simuhome aggregate-all --dir experiments/<run_id>`.
 
@@ -87,6 +113,8 @@ Baselines: `uv run simuhome eval-start --spec $C/configs/eval_spec.baseline_v2_<
 |---|---|
 | `eval_spec.baseline_qt4-{1,2,3}_feasible.yaml` | Original zero-shot baselines (results reported in the midway report; run before the fixes below) |
 | `eval_spec.baseline_v2_*.yaml` | Baselines on the fixed harness: Qwen full reruns (key-order fix), Llama reruns of only the episodes that called the doc tool, QT4-3 both models |
+| `eval_spec.sft_v2_qwen_qt4-{1,2,3}_feasible.yaml` | SFT model (`qwen3-4b-sft-16k` in Ollama) on the same harness as the Qwen v2 baseline |
+| `ollama/Modelfile.*-16k`, `ollama/chat_template_qwen3-4b-sft.jinja` | Serving setup: 16k context, 1024-token cap; the SFT template prefills the empty `<think></think>` block the adapter emits |
 | `eval_spec.teacher_v2.yaml` | Teacher on the validated v2 practice episodes |
 | `eval_spec.smoke_ollama.yaml` | 3-episode smoke test |
 | `gen_spec.train_qt4-1_feasible_v2.yaml`, `gen_spec.train_qt4-1_infeasible.yaml` | Practice episode generation |
@@ -112,3 +140,5 @@ Baselines: `uv run simuhome eval-start --spec $C/configs/eval_spec.baseline_v2_<
 - Practice episodes use our fixed QT4-1 phrasing and are filtered by `validate_qt41.py`; the benchmark itself is unchanged.
 - Teacher data is collected with the opt-in argument-probe hint; evaluation never uses it.
 - Score -1 episodes count as failures (see above).
+- The SFT model is quantized twice (LoRA trained on the MLX 4-bit base, fused and dequantized, re-quantized to Q4_K_M for Ollama) and served with an empty `<think></think>` prefill.
+- We report strict success (all scheduled starts within ~1 min of gold) alongside SimuHome's success, because the evaluator's ±30 s state window lets early-firing persistent goals pass.
