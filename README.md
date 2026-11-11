@@ -1,49 +1,45 @@
 # SimuHome: RL from Simulator Feedback (qt4-1)
 
 ## Question
-Can RL feedback from the simulator fix failures that SFT cannot, for small (1-2B) agents on **qt4-1** (multi-step timed scheduling)?
+Can RL feedback from the simulator improve small (1-2B) agents on **qt4-1** (multi-step timed scheduling) beyond what SFT gives?
 
-## What we run
-- **Model:** Qwen3-1.7B (thinking off), served locally with vLLM on one L4.
-- **Agents:** ReAct (trained and evaluated) and HiAgent (base only so far).
-- **Test set:** qt4-1 feasible and infeasible, benchmark seeds 1-50, greedy decoding, official scoring.
-- **Scoring:** feasible is programmatic (required calls + device-state asserts at goal ticks). Infeasible uses a 3-judge panel (`gpt-oss-120b` via Fireworks, not the paper's judge).
-- **Train data:** 298 generated qt4-1 feasible episodes (seeds 1001-1300, disjoint from the benchmark).
-- **SFT data:** ReAct traces from a teacher (gpt-oss-120b), 5 sampling passes, kept only if the episode passed and every response was valid. v1 = 50 episodes (passes C-D-E), v2 = 122 records / 66 unique episodes (all passes). Teacher pass rate is only 9-13%.
-- **GRPO-style update (not full GRPO):** 8 rollouts per episode at T=1.0 on 48 episodes; GRPO's group-normalised advantage (r - mean) / std per episode, applied to every assistant turn of the rollout. The update itself is plain REINFORCE on mean token log-prob (LoRA r=32): no PPO ratio/clipping, no KL term, and 80 minibatch steps on one batch of rollouts, so it drifts off-policy. Variants: `NEG_SCALE` damps negative advantages; RFT trains on successes only.
-- **GRPO reward:** 1 if the episode passes; otherwise 0.3 x fraction of goals met, minus 0.1 for a format error; -0.2 if the agent stalls (never calls `finish`) or overflows the context; simulator errors are dropped.
+## Setup
+- **Model:** Qwen3-1.7B (thinking off), LoRA, served with vLLM on one L4. **Agent:** ReAct (trained and evaluated); HiAgent base only.
+- **Test:** qt4-1 benchmark seeds 1-50 (feasible and infeasible), greedy decoding, official scoring. Feasible is programmatic; infeasible uses a 3-judge panel (`gpt-oss-120b` via Fireworks, not the paper's judge).
+- **Train:** 298 generated feasible episodes (seeds 1001-1300), disjoint from the benchmark.
 
-## Results (success rate, seeds 1-50, one run each)
-| Condition | ReAct feasible | ReAct infeasible | HiAgent feasible | HiAgent infeasible |
-|---|---|---|---|---|
-| Base Qwen3-1.7B | 0/50 (0%) | 0/50 | 0/50 | 0/50 |
-| SFT v1 (50 teacher episodes, 4 epochs) | **11/50 (22.0%)** | 0/50 | not run | not run |
-| SFT-more (v2, 122 records, 3 epochs) | pending | pending | not run | not run |
-| GRPO-style v1 from SFT (buggy reward, 2 updates) | 0/50 (collapsed) | 0/50 | not run | not run |
-| GRPO-style v2 from SFT (fixed reward, 1 update) | pending | pending | not run | not run |
-| GRPO-style only (from base) | not run | not run | not run | not run |
+## What we did, step by step
+1. **Baselines.** We ran the untrained model with ReAct and HiAgent on all 100 episodes per agent; it scores 0/50 everywhere, mostly from malformed tool-call JSON.
+2. **SFT.** A teacher (gpt-oss-120b) solved 9-13% of train episodes per sampling pass, and we kept only verified successes (50 episodes in v1, 66 in v2). LoRA SFT on those multi-turn traces (loss on assistant turns only) lifts ReAct feasible from 0% to 22%.
+3. **GRPO-style RL on top of SFT.** From the SFT model we sampled 8 rollouts per episode at T=1.0 on 48 train episodes, scored them with the simulator (1 for pass; partial credit for goals met; -0.2 for stalling or context overflow), and used GRPO's group-normalised advantages. The update is plain REINFORCE on mean token log-prob (no PPO clipping, no KL, 87 minibatch steps on one batch), with negative advantages scaled by 0.3; it did not beat SFT.
+4. **RFT.** The same SFT-model rollouts were filtered to successes only and fine-tuned on (2 epochs); it was slightly worse than SFT.
+5. **SFT-more (control).** SFT on all 122 teacher records (3 epochs) to test whether more imitation data beats RL; evaluation is running.
+6. **Diagnosis and expert traces.** Inspecting outputs showed 35 of 39 SFT failures use the right devices but the wrong action: dimmer levels and freezer/refrigerator setpoints are read-only and must be set with `MoveToLevel` / `SetTemperature`, and TVs need `On` then `Play`. A programmatic expert built from these recipes passes all 298 train episodes under the official scorer, so we replay it through the real ReAct agent to get authentic traces covering every device type (SFT on them and RL on top are next).
 
-Base failures (ReAct feasible): 29 format errors, 11 goals not met, 10 simulator/context errors. SFT removes most format errors; 39 of 50 still miss timing or parameters (71 of 151 goals met).
-SFT does not help infeasible because it only saw feasible traces.
+## Results (success rate, ReAct, seeds 1-50, one run each)
+| Condition | Feasible | Goals met | Infeasible |
+|---|---|---|---|
+| Base Qwen3-1.7B | 0/50 (0%) | 1/35 | 0/50 |
+| SFT (50 teacher episodes) | **11/50 (22.0%)** | 71/151 | 0/50 |
+| SFT + GRPO-style (damped negatives) | 10/50 (20.0%) | 68/138 | 0/50 |
+| SFT + RFT (successes only) | 8/50 (16.0%) | 61/134 | 0/50 |
+| SFT-more (122 teacher records) | running | - | - |
+| SFT on expert traces (298 train episodes, all device types) | next | - | - |
+| Expert-SFT + GRPO-style | next | - | - |
 
-## Debugging notes
-1. **GRPO v1 collapsed to 0/50.** The policy loops on lookup tools (`get_workflow_list`, `get_environment_control_rules`) and never schedules or calls `finish`. Cause: `build_rl.py` dropped rollouts that ended with "explicit finish action required" as infrastructure errors, so stalling was never penalised while finishing with wrong goals was. Also lr 5e-5 with negative advantages and no KL is aggressive. Fixed: stall/overflow now reward -0.2, lr 2e-5.
-2. **HiAgent base:** 47/50 feasible and 44/50 infeasible end in "Evaluation Runtime Error". Not investigated yet; could be a harness issue rather than model skill.
-3. **Slow scoring:** failed goals are checked at every tick in a 600-tick window. Rollouts and teacher passes use `EVAL_CHECKPOINT_STRIDE=50` (stricter, never looser); the reported benchmark numbers use stride 1.
-4. **Overlap:** SFT teacher episodes come from the same 298 train seeds that GRPO rollouts use, so train-rollout success is inflated. The benchmark seeds are never used for training.
-5. **Noise:** 50 episodes and one seed per cell; 22% has roughly a 12-36% 95% interval.
+HiAgent base: 0/50 feasible, 0/50 infeasible; HiAgent was not trained. Infeasible stays at 0 because training only used feasible episodes.
+With 50 episodes per cell, 8-11 successes are statistically indistinguishable (22% has roughly a 12-36% interval).
+
+## Why RL did not help yet
+Goal success by device type for the SFT model: on/off light 19/23, air purifier 15/17, dehumidifier 13/18, fan 6/8, window covering 13/24, but **dimmable light 0/18, freezer 0/12, refrigerator 0/10, TV 0/4, heat pump 1/6**. SFT rollouts also had 0% success on those types, and the teacher never solved a freezer or refrigerator episode (0/55), so every rollout group was all-zero and GRPO had no signal to learn from. Other issues: occasional time arithmetic errors (e.g. `12:64:06`) and picking the wrong device (5 of 39 failures).
 
 ## Next steps
-- Finish SFT-more and GRPO v2 evaluation; this is the comparison that answers the research question.
-- Add a KL term or PPO-style clipping, and several GRPO iterations with fresh episodes; compare against SFT-more at equal compute.
-- GRPO from the base model for the "RL only" row (needs shaping reward since base success is 0%).
-- Reward for infeasible cases (explain the conflict) using the judge; or train only on feasible and report separately.
-- Debug HiAgent evaluation errors, then train/evaluate HiAgent.
-- More and cleaner teacher data (best-of-N with a stronger teacher); try Qwen3-4B; repeat with 3 seeds.
+- Evaluate SFT on expert traces, then rerun the GRPO-style update from it, with 16 rollouts per episode, several iterations on fresh episodes, and a KL term or clipping.
+- Evaluate on a larger held-out dev set (about 200 generated episodes) to reduce noise; keep the benchmark for the final test.
+- Add a reward for infeasible cases (explain the conflict); debug HiAgent evaluation errors (47/50 end in "Evaluation Runtime Error"), then train HiAgent.
+- Try Qwen3-4B and 3 seeds.
 
-## Setup notes
-- `uv sync`; evaluation: `uv run simuhome eval-start --spec <spec>.yaml` (starts its own simulator).
-- Scripts: `specs/run_policy.sh` (rollouts/eval), `scripts/build_sft.py`, `scripts/build_rl.py`, `scripts/train_seq.py` (multi-turn LoRA, advantage-weighted), `scripts/grpo_loop.sh`, `scripts/summarize.py`.
-- Secrets in `.env` (git-ignored): `FIREWORKS_API_KEY`, `EMBEDDING_*`. Cluster-doc embeddings use Fireworks `qwen3-embedding-8b` (index in `data/vector_db/matter_index_custom/`).
-- vLLM on the L4 needs `ninja` and `VLLM_USE_FLASHINFER_SAMPLER=0`.
-- Provider env knobs: `LLM_SEED`, `LLM_TEMPERATURE`, `LLM_MAX_TOKENS`, `LLM_REASONING_EFFORT`, `LLM_TRACE_FILE`.
+## Notes
+- Rollouts and expert replays use `EVAL_CHECKPOINT_STRIDE=50` (stricter scoring, never looser); reported benchmark numbers use stride 1.
+- The expert traces are programmatic demonstrations, not LLM output. SFT episodes and GRPO rollouts share the 298 train seeds; the benchmark seeds are never used for training.
+- Scripts: `specs/run_policy.sh`, `scripts/build_sft.py`, `scripts/build_rl.py`, `scripts/train_seq.py`, `scripts/oracle.py`, `scripts/oracle_traces.py`, `scripts/summarize.py`. Secrets live in `.env` (git-ignored); cluster-doc embeddings use Fireworks `qwen3-embedding-8b`.
