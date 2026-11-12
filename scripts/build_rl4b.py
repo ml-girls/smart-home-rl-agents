@@ -4,6 +4,7 @@ import collections, glob, json, os, statistics as st, sys
 from datetime import datetime
 sys.path.insert(0, ".")
 from scripts.metrics import episode_metrics
+QT = os.environ.get("QT", "qt4-1"); TT = os.environ.get("RTIME") == "1"
 F = "%Y-%m-%d %H:%M:%S"; MARK = "This is your actual task"
 out, prefix, model, epdir = sys.argv[1:5]; min_group = int(sys.argv[5]) if len(sys.argv) > 5 else 4; kappa = float(sys.argv[6]) if len(sys.argv) > 6 else 0.5
 
@@ -32,7 +33,7 @@ for tf in sorted(glob.glob("traces/%s*.jsonl" % prefix)):
         if q not in res: continue
         d, seed = res[q]; er = d["evaluation_result"]
         if er.get("error_type") in ("Simulator Unavailable", "Network Error", "Fast Forward Failure"): fails += 1; continue
-        ep = json.load(open("%s/qt4-1_feasible_seed_%d.json" % (epdir, seed))); m = episode_metrics(d, ep, "qt4-1")
+        ep = json.load(open("%s/%s_feasible_seed_%d.json" % (epdir, QT, seed))); m = episode_metrics(d, ep, QT, TT)
         # per-turn credit: which goal does each schedule_workflow turn serve, and was it satisfied
         ge = {x["goal_index"]: x["satisfied"] for x in er.get("goals_eval", [])}; base = datetime.strptime(ep["initial_home_config"]["base_time"], F)
         convo = calls[-1]["messages"] + [{"role": "assistant", "content": calls[-1]["response"]}]

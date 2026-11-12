@@ -64,3 +64,20 @@ Goal success by device type for the SFT model: on/off light 19/23, air purifier 
 - QT4-2 successes are mostly the evaluator loophole: the model applies the QT4-1 template ("N minutes from now") to "20 minutes after the dishwasher finishes", schedules at the wrong time (St = 0) and persistent goals still pass when fired early. QT4-3 is 0.
 - Why RL did not help: the SFT policy is near the ceiling on its training task, and the missing skill on QT4-2/3 (reading a running device's remaining time) never shows up in rollouts, so there is nothing for GRPO to reinforce.
 - Llama-3.2-3B was skipped. Earlier 1.7B notes above are kept for history.
+
+## Hyperparameters and how they were chosen (Phase 2, Qwen3-4B)
+**Evaluation protocol (all rows).** ReAct prompt, greedy decoding, thinking off, <=1024 output tokens per step, 20 steps, vLLM bf16 (max-model-len 16384), 50 benchmark episodes per split.
+
+**SFT on expert traces** (`scripts/train_seq.py`, `scripts/sft4b_chain.sh`): LoRA r=32, alpha 64, all attention and MLP projections; 1 epoch over 398 whole episodes (99 optimizer steps, gradient accumulation 4); lr 1.5e-4; max length 14000; loss on assistant turns after the task prompt only (assistant turns prefixed with an empty think block). Final NLL 0.014.
+
+**GRPO** (`scripts/rl4b_loop.sh`, `scripts/build_rl4b.py`, `scripts/grpo_train.py`): G=8 rollouts at T=1.0 for 24 fresh QT4-1 episodes per iteration (pool seeds 2101+); reward = Eq. 1; group-normalised advantages clipped to +-3; groups with zero reward variance and infrastructure failures dropped; PPO clip 0.2 / 0.28 (asymmetric); KL (k3) to the SFT model, beta 0.02; token-level loss normalisation; extra +-0.5 advantage on the `schedule_workflow` turn by whether its goal was met; lr 1e-5; 1 epoch per iteration, gradient accumulation 8, at most 120 sequences per iteration; 4 iterations; checkpoint selected on 40 dev episodes (QT4-1 seeds 3001-3040), iteration 1 won.
+
+**Light-SFT study (in progress).** SFT on a random 32 / 64 / 128 of the expert episodes (1 epoch, lr 1.5e-4) to leave RL room to improve. 20-episode dev success: 0 / 0 / 2. The 128-episode model scores 8/50 on the QT4-1 benchmark. GRPO from it: iterations 1-2 with lr 3e-5 (15 optimizer steps each; dev 9/40 -> 10/40), then lr 8e-5 with all 192 rollout sequences per iteration. Results are not final.
+
+**QT4-2/3 probe.** 80 rollouts per type from the SFT policy (T=1) on 20 generated episodes: no rollout called a state-reading tool; QT4-2 success 45/80 with 0 strict-timing successes, QT4-3 0/80. RL on QT4-2/3 was therefore not run.
+
+**How the values were chosen, and what the benchmark influenced.**
+- The 4B SFT and GRPO hyperparameters above were set before any 4B benchmark result and were not tuned (standard LoRA and DAPO-style values; one run each).
+- Checkpoint selection and the light-SFT calibration used dev episodes (seeds 3001+), never the benchmark. The later light-SFT RL changes (lr 3e-5 -> 8e-5, using all rollouts) were made from dev scores and KL statistics.
+- The benchmark did influence: (1) the expert recipes' command mappings (`CurrentLevel` -> `MoveToLevel`, `TemperatureSetpoint` -> `SetTemperature`, TV `On` + `Play`), which I found from failures of a 1.7B model on benchmark seeds 1-50; no benchmark episode was used for training (checked: 0 query or seed overlap with any training file); (2) the 1.7B-phase method comparisons (no dev set then); (3) the evaluation protocol (1024-token step cap, thinking off) after an uncapped baseline stalled; it is applied to every model.
+- Clean estimate: the SFT policy scores 33/40 (82%) on dev, the same as 41/50 (82%) on the benchmark.

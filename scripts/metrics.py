@@ -17,7 +17,7 @@ def valid_turn(text):
     except Exception:
         return False
 
-def episode_metrics(d, ep, qt):
+def episode_metrics(d, ep, qt, time_term=False):
     er = d.get("evaluation_result", {}); succ = er.get("score") == 1
     tick = float(ep["initial_home_config"].get("tick_interval", 0.1)); base = datetime.strptime(ep["initial_home_config"]["base_time"], F)
     inv = d.get("tools_invoked", [])
@@ -43,7 +43,7 @@ def episode_metrics(d, ep, qt):
         e = min(c) if c else float("inf"); errs.append(e)
         rts.append(math.exp(-max(0.0, e - delta) / sigma) if c else 0.0)
     r_time = sum(rts) / len(rts) if rts else 0.0
-    if qt == "qt4-1": dense = 0.1 * r_req + 0.1 * r_valid + 0.4 * r_goal + 0.4 * r_time
+    if qt == "qt4-1" or time_term: dense = 0.1 * r_req + 0.1 * r_valid + 0.4 * r_goal + 0.4 * r_time
     else: dense = (0.1 * r_req + 0.1 * r_valid + 0.4 * r_goal) / 0.6
     strict = succ and all(e <= 60 for e in errs)
     return {"S": int(succ), "St": int(strict), "R": float(succ) + ALPHA * dense, "r_req": r_req, "r_valid": r_valid, "r_goal": r_goal, "r_time": r_time}
