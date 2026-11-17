@@ -59,7 +59,7 @@ if __name__ == "__main__":
     epdir = sys.argv[sys.argv.index("--epdir") + 1] if "--epdir" in sys.argv else "data/benchmark"
     out = {}
     for qt in qts:
-        n_exp = len(glob.glob("%s/%s_feasible_seed_*.json" % (epdir, qt))); rows = []
+        n_exp = int(os.environ.get("NEXP", 0)) or len(glob.glob("%s/%s_feasible_seed_*.json" % (epdir, qt))); rows = []
         pick = {}
         for f in sorted(glob.glob("experiments/%s_%s_*/%s/*seed_*.json" % (tag, qt, model)), key=os.path.getmtime):
             seed = int(f.split("seed_")[1].split(".")[0]); er0 = json.load(open(f)).get("evaluation_result", {})

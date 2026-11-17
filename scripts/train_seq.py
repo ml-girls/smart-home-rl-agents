@@ -7,7 +7,7 @@ from peft import LoraConfig, get_peft_model, PeftModel
 data_path, out_dir, epochs, LR = sys.argv[1], sys.argv[2], int(sys.argv[3]), float(sys.argv[4])
 base = sys.argv[5] if len(sys.argv) > 5 else "Qwen/Qwen3-1.7B"
 init = sys.argv[6] if len(sys.argv) > 6 else None
-MAXLEN, ACC = 14000, 4
+MAXLEN, ACC = 14000, int(os.getenv("ACC", "4"))
 NEG = float(os.getenv("NEG_SCALE", "1.0"))  # <1 damps negative-advantage updates (collapse guard)
 MARK = "This is your actual task"
 tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-1.7B")
@@ -53,7 +53,7 @@ for ep in range(epochs):
         loss = -(adv if adv > 0 else NEG * adv) * logp.mean()
         (loss / ACC).backward(); run.append(-logp.mean().item())
         if (i + 1) % ACC == 0 or i == len(data) - 1:
-            for g in opt.param_groups: g["lr"] = LR * max(0.1, 1 - step / total)
+            for g in opt.param_groups: g["lr"] = LR * (max(0.1, 1 - step / total) if os.getenv("LR_DECAY", "1") == "1" else 1.0)
             torch.nn.utils.clip_grad_norm_(params, 1.0); opt.step(); opt.zero_grad(); step += 1
             if step % 5 == 0: print(f"ep{ep} step{step}/{total} nll={sum(run)/len(run):.4f}", flush=True); run = []
 model.save_pretrained(out_dir)
