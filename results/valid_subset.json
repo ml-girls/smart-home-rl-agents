@@ -7,6 +7,10 @@
   "S": 10,
   "n_ran": 42
  },
+ "pscr_r10_baseinit_dev": {
+  "S": 0,
+  "n_ran": 12
+ },
  "pscr_r1_reward_dev": {
   "S": 8,
   "n_ran": 42

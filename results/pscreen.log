@@ -44,3 +44,4 @@ qt4-3  psft4t n=50/50  S=0 St=0 Rbar=0.047  S 95% CI [0.00, 0.07]  comps={'r_req
 [22:55:23] SFT benchmark done; resuming Stage-1 chain
 [22:55:23] SFT (paper recipe: lr 5e-5, bs 1, 3 ep; sft_v2) finished
 {"out": "data/pscr_r10_baseinit.jsonl", "pool": "ppoolb", "groups": 32, "informative_used": 15, "records": 120, "infra_dropped": 0, "pool_mean_R": 0.05803813426650854, "pool_success": 0.0, "recipe": {"REWARD": "eq1", "ADV": "grpo", "KAPPA": "0", "SELECT": "informative"}}
+[23:24:55] trained r10_baseinit: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
