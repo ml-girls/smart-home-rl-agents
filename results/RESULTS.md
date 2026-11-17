@@ -53,7 +53,7 @@ dev episodes whose query is in the SFT traces: 0 []
 
 | Model | QT4-1 | QT4-2 (zero-shot transfer) | QT4-3 (zero-shot transfer) |
 |---|---|---|---|
-| SFT (paper recipe) | n/a | n/a | n/a |
+| SFT (paper recipe) | 12 / 10 / 0.557 | 9 / 0 / 0.361 | 0 / 0 / 0.047 |
 | SFT + GRPO, Stage 2 (best iteration) | n/a | n/a | n/a |
 | SFT + GRPO, Stage 3 (best iteration) | n/a | n/a | n/a |
 
