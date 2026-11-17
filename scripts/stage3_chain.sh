@@ -1,7 +1,7 @@
 #!/bin/bash
 # Stage 3: stronger on-policy GRPO from the paper-recipe SFT. Differences vs Stage 1/2: validated (unambiguous) QT4-1 episodes only,
 # 16 samples per episode, shaped Eq.1 reward + informative groups + success boost, clip-higher, lr 5e-5 and 2x the update budget (no turn-level credit).
-# Dev = validated dev episodes (SFT re-evaluated on the same set). Runs after Stage 2 finishes.
+# Dev = validated dev episodes (SFT re-evaluated on the same set). Runs after the matched reward comparison (Stage M).
 cd ~/SimuHome; export PATH=$HOME/.local/bin:$PATH; H=$HOME/SimuHome; L=~/logs/pscreen.log; PY=~/vllm-env/.venv/bin/python
 SFT=$H/ckpt/sft4b_paper_merged; ITERS=${ITERS:-4}; N=24
 TRAIN_SEEDS=($(tr ',' ' ' < results/valid_train_s3.txt)); DEV_FILE=results/valid_dev_seeds.txt
@@ -19,7 +19,7 @@ devrun() {  # tag model : greedy dev eval on validated dev seeds, 4 shards
   log "DEV(valid) $1: $(NEXP=$n uv run python scripts/metrics.py $1 $2 qt4-1 --epdir data/dev 2>&1 | head -1 | cut -c1-220)"
 }
 
-while [ ! -f ~/logs/stage2.done ]; do sleep 120; done
+while [ ! -f ~/logs/stagem.done ]; do sleep 120; done
 log "STAGE3 start (validated episodes, G=16, lr 5e-5, $ITERS iterations): builder='$BENV' trainer='$TENV'"
 
 prev=-
@@ -30,7 +30,7 @@ for it in $(seq 1 $((ITERS+1))); do
   if [ "$prev" = "-" ]; then [ -f ~/logs/s3sft.done ] || { devrun s3sft_dev sft; touch ~/logs/s3sft.done; }
   else devrun s3dev$((it-1)) $name; fi
   [ $it -gt $ITERS ] && break
-  tag=s3i$it; off=$(( (it-1)*N )); seeds=$(printf "%s," "${TRAIN_SEEDS[@]:$off:$N}"); seeds=${seeds%,}
+  tag=s3i$it; off=$(( 72 + (it-1)*N )); seeds=$(printf "%s," "${TRAIN_SEEDS[@]:$off:$N}"); seeds=${seeds%,}
   log "s3 it$it rollouts (model=$name, $N validated episodes x 16)"
   for wave in 0 1; do
     for j in 1 2 3 4 5 6 7 8; do

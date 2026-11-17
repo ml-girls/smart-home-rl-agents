@@ -25,6 +25,7 @@ def encode(row):
         ids += h + b + t; mask += [0] * len(h) + [1 if train_turn else 0] * len(b) + [0] * len(t); turn += [-1] * len(h) + [tj if train_turn else -1] * len(b) + [-1] * len(t)
     return ids, mask, turn
 
+torch.manual_seed(int(os.getenv("SEED", "0")))  # same LoRA init across runs started from the same checkpoint
 model = AutoModelForCausalLM.from_pretrained(base, dtype=torch.bfloat16, attn_implementation="sdpa").cuda()
 model.gradient_checkpointing_enable(); model.enable_input_require_grads()
 if init: model = PeftModel.from_pretrained(model, init, is_trainable=True)
