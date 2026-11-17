@@ -1,11 +1,11 @@
 #!/bin/bash
 # Stage 3: stronger on-policy GRPO from the paper-recipe SFT. Differences vs Stage 1/2: validated (unambiguous) QT4-1 episodes only,
-# 16 samples per episode, shaped Eq.1 reward + informative groups + turn credit + success boost, clip-higher, lr 5e-5 and 2x the update budget.
+# 16 samples per episode, shaped Eq.1 reward + informative groups + success boost, clip-higher, lr 5e-5 and 2x the update budget (no turn-level credit).
 # Dev = validated dev episodes (SFT re-evaluated on the same set). Runs after Stage 2 finishes.
 cd ~/SimuHome; export PATH=$HOME/.local/bin:$PATH; H=$HOME/SimuHome; L=~/logs/pscreen.log; PY=~/vllm-env/.venv/bin/python
 SFT=$H/ckpt/sft4b_paper_merged; ITERS=${ITERS:-4}; N=24
 TRAIN_SEEDS=($(tr ',' ' ' < results/valid_train_s3.txt)); DEV_FILE=results/valid_dev_seeds.txt
-BENV="REWARD=eq1 ADV=grpo KAPPA=0.5 SELECT=informative POS_BOOST=0.5 MAX_RECORDS=240 MIN_GROUP=8"
+BENV="REWARD=eq1 ADV=grpo KAPPA=0 SELECT=informative POS_BOOST=0.5 MAX_RECORDS=240 MIN_GROUP=8"
 TENV="LR=5e-5 BETA=0.02 CLIP_LO=0.2 CLIP_HI=0.28 EPOCHS=1 ACC=8 MAX_SEQ=240 LOSS_NORM=tokens"
 log() { echo "[$(date +%T)] $*" >> $L; }
 killv() { pkill -f "[b]in/vllm serve"; sleep 10; }

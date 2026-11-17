@@ -47,7 +47,7 @@ out = ["# Results: SFT (paper recipe) and RL recipes, QT4-1 training, Qwen3-4B",
        "- Stage 1: GRPO-style update from the SFT model on QT4-1 only; each recipe changes one factor vs R0 on the same rollout pool "
        "(32 episodes x 8 samples; R7 uses its own T=1.2 pool, R10 starts from the base model).",
        "- Stage 2: on-policy GRPO (3 iterations) with the recipe selected from Stage 1.",
-       "- Stage 3: stronger on-policy GRPO: validated episodes only, 16 samples per episode, shaped reward + informative groups + turn credit + success boost, "
+       "- Stage 3: stronger on-policy GRPO: validated episodes only, 16 samples per episode, shaped reward + informative groups + success boost, "
        "clip-higher, lr 5e-5, 2x update budget; evaluated on the validated dev episodes.", "",
        "## Stage 1: dev results (QT4-1)", "", "| Model | Success | S / St / mean R | Validated subset |", "|---|---|---|---|",
        "| Base Qwen3-4B (zero-shot) | %s | %s | %s |" % (cell(basem), full(basem), vcell("pscr_basemodel_dev")),
@@ -78,7 +78,11 @@ if os.path.exists("results/leak_audit.txt"):
     out += ["", "## Data hygiene (leakage audit, `scripts/leak_audit.py`)", "",
             "SFT traces, RL training pools, dev and benchmark were checked for shared queries, initial home configurations and seeds. "
             "RL data is built only from `data/train2`; the builder aborts if any training query also appears in the benchmark or dev set. "
-            "Dev is used for recipe / iteration selection; the benchmark is only used for the final numbers.", "", "```", open("results/leak_audit.txt").read().strip(), "```"]
+            "Dev is used for recipe / iteration selection; the benchmark is only used for the final numbers.", "",
+            "No oracle or expert traces anywhere: SFT data are LLM-teacher (gpt-oss-120b) trajectories produced with the unmodified upstream ReAct prompt on separate "
+            "training episodes, kept only if the simulator scored them a success. There are no hand-written solution recipes and no hints derived from inspecting dev or "
+            "benchmark failures; prompts and tool descriptions are identical to upstream (our source changes are sampling/logging/embedding env knobs only). "
+            "RL rewards come from the simulator's official evaluation of training episodes.", "", "```", open("results/leak_audit.txt").read().strip(), "```"]
 out += ["", "## Benchmark (50 episodes per split, greedy, official stride 1)", "",
         "| Model | QT4-1 | QT4-2 (zero-shot transfer) | QT4-3 (zero-shot transfer) |", "|---|---|---|---|"]
 for name, m in (("SFT (paper recipe)", ps), ("SFT + GRPO, Stage 2 (best iteration)", pr), ("SFT + GRPO, Stage 3 (best iteration)", p3)):
