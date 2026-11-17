@@ -43,6 +43,10 @@
   "S": 10,
   "n_ran": 42
  },
+ "pscr_r9_turncred_dev": {
+  "S": 1,
+  "n_ran": 8
+ },
  "pscr_sft_dev": {
   "S": 6,
   "n_ran": 42
