@@ -74,6 +74,11 @@ if s3s or load("s3dev1"):
         m = load("s3dev%d" % k)
         if m: out.append("| SFT + GRPO, after iteration %d | %s | %s |" % (k, cell(m), full(m)))
 ps, pr, p3 = load("psft4t"), load("psrl"), load("s3rl")
+if os.path.exists("results/leak_audit.txt"):
+    out += ["", "## Data hygiene (leakage audit, `scripts/leak_audit.py`)", "",
+            "SFT traces, RL training pools, dev and benchmark were checked for shared queries, initial home configurations and seeds. "
+            "RL data is built only from `data/train2`; the builder aborts if any training query also appears in the benchmark or dev set. "
+            "Dev is used for recipe / iteration selection; the benchmark is only used for the final numbers.", "", "```", open("results/leak_audit.txt").read().strip(), "```"]
 out += ["", "## Benchmark (50 episodes per split, greedy, official stride 1)", "",
         "| Model | QT4-1 | QT4-2 (zero-shot transfer) | QT4-3 (zero-shot transfer) |", "|---|---|---|---|"]
 for name, m in (("SFT (paper recipe)", ps), ("SFT + GRPO, Stage 2 (best iteration)", pr), ("SFT + GRPO, Stage 3 (best iteration)", p3)):

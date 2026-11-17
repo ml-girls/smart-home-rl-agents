@@ -2,7 +2,7 @@
 usage: build_rl_recipe.py out.jsonl <run_prefix> <model_name> <episode_dir>
 env: REWARD=eq1|bin  ADV=grpo|dr|rloo  KAPPA (turn credit)  SELECT=random|informative|hard|mid
      POS_BOOST (added to advantage of successful rollouts)  MAX_RECORDS  MIN_GROUP  QT  RTIME"""
-import collections, glob, json, os, random, statistics as st, sys
+import collections, glob, json, os, random, re, statistics as st, sys
 from datetime import datetime
 sys.path.insert(0, ".")
 from scripts.metrics import episode_metrics
@@ -57,6 +57,11 @@ for tf in sorted(glob.glob("traces/%s*.jsonl" % prefix)):
                 if best is not None and best[1] in ge: c = 1.0 if ge[best[1]] else -1.0
             credit.append(c)
         groups[q].append({"R": m["R"], "S": float(m["S"]), "msgs": calls[-1]["messages"], "resp": calls[-1]["response"], "credit": credit})
+
+norm = lambda s: re.sub(r"\W+", " ", s.lower()).strip()
+blocked = {norm(json.load(open(f))["query"]) for d in ("data/benchmark", "data/dev") for f in glob.glob(d + "/*.json")}
+leaks = [q for q in groups if norm(q) in blocked]
+if leaks: sys.exit("LEAK GUARD: %d training queries also appear in benchmark/dev, e.g. %r" % (len(leaks), leaks[0][:80]))
 
 cands = []; allR = []; allS = []
 for q, g in groups.items():

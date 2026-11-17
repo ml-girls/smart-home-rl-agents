@@ -1,0 +1,12 @@
+sizes: {'benchmark': 353, 'train2': 500, 'dev': 274} sft_v2 queries: 66
+train2 ∩ benchmark: queries=0 home_configs=0
+dev ∩ benchmark: queries=0 home_configs=0
+train2 ∩ dev: queries=0 home_configs=0
+sft_v2 ∩ benchmark queries: 0
+sft_v2 ∩ train2 queries: 0
+sft_v2 ∩ dev queries: 0
+train2 seeds whose query is in the SFT traces: 0
+stage1_pool: 32 seeds; dev-seed overlap=0; in-SFT-trace overlap=0; query∩benchmark=0; home∩benchmark=0
+stage2: 96 seeds; dev-seed overlap=0; in-SFT-trace overlap=0; query∩benchmark=0; home∩benchmark=0
+stage3: 188 seeds; dev-seed overlap=0; in-SFT-trace overlap=0; query∩benchmark=0; home∩benchmark=0
+dev episodes whose query is in the SFT traces: 0 []
