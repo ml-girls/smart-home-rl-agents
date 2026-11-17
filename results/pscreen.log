@@ -32,3 +32,4 @@
 [19:50:09] trained r7_explore: {"pg": 0.25918095664074514, "kl": 0.0005535811910039643, "clip": 0.0070747462319286376, "ratio": 1.000421726457965, "ent": 0.12420874190528515, "step": 15, "epo
 [20:11:38] DEV pscr_r7_explore_dev: qt4-1  pscr_r7_explore_dev n=80/80  S=14 St=13 Rbar=0.472  S 95% CI [0.11, 0.27]  comps={'r_req': 0.73, 'r_valid': 0.8, 'r_goal': 0.46, 'r_time': 0.64}
 {"out": "data/pscr_r8_posboost.jsonl", "pool": "ppool0", "groups": 32, "informative_used": 4, "records": 120, "infra_dropped": 0, "pool_mean_R": 0.500570659124138, "pool_success": 0.19921875, "recipe": {"REWARD": "bin", "ADV": "grpo", "KAPPA": "0", "SELECT": "random", "POS_BOOST": "0.5"}}
+[20:41:31] trained r8_posboost: {"pg": -0.24563523886044902, "kl": 0.0006125096760519499, "clip": 0.006320779562812747, "ratio": 1.0011508510650884, "ent": 0.0, "step": 15, "epoch": 0, "seqs":
