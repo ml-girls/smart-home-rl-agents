@@ -87,5 +87,12 @@ out += ["", "## Benchmark (50 episodes per split, greedy, official stride 1)", "
         "| Model | QT4-1 | QT4-2 (zero-shot transfer) | QT4-3 (zero-shot transfer) |", "|---|---|---|---|"]
 for name, m in (("SFT (paper recipe)", ps), ("SFT + GRPO, Stage 2 (best iteration)", pr), ("SFT + GRPO, Stage 3 (best iteration)", p3)):
     out.append("| %s | %s |" % (name, " | ".join(full(m, q) for q in ("qt4-1", "qt4-2", "qt4-3"))))
-out += ["", "Benchmark cells: S / St / mean R (S = success, St = success with every start within 60 s of gold).", ""]
+out += ["", "Benchmark cells: S / St / mean R (S = success, St = success with every start within 60 s of gold).", "",
+        "### Reference numbers (success rate on the same 50-episode feasible splits)", "",
+        "| Source | Model | QT4-1 | QT4-2 | QT4-3 |", "|---|---|---|---|---|",
+        "| SimuHome paper, Table 1 | Gemma3-4B-it | 0% | 2% | 0% |",
+        "| SimuHome paper, Table 1 | Gemma3-4B-it (SFT, 204 GPT-5.1 trajectories, all query types) | 4% | 4% | 0% |",
+        "| SimuHome paper, Table 1 | Qwen3-32B | 18% | 14% | 16% |",
+        "| SimuHome paper, Table 1 | Qwen3-32B (SFT) | 26% | 20% | 12% |",
+        "| `main` branch of this repo | Qwen3-4B-Instruct-2507 + SFT (teacher traces, MLX LoRA, Q4_K_M via Ollama) | 6% | 20% | 0% |", ""]
 open("results/RESULTS.md", "w").write("\n".join(out) + "\n"); print("wrote results/RESULTS.md")
