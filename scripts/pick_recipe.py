@@ -13,7 +13,6 @@ RECIPES = {  # name: (builder env, trainer env, rollout temperature)
     "r6_curric": ("SELECT=hard", "", None),
     "r7_explore": ("", "ENT_COEF=0.005", "1.2"),
     "r8_posboost": ("POS_BOOST=0.5", "", None),
-    "r9_turncred": ("KAPPA=0.5", "", None),
 }
 PAIRS = [("r3a_kl0", "r3b_kl01"), ("r5_dynsamp", "r6_curric")]
 B0 = "REWARD=bin ADV=grpo KAPPA=0 SELECT=random POS_BOOST=0"
