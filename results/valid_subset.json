@@ -1,0 +1,38 @@
+{
+ "pscr_basemodel_dev": {
+  "S": 0,
+  "n_ran": 42
+ },
+ "pscr_r0_base_dev": {
+  "S": 10,
+  "n_ran": 42
+ },
+ "pscr_r1_reward_dev": {
+  "S": 8,
+  "n_ran": 42
+ },
+ "pscr_r2_drgrpo_dev": {
+  "S": 9,
+  "n_ran": 42
+ },
+ "pscr_r3a_kl0_dev": {
+  "S": 8,
+  "n_ran": 42
+ },
+ "pscr_r3b_kl01_dev": {
+  "S": 7,
+  "n_ran": 42
+ },
+ "pscr_r4_cliphigh_dev": {
+  "S": 8,
+  "n_ran": 42
+ },
+ "pscr_r5_dynsamp_dev": {
+  "S": 6,
+  "n_ran": 42
+ },
+ "pscr_sft_dev": {
+  "S": 6,
+  "n_ran": 42
+ }
+}
