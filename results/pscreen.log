@@ -9,3 +9,5 @@
 [13:40:20] DEV pscr_r0_base_dev: qt4-1  pscr_r0_base_dev n=80/80  S=15 St=12 Rbar=0.498  S 95% CI [0.12, 0.29]  comps={'r_req': 0.78, 'r_valid': 0.82, 'r_goal': 0.48, 'r_time': 0.67}
 {"out": "data/pscr_r1_reward.jsonl", "pool": "ppool0", "groups": 32, "informative_used": 14, "records": 120, "infra_dropped": 0, "pool_mean_R": 0.500570659124138, "pool_success": 0.19921875, "recipe": {"REWARD": "eq1", "ADV": "grpo", "KAPPA": "0", "SELECT": "random", "POS_BOOST": "0"}}
 [14:10:24] trained r1_reward: {"pg": 0.3112752179519296, "kl": 0.00815393377172969, "clip": 0.006320779562812747, "ratio": 1.000922278664694, "ent": 0.0, "step": 15, "epoch": 0, "seqs": 8, "
+[14:32:43] DEV pscr_r1_reward_dev: qt4-1  pscr_r1_reward_dev n=80/80  S=13 St=10 Rbar=0.470  S 95% CI [0.10, 0.26]  comps={'r_req': 0.78, 'r_valid': 0.82, 'r_goal': 0.48, 'r_time': 0.65}
+{"out": "data/pscr_r2_drgrpo.jsonl", "pool": "ppool0", "groups": 32, "informative_used": 4, "records": 120, "infra_dropped": 0, "pool_mean_R": 0.500570659124138, "pool_success": 0.19921875, "recipe": {"REWARD": "bin", "ADV": "dr", "KAPPA": "0", "SELECT": "random", "POS_BOOST": "0"}}

@@ -28,3 +28,5 @@
 {"pg": 0.04446917798294914, "kl": 0.0029622524133182827, "clip": 0.004260931317845186, "ratio": 1.0002651564838123, "ent": 0.0, "step": 13, "epoch": 0, "seqs": 8, "tokens": 9857, "data": "pscr_r1_reward.jsonl"}
 {"pg": 0.032506917111316744, "kl": 0.0013125576163922474, "clip": 0.006086735987826527, "ratio": 1.0020726566958058, "ent": 0.0, "step": 14, "epoch": 0, "seqs": 8, "tokens": 7886, "data": "pscr_r1_reward.jsonl"}
 {"pg": 0.3112752179519296, "kl": 0.00815393377172969, "clip": 0.006320779562812747, "ratio": 1.000922278664694, "ent": 0.0, "step": 15, "epoch": 0, "seqs": 8, "tokens": 7594, "data": "pscr_r1_reward.jsonl"}
+{"pg": -0.02513886910696482, "kl": 0.0, "clip": 0.0, "ratio": 1.0, "ent": 0.0, "step": 1, "epoch": 0, "seqs": 8, "tokens": 7021, "data": "pscr_r2_drgrpo.jsonl"}
+{"pg": 0.0, "kl": 0.0001745731790790658, "clip": 0.0007688927943760983, "ratio": 1.0000038214014788, "ent": 0.0, "step": 2, "epoch": 0, "seqs": 8, "tokens": 9104, "data": "pscr_r2_drgrpo.jsonl"}
