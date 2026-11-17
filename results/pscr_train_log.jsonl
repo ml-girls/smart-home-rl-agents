@@ -88,3 +88,5 @@
 {"pg": 0.053231418017890206, "kl": 0.0005056988434676915, "clip": 0.0034493253525413412, "ratio": 0.99967601273405, "ent": 0.0, "step": 13, "epoch": 0, "seqs": 8, "tokens": 9857, "data": "pscr_r4_cliphigh.jsonl"}
 {"pg": -0.12245856606050279, "kl": 0.0007637800554802295, "clip": 0.007101191985797615, "ratio": 0.9997436925901122, "ent": 0.0, "step": 14, "epoch": 0, "seqs": 8, "tokens": 7886, "data": "pscr_r4_cliphigh.jsonl"}
 {"pg": -0.10335883360835857, "kl": 0.0006717082730148352, "clip": 0.005662365025019753, "ratio": 1.0000928226256955, "ent": 0.0, "step": 15, "epoch": 0, "seqs": 8, "tokens": 7594, "data": "pscr_r4_cliphigh.jsonl"}
+{"pg": -0.18758663288974403, "kl": 0.0, "clip": 0.0, "ratio": 1.0, "ent": 0.0, "step": 1, "epoch": 0, "seqs": 8, "tokens": 6296, "data": "pscr_r5_dynsamp.jsonl"}
+{"pg": 0.6353604672779978, "kl": 0.0001728869690090096, "clip": 0.0014046176806250547, "ratio": 1.0003566037006326, "ent": 0.0, "step": 2, "epoch": 0, "seqs": 8, "tokens": 11391, "data": "pscr_r5_dynsamp.jsonl"}
