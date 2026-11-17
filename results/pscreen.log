@@ -29,3 +29,4 @@
 [18:59:16] trained r6_curric: {"pg": 0.4972142693471786, "kl": 0.0004810043349209983, "clip": 0.0050393422332242945, "ratio": 1.0008274577844576, "ent": 0.0, "step": 13, "epoch": 0, "seqs": 
 [19:18:47] DEV pscr_r6_curric_dev: qt4-1  pscr_r6_curric_dev n=80/80  S=15 St=11 Rbar=0.503  S 95% CI [0.12, 0.29]  comps={'r_req': 0.79, 'r_valid': 0.84, 'r_goal': 0.5, 'r_time': 0.67}
 {"out": "data/pscr_r7_explore.jsonl", "pool": "ppool1", "groups": 32, "informative_used": 6, "records": 120, "infra_dropped": 0, "pool_mean_R": 0.4762628833861761, "pool_success": 0.18359375, "recipe": {"REWARD": "bin", "ADV": "grpo", "KAPPA": "0", "SELECT": "random", "POS_BOOST": "0"}}
+[19:50:09] trained r7_explore: {"pg": 0.25918095664074514, "kl": 0.0005535811910039643, "clip": 0.0070747462319286376, "ratio": 1.000421726457965, "ent": 0.12420874190528515, "step": 15, "epo
