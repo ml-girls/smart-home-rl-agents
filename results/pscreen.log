@@ -4,3 +4,4 @@
 [11:00:25] ppool1 rollouts (SFT, T=1.2)
 [12:08:19] DEV pscr_basemodel_dev: qt4-1  pscr_basemodel_dev n=80/80  S=0 St=0 Rbar=0.046  S 95% CI [-0.00, 0.05]  comps={'r_req': 0.17, 'r_valid': 0.21, 'r_goal': 0.08, 'r_time': 0.06}
 [12:08:19] ppoolb rollouts (base Qwen3-4B, T=1.0)
+{"out": "data/pscr_r0_base.jsonl", "pool": "ppool0", "groups": 32, "informative_used": 4, "records": 120, "infra_dropped": 0, "pool_mean_R": 0.500570659124138, "pool_success": 0.19921875, "recipe": {"REWARD": "bin", "ADV": "grpo", "KAPPA": "0", "SELECT": "random", "POS_BOOST": "0"}}
