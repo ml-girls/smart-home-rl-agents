@@ -63,3 +63,4 @@ qt4-3  pbase n=50/50  S=0 St=0 Rbar=0.026  S 95% CI [0.00, 0.07]  comps={'r_req'
 [03:05:05] DEV s2A1dev1: qt4-1  s2A1dev1 n=80/80  S=13 St=9 Rbar=0.485  S 95% CI [0.10, 0.26]  comps={'r_req': 0.82, 'r_valid': 0.86, 'r_goal': 0.51, 'r_time': 0.69}
 [03:05:05] s2A1 it2 rollouts (model=policy seeds 2433..2464)
 [03:21:01] MOVE pilot start (R11): LR=5e-5 BETA=0.02 CLIP_LO=0.2 CLIP_HI=0.2 EPOCHS=2 ACC=2 MAX_SEQ=120 LOSS_NORM=tokens KL_STOP=0.03 on data/pscr_r0_base.jsonl
+[03:39:43] MOVE pilot trained: steps/kl_last10/clip_last10/kl_max = 28 821.98241 0.0244 8219.79754

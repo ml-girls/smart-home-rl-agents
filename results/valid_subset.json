@@ -11,6 +11,10 @@
   "S": 0,
   "n_ran": 42
  },
+ "pscr_r11_move_dev": {
+  "S": 4,
+  "n_ran": 20
+ },
  "pscr_r1_reward_dev": {
   "S": 8,
   "n_ran": 42
