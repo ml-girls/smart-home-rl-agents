@@ -58,7 +58,7 @@ for d in data:
     with model.disable_adapter(): d["ref"] = token_logps(d, False).cpu()
 print("old/ref logps done in %.0fs" % (time.time() - t0), flush=True)
 model.train(); params = [p for p in model.parameters() if p.requires_grad]; opt = torch.optim.AdamW(params, lr=LR, weight_decay=0.0)
-os.makedirs(os.path.dirname(LOG) or ".", exist_ok=True); step = 0; stop = False; KL_STOP = float(os.getenv("KL_STOP", "0"))
+os.makedirs(os.path.dirname(LOG) or ".", exist_ok=True); step = 0; stop = False; klh = []; KL_STOP = float(os.getenv("KL_STOP", "0"))
 for ep in range(EPOCHS):
     random.seed(ep); random.shuffle(data)
     for g0 in range(0, len(data), ACC):
@@ -78,6 +78,7 @@ for ep in range(EPOCHS):
         torch.nn.utils.clip_grad_norm_(params, 1.0); opt.step(); opt.zero_grad(); step += 1
         rec = dict(st, step=step, epoch=ep, seqs=len(grp), tokens=ntok); print(json.dumps(rec), flush=True)
         with open(LOG, "a") as fh: fh.write(json.dumps(dict(rec, data=os.path.basename(data_path))) + "\n")
-        if KL_STOP > 0 and st["kl"] > KL_STOP: print("KL_STOP at step %d (kl %.4f)" % (step, st["kl"]), flush=True); stop = True; break
+        klh.append(st["kl"])
+        if KL_STOP > 0 and len(klh) >= 5 and sorted(klh[-5:])[2] > KL_STOP: print("KL_STOP at step %d (median kl %.4f)" % (step, sorted(klh[-5:])[2]), flush=True); stop = True; break
     if stop: break
 model.save_pretrained(out_dir); print("saved", out_dir)

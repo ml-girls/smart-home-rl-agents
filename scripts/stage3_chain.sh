@@ -6,7 +6,7 @@ cd ~/SimuHome; export PATH=$HOME/.local/bin:$PATH; H=$HOME/SimuHome; L=~/logs/ps
 SFT=$H/ckpt/sft4b_paper_merged; ITERS=${ITERS:-4}; N=24
 TRAIN_SEEDS=($(tr ',' ' ' < results/valid_train_s3.txt)); DEV_FILE=results/valid_dev_seeds.txt
 BENV="REWARD=eq1 ADV=grpo KAPPA=0 SELECT=informative POS_BOOST=0.5 MAX_RECORDS=240 MIN_GROUP=8"
-TENV="LR=5e-5 BETA=0.02 CLIP_LO=0.2 CLIP_HI=0.28 EPOCHS=2 ACC=4 MAX_SEQ=240 LOSS_NORM=tokens KL_STOP=0.03"
+TENV="LR=5e-5 BETA=0.02 CLIP_LO=0.2 CLIP_HI=0.28 EPOCHS=2 ACC=4 MAX_SEQ=240 LOSS_NORM=tokens KL_STOP=0.1"
 log() { echo "[$(date +%T)] $*" >> $L; }
 killv() { pkill -f "[b]in/vllm serve"; sleep 10; }
 devrun() {  # tag model : greedy dev eval on validated dev seeds, 4 shards

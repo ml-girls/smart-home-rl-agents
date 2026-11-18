@@ -37,10 +37,12 @@ for it in $(seq 1 $((ITERS+1))); do
   [ $it -gt $ITERS ] && break
   tag=${P}i$it; lo=$(( 2401 + (it-1)*N )); seeds=$(seq -s, $lo $((lo+N-1)))  # same training episodes for every arm
   log "$P it$it rollouts (model=$name seeds $lo..$((lo+N-1)))"
+  if [ ! -f ~/logs/${tag}.rolldone ]; then
   for j in 1 2 3 4 5 6 7 8; do
     SEEDS=$seeds QT=qt4-1 PORT=8001 specs/run_policy.sh ${tag}_j$j react feasible 0 0 data/train2 $name $TEMP $((RSEED*100000+it*1000+j)) 50 1 &
     sleep 4
-  done; wait
+  done; wait; touch ~/logs/${tag}.rolldone
+  fi
   env $BENV uv run python scripts/build_rl_recipe.py data/$tag.jsonl ${tag}_j $name data/train2 >> $L 2>&1
   killv
   [ -s data/$tag.jsonl ] || { log "$P it$it: no usable groups"; break; }
