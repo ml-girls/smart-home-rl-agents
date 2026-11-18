@@ -85,3 +85,4 @@ qt4-3  pbase n=50/50  S=0 St=0 Rbar=0.026  S 95% CI [0.00, 0.07]  comps={'r_req'
 [06:15:57] s2A1 it1 trained
 [06:37:53] DEV s2A1dev1: qt4-1  s2A1dev1 n=80/80  S=18 St=15 Rbar=0.556  S 95% CI [0.15, 0.33]  comps={'r_req': 0.8, 'r_valid': 0.87, 'r_goal': 0.53, 'r_time': 0.71}
 [06:37:53] s2A1 it2 rollouts (model=policy seeds 2433..2464)
+{"out": "data/s2A1i2.jsonl", "pool": "s2A1i2_j", "groups": 32, "informative_used": 8, "records": 120, "infra_dropped": 0, "pool_mean_R": 0.5713548453347895, "pool_success": 0.2421875, "recipe": {"REWARD": "bin", "ADV": "grpo", "KAPPA": "0", "SELECT": "random", "POS_BOOST": "0"}}
