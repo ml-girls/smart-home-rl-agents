@@ -50,3 +50,4 @@ qt4-3  psft4t n=50/50  S=0 St=0 Rbar=0.047  S 95% CI [0.00, 0.07]  comps={'r_req
 [23:59:49] STAGE-M (matched outcome-only vs partial-credit) start: iters=3 episodes/iter=24 G=8 builder='ADV=grpo KAPPA=0 SELECT=random POS_BOOST=0 MAX_RECORDS=120' trainer='LR=5e-5 BETA=0.02 CLIP_LO=0.2 CLIP_HI=0.28 EPOCHS=1 ACC=8 MAX_SEQ=120 LOSS_NORM=tokens SEED=0'
 [00:22:56] DEV(valid) s3sft_dev: qt4-1  s3sft_dev n=103/103  S=23 St=22 Rbar=0.565  S 95% CI [0.15, 0.31]  comps={'r_req': 0.76, 'r_valid': 0.83, 'r_goal': 0.56, 'r_time': 0.76}
 [00:22:56] m/out it1 rollouts (model=sft, same 24 validated episodes for both arms)
+{"out": "data/m_out_i1.jsonl", "pool": "m_out_i1_j", "groups": 24, "informative_used": 5, "records": 120, "infra_dropped": 0, "pool_mean_R": 0.628622637144339, "pool_success": 0.2760416666666667, "recipe": {"REWARD": "bin", "ADV": "grpo", "KAPPA": "0", "SELECT": "random", "POS_BOOST": "0"}}
