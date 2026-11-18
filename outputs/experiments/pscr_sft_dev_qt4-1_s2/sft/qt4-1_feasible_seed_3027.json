@@ -1,0 +1,22 @@
+{
+  "seed": 3027,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "sft",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3027.json",
+  "query": "I just realized I am about to start a movie in the living room and will need it cozy so turn on heat pump 1 in the living room to heating mode 6 minutes from now and I also want the dining room ready for dinner so activate AC 1 in the dining room cooling with fan at 30% 20 minutes from now and bump up its fan to 80% 19 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 28,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "sft",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_28.json",
+  "query": "I am folding towels by the washer and want the bathroom ready while I finish here. Kick on bathroom air purifier 1 power on fan 50% 12 minutes from now and 9 minutes after the previous action lower it to power on fan 30% while it stays on. Also switch on bathroom light 1 power on 24 minutes from now so the space is lit when I go check.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

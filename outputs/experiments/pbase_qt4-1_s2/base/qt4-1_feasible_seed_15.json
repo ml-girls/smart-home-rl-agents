@@ -1,0 +1,22 @@
+{
+  "seed": 15,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_15.json",
+  "query": "Folding a pile of laundry by the washer and I want this set up while I am here. Turn on living room light 1 12 minutes from now so the hallway is lit by the time I walk through. Power on bathroom air purifier 1 and set the fan to 30 percent 28 minutes from now because I will be using the shower when I am finished out here. Keep bathroom air purifier 1 powered and bump the fan to 40 percent 6 minutes after the previous action to boost ventilation before I step in.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

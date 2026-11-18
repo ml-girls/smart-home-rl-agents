@@ -1,0 +1,22 @@
+{
+  "seed": 47,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_47.json",
+  "query": "Finishing a report at my desk and want the house ready before guests arrive. Get TV 1 in the living room playing 15 minutes from now so I can test how it sounds from here. Also bring freezer 1 in the kitchen down to temp -18.0°C 22 minutes from now and set it to temp -16.0°C 19 minutes after the previous action because I need the homemade ice cream to firm up quickly and afterwards save energy.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

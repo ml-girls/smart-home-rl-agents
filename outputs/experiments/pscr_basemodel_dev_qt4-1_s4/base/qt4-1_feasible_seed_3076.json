@@ -1,0 +1,22 @@
+{
+  "seed": 3076,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3076.json",
+  "query": "While I am sorting the laundry down here I want the office comfortable for the afternoon meeting so heat pump 1 in the office set to heating mode in 7 minutes from now and air purifier 2 in the office run its fan at 50% in 27 minutes from now and bump it up to 60% 26 minutes after the previous action.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

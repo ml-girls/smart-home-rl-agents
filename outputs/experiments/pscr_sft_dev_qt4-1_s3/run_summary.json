@@ -1,0 +1,26 @@
+{
+  "run_id": "pscr_sft_dev_qt4-1_s3",
+  "generated_at": "2026-11-17T10:17:43",
+  "output_dir": "experiments/pscr_sft_dev_qt4-1_s3",
+  "totals": {
+    "models": 1,
+    "success": 1,
+    "failed": 0
+  },
+  "successful_models": [
+    "sft"
+  ],
+  "failed_models": [],
+  "results": [
+    {
+      "original_model": "sft",
+      "safe_model": "sft",
+      "port": 59421,
+      "success": true,
+      "returncode": 0,
+      "attempts": 1,
+      "phase": "evaluation",
+      "error": ""
+    }
+  ]
+}

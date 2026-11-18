@@ -1,0 +1,22 @@
+{
+  "seed": 18,
+  "query_type": "qt4-3",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-3_feasible_seed_18.json",
+  "query": "Guests are on their way and I need the counter free to fold the warm towels when laundry ends so start dishwasher 1 in the kitchen now and run it and pause dishwasher 1 when dryer 1 in the utility room finishes",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

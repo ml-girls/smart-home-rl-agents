@@ -1,0 +1,22 @@
+{
+  "seed": 3015,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3015.json",
+  "query": "Sorting some cords in the utility room I want the office dimmer light 1 up to 80 in 14 minutes from now and 6 minutes after the previous action push it to 100 plus I’ll have the office fan 1 start at 60% in 28 minutes from now and 25 minutes after the previous action bump it to 70%",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

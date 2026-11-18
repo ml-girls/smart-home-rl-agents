@@ -1,0 +1,640 @@
+{
+  "seed": 3035,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3035.json",
+  "query": "I am chilling in the living room and I want the utility room light 2 turned on in 7 minutes from now and the kitchen refrigerator 1 set to 6.0°C in 30 minutes from now plus 28 minutes after the previous action set it to 1.0°C",
+  "duration": 32.54058155800158,
+  "evaluation_result": {
+    "score": 0,
+    "required_actions": [
+      {
+        "tool": "get_room_devices",
+        "params": {
+          "room_id": "utility_room"
+        },
+        "invoked": true
+      },
+      {
+        "tool": "get_room_devices",
+        "params": {
+          "room_id": "kitchen"
+        },
+        "invoked": true
+      }
+    ],
+    "goals_eval": [
+      {
+        "goal_index": 0,
+        "at_tick": 4200,
+        "tolerance_ticks": 300,
+        "targets_count": 1,
+        "tested_ticks": [
+          3900,
+          3950,
+          4000,
+          4050,
+          4100,
+          4150,
+          4200,
+          4250,
+          4300
+        ],
+        "monotonic_window_clipped": false,
+        "monotonic_window_partially_clipped": false,
+        "monotonic_window_missed": false,
+        "satisfied": true
+      },
+      {
+        "goal_index": 1,
+        "at_tick": 18000,
+        "tolerance_ticks": 300,
+        "targets_count": 1,
+        "tested_ticks": [
+          17700,
+          17750,
+          17800,
+          17850,
+          17900,
+          17950,
+          18000,
+          18050,
+          18100,
+          18150,
+          18200,
+          18250,
+          18300
+        ],
+        "monotonic_window_clipped": false,
+        "monotonic_window_partially_clipped": false,
+        "monotonic_window_missed": false,
+        "satisfied": false
+      },
+      {
+        "goal_index": 2,
+        "at_tick": 34800,
+        "tolerance_ticks": 300,
+        "targets_count": 1,
+        "tested_ticks": [
+          34500,
+          34550,
+          34600,
+          34650,
+          34700,
+          34750,
+          34800,
+          34850,
+          34900,
+          34950,
+          35000,
+          35050,
+          35100
+        ],
+        "monotonic_window_clipped": false,
+        "monotonic_window_partially_clipped": false,
+        "monotonic_window_missed": false,
+        "satisfied": false
+      }
+    ],
+    "total_goals": 3,
+    "satisfied_goals": 1,
+    "optimization": {
+      "selective_fast_forward": true,
+      "monotonic_checkpoints": true,
+      "relevant_room_ids": [
+        "utility_room",
+        "kitchen"
+      ],
+      "rooms_count": 2
+    }
+  },
+  "tools_invoked": [
+    {
+      "tool": "get_rooms",
+      "params": {},
+      "outcome": {
+        "ok": true,
+        "status_code": 200,
+        "error_type": null
+      }
+    },
+    {
+      "tool": "get_room_devices",
+      "params": {
+        "room_id": "utility_room"
+      },
+      "outcome": {
+        "ok": true,
+        "status_code": 200,
+        "error_type": null
+      }
+    },
+    {
+      "tool": "get_room_devices",
+      "params": {
+        "room_id": "kitchen"
+      },
+      "outcome": {
+        "ok": true,
+        "status_code": 200,
+        "error_type": null
+      }
+    },
+    {
+      "tool": "get_device_structure",
+      "params": {
+        "device_id": "kitchen_refrigerator_1"
+      },
+      "outcome": {
+        "ok": true,
+        "status_code": 200,
+        "error_type": null
+      }
+    },
+    {
+      "tool": "schedule_workflow",
+      "params": {
+        "start_time": "2025-08-23 17:28:18",
+        "steps": [
+          {
+            "tool": "execute_command",
+            "args": {
+              "device_id": "utility_room_on_off_light_2",
+              "endpoint_id": 1,
+              "cluster_id": "OnOff",
+              "command_id": "On",
+              "args": {}
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "ok": true,
+        "status_code": 200,
+        "error_type": null
+      }
+    },
+    {
+      "tool": "schedule_workflow",
+      "params": {
+        "start_time": "2025-08-23 17:51:18",
+        "steps": [
+          {
+            "tool": "write_attribute",
+            "args": {
+              "device_id": "kitchen_refrigerator_1",
+              "endpoint_id": 1,
+              "cluster_id": "TemperatureControl",
+              "attribute_id": "TemperatureSetpoint",
+              "value": 600
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "ok": true,
+        "status_code": 200,
+        "error_type": null
+      }
+    },
+    {
+      "tool": "schedule_workflow",
+      "params": {
+        "start_time": "2025-08-23 18:19:18",
+        "steps": [
+          {
+            "tool": "write_attribute",
+            "args": {
+              "device_id": "kitchen_refrigerator_1",
+              "endpoint_id": 1,
+              "cluster_id": "TemperatureControl",
+              "attribute_id": "TemperatureSetpoint",
+              "value": 100
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "ok": true,
+        "status_code": 200,
+        "error_type": null
+      }
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "thought": "First, retrieve the list of rooms to confirm the existence of the utility_room and kitchen.",
+      "action": "get_rooms",
+      "action_input": {},
+      "observation": {
+        "status": {
+          "code": 200,
+          "message": "OK"
+        },
+        "data": {
+          "rooms": [
+            {
+              "room_id": "bathroom",
+              "display_name": "Bathroom"
+            },
+            {
+              "room_id": "kitchen",
+              "display_name": "Kitchen"
+            },
+            {
+              "room_id": "living_room",
+              "display_name": "Living Room"
+            },
+            {
+              "room_id": "office",
+              "display_name": "Office"
+            },
+            {
+              "room_id": "utility_room",
+              "display_name": "Utility Room"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "step": 2,
+      "thought": "Get devices in the utility_room to find light 2.",
+      "action": "get_room_devices",
+      "action_input": {
+        "room_id": "utility_room"
+      },
+      "observation": {
+        "status": {
+          "code": 200,
+          "message": "OK"
+        },
+        "data": {
+          "utility_room_heat_pump_1": {
+            "device_type": "heat_pump"
+          },
+          "utility_room_heat_pump_2": {
+            "device_type": "heat_pump"
+          },
+          "utility_room_laundry_dryer_1": {
+            "device_type": "laundry_dryer"
+          },
+          "utility_room_laundry_washer_1": {
+            "device_type": "laundry_washer"
+          },
+          "utility_room_laundry_washer_2": {
+            "device_type": "laundry_washer"
+          },
+          "utility_room_on_off_light_1": {
+            "device_type": "on_off_light"
+          },
+          "utility_room_on_off_light_2": {
+            "device_type": "on_off_light"
+          }
+        },
+        "error": null
+      }
+    },
+    {
+      "step": 3,
+      "thought": "Retrieve devices in the kitchen to find refrigerator 1.",
+      "action": "get_room_devices",
+      "action_input": {
+        "room_id": "kitchen"
+      },
+      "observation": {
+        "status": {
+          "code": 200,
+          "message": "OK"
+        },
+        "data": {
+          "kitchen_dimmable_light_1": {
+            "device_type": "dimmable_light"
+          },
+          "kitchen_dishwasher_1": {
+            "device_type": "dishwasher"
+          },
+          "kitchen_freezer_1": {
+            "device_type": "freezer"
+          },
+          "kitchen_freezer_2": {
+            "device_type": "freezer"
+          },
+          "kitchen_humidifier_1": {
+            "device_type": "humidifier"
+          },
+          "kitchen_on_off_light_1": {
+            "device_type": "on_off_light"
+          },
+          "kitchen_refrigerator_1": {
+            "device_type": "refrigerator"
+          }
+        },
+        "error": null
+      }
+    },
+    {
+      "step": 4,
+      "thought": "I need to discover the structure of the kitchen refrigerator to know which cluster and attribute control its temperature setpoint.",
+      "action": "get_device_structure",
+      "action_input": {
+        "device_id": "kitchen_refrigerator_1"
+      },
+      "observation": {
+        "status": {
+          "code": 200,
+          "message": "OK"
+        },
+        "data": {
+          "device_id": "kitchen_refrigerator_1",
+          "device_type": "refrigerator",
+          "endpoints": {
+            "0": {
+              "clusters": {
+                "BasicInformation": {
+                  "cluster_id": "BasicInformation",
+                  "attributes": {
+                    "VendorName": {
+                      "value": "LG Electronics",
+                      "type": "str",
+                      "readonly": true
+                    },
+                    "VendorID": {
+                      "value": 1,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "ProductName": {
+                      "value": "Refrigerator",
+                      "type": "str",
+                      "readonly": true
+                    },
+                    "ProductID": {
+                      "value": 2,
+                      "type": "int",
+                      "readonly": true
+                    }
+                  },
+                  "commands": []
+                }
+              }
+            },
+            "1": {
+              "clusters": {
+                "Descriptor": {
+                  "cluster_id": "Descriptor",
+                  "attributes": {
+                    "DeviceTypeList": {
+                      "value": [
+                        {
+                          "DeviceType": 45,
+                          "Revision": 1
+                        }
+                      ],
+                      "type": "list",
+                      "readonly": false
+                    },
+                    "ServerList": {
+                      "value": [
+                        29,
+                        3,
+                        514
+                      ],
+                      "type": "list",
+                      "readonly": false
+                    },
+                    "ClientList": {
+                      "value": [],
+                      "type": "list",
+                      "readonly": false
+                    },
+                    "PartsList": {
+                      "value": [],
+                      "type": "list",
+                      "readonly": false
+                    },
+                    "TagList": {
+                      "value": [
+                        "Refrigerator"
+                      ],
+                      "type": "list",
+                      "readonly": false
+                    }
+                  },
+                  "commands": []
+                },
+                "RTCCMode": {
+                  "cluster_id": "RTCCMode",
+                  "attributes": {
+                    "SupportedModes": {
+                      "value": [
+                        {
+                          "Label": "Normal",
+                          "Mode": 0,
+                          "ModeTags": [
+                            0
+                          ]
+                        },
+                        {
+                          "Label": "Energy Save",
+                          "Mode": 4,
+                          "ModeTags": [
+                            4
+                          ]
+                        },
+                        {
+                          "Label": "Rapid Cool",
+                          "Mode": 16384,
+                          "ModeTags": [
+                            16384
+                          ]
+                        },
+                        {
+                          "Label": "Rapid Freeze",
+                          "Mode": 16385,
+                          "ModeTags": [
+                            16385
+                          ]
+                        }
+                      ],
+                      "type": "list",
+                      "readonly": true
+                    },
+                    "CurrentMode": {
+                      "value": 0,
+                      "type": "int",
+                      "readonly": true
+                    }
+                  },
+                  "commands": [
+                    "ChangeToMode"
+                  ]
+                },
+                "TemperatureControl": {
+                  "cluster_id": "TemperatureControl",
+                  "attributes": {
+                    "TemperatureSetpoint": {
+                      "value": 700,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "MinTemperature": {
+                      "value": 100,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "MaxTemperature": {
+                      "value": 700,
+                      "type": "int",
+                      "readonly": true
+                    }
+                  },
+                  "commands": [
+                    "SetTemperature"
+                  ]
+                },
+                "TemperatureMeasurement": {
+                  "cluster_id": "TemperatureMeasurement",
+                  "attributes": {
+                    "MeasuredValue": {
+                      "value": 700,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "MinMeasuredValue": {
+                      "value": -27315,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "MaxMeasuredValue": {
+                      "value": 32766,
+                      "type": "int",
+                      "readonly": true
+                    }
+                  },
+                  "commands": []
+                }
+              }
+            }
+          }
+        },
+        "error": null
+      }
+    },
+    {
+      "step": 5,
+      "thought": "Schedule the utility room light 2 to turn on at 2025-08-23 17:28:18 using an execute_command step.",
+      "action": "schedule_workflow",
+      "action_input": {
+        "start_time": "2025-08-23 17:28:18",
+        "steps": [
+          {
+            "tool": "execute_command",
+            "args": {
+              "device_id": "utility_room_on_off_light_2",
+              "endpoint_id": 1,
+              "cluster_id": "OnOff",
+              "command_id": "On",
+              "args": {}
+            }
+          }
+        ]
+      },
+      "observation": {
+        "status": {
+          "code": 200,
+          "message": "OK"
+        },
+        "data": {
+          "workflow_id": "8562787f-87b8-4b0f-8bd8-50267ae9f7f2"
+        },
+        "error": null
+      }
+    },
+    {
+      "step": 6,
+      "thought": "Schedule the kitchen refrigerator 1 temperature setpoint to 6.0°C at 2025-08-23 17:51:18, then schedule another workflow to set it to 1.0°C at 2025-08-23 17:51:18 + 28 minutes = 2025-08-23 18:19:18.",
+      "action": "schedule_workflow",
+      "action_input": {
+        "start_time": "2025-08-23 17:51:18",
+        "steps": [
+          {
+            "tool": "write_attribute",
+            "args": {
+              "device_id": "kitchen_refrigerator_1",
+              "endpoint_id": 1,
+              "cluster_id": "TemperatureControl",
+              "attribute_id": "TemperatureSetpoint",
+              "value": 600
+            }
+          }
+        ]
+      },
+      "observation": {
+        "status": {
+          "code": 200,
+          "message": "OK"
+        },
+        "data": {
+          "workflow_id": "6f35f5bd-c022-45ce-af95-38038bfa7ead"
+        },
+        "error": null
+      }
+    },
+    {
+      "step": 7,
+      "thought": "Schedule the second temperature change for the kitchen refrigerator to 1.0°C at 2025-08-23 18:19:18.",
+      "action": "schedule_workflow",
+      "action_input": {
+        "start_time": "2025-08-23 18:19:18",
+        "steps": [
+          {
+            "tool": "write_attribute",
+            "args": {
+              "device_id": "kitchen_refrigerator_1",
+              "endpoint_id": 1,
+              "cluster_id": "TemperatureControl",
+              "attribute_id": "TemperatureSetpoint",
+              "value": 100
+            }
+          }
+        ]
+      },
+      "observation": {
+        "status": {
+          "code": 200,
+          "message": "OK"
+        },
+        "data": {
+          "workflow_id": "807ed124-101c-44a2-a895-75f9752ef095"
+        },
+        "error": null
+      }
+    },
+    {
+      "step": 8,
+      "thought": "Both actions have been scheduled successfully.",
+      "action": "finish",
+      "action_input": {
+        "answer": "The utility room light 2 will turn on at 17:28:18, the kitchen refrigerator 1 will be set to 6.0°C at 17:51:18, and then to 1.0°C at 18:19:18. All tasks are scheduled."
+      },
+      "observation": null
+    }
+  ],
+  "trace_type": "react",
+  "raw_responses": [
+    "{\"thought\":\"First, retrieve the list of rooms to confirm the existence of the utility_room and kitchen.\", \"action\":\"get_rooms\",\"action_input\":\"{}\"}",
+    "{\"thought\":\"Get devices in the utility_room to find light 2.\", \"action\":\"get_room_devices\",\"action_input\":\"{\\\"room_id\\\": \\\"utility_room\\\"}\"}",
+    "{\"thought\":\"Retrieve devices in the kitchen to find refrigerator 1.\", \"action\":\"get_room_devices\",\"action_input\":\"{\\\"room_id\\\": \\\"kitchen\\\"}\"}",
+    "{\"thought\":\"I need to discover the structure of the kitchen refrigerator to know which cluster and attribute control its temperature setpoint.\", \"action\":\"get_device_structure\",\"action_input\":\"{\\\"device_id\\\": \\\"kitchen_refrigerator_1\\\"}\"}",
+    "{\"thought\":\"Schedule the utility room light 2 to turn on at 2025-08-23 17:28:18 using an execute_command step.\", \"action\":\"schedule_workflow\",\"action_input\":\"{\\\"start_time\\\": \\\"2025-08-23 17:28:18\\\", \\\"steps\\\": [{\\\"tool\\\": \\\"execute_command\\\", \\\"args\\\": {\\\"device_id\\\": \\\"utility_room_on_off_light_2\\\", \\\"endpoint_id\\\": 1, \\\"cluster_id\\\": \\\"OnOff\\\", \\\"command_id\\\": \\\"On\\\", \\\"args\\\": {}}}]}\"}",
+    "{\"thought\":\"Schedule the kitchen refrigerator 1 temperature setpoint to 6.0°C at 2025-08-23 17:51:18, then schedule another workflow to set it to 1.0°C at 2025-08-23 17:51:18 + 28 minutes = 2025-08-23 18:19:18.\", \"action\":\"schedule_workflow\",\"action_input\":\"{\\\"start_time\\\": \\\"2025-08-23 17:51:18\\\", \\\"steps\\\": [{\\\"tool\\\": \\\"write_attribute\\\", \\\"args\\\": {\\\"device_id\\\": \\\"kitchen_refrigerator_1\\\", \\\"endpoint_id\\\": 1, \\\"cluster_id\\\": \\\"TemperatureControl\\\", \\\"attribute_id\\\": \\\"TemperatureSetpoint\\\", \\\"value\\\": 600}}]}\"}",
+    "{\"thought\":\"Schedule the second temperature change for the kitchen refrigerator to 1.0°C at 2025-08-23 18:19:18.\", \"action\":\"schedule_workflow\",\"action_input\":\"{\\\"start_time\\\": \\\"2025-08-23 18:19:18\\\", \\\"steps\\\": [{\\\"tool\\\": \\\"write_attribute\\\", \\\"args\\\": {\\\"device_id\\\": \\\"kitchen_refrigerator_1\\\", \\\"endpoint_id\\\": 1, \\\"cluster_id\\\": \\\"TemperatureControl\\\", \\\"attribute_id\\\": \\\"TemperatureSetpoint\\\", \\\"value\\\": 100}}]}\"}",
+    "{\"thought\":\"Both actions have been scheduled successfully.\", \"action\":\"finish\",\"action_input\":\"{\\\"answer\\\": \\\"The utility room light 2 will turn on at 17:28:18, the kitchen refrigerator 1 will be set to 6.0°C at 17:51:18, and then to 1.0°C at 18:19:18. All tasks are scheduled.\\\"}\"}"
+  ],
+  "final_answer": "The utility room light 2 will turn on at 17:28:18, the kitchen refrigerator 1 will be set to 6.0°C at 17:51:18, and then to 1.0°C at 18:19:18. All tasks are scheduled."
+}

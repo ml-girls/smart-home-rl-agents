@@ -1,0 +1,22 @@
+{
+  "seed": 3034,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3034.json",
+  "query": "I am just lounging on the couch and the office will get busy so could you set blinds 1 in the utility room to 70 percent closed in 14 minutes from now, also start AC 1 in the office to cooling with fan at 40 percent in 29 minutes from now, plus lower it to 30 percent 15 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

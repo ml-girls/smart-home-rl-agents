@@ -1,0 +1,26 @@
+{
+  "run_id": "pscr_basemodel_dev_qt4-1_s3",
+  "generated_at": "2026-11-17T12:01:32",
+  "output_dir": "experiments/pscr_basemodel_dev_qt4-1_s3",
+  "totals": {
+    "models": 1,
+    "success": 1,
+    "failed": 0
+  },
+  "successful_models": [
+    "base"
+  ],
+  "failed_models": [],
+  "results": [
+    {
+      "original_model": "base",
+      "safe_model": "base",
+      "port": 55519,
+      "success": true,
+      "returncode": 0,
+      "attempts": 1,
+      "phase": "evaluation",
+      "error": ""
+    }
+  ]
+}

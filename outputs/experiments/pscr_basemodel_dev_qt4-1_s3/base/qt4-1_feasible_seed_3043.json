@@ -1,0 +1,22 @@
+{
+  "seed": 3043,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3043.json",
+  "query": "Just realized the kitchen could use some drying while I am lounging so dehumidifier 1 in the kitchen set to fan 30% in 24 minutes from now and I need the bathroom to stay fresh so humidifier 1 in the bathroom set to fan 30% 18 minutes after the previous action plus bump up it to fan 50% 22 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

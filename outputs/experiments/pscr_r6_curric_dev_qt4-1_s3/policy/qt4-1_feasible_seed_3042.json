@@ -1,0 +1,22 @@
+{
+  "seed": 3042,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3042.json",
+  "query": "I'm kicking back on the couch and want the air fresh before my shower, so turn on the bathroom air purifier 1 to 50% fan in 21 minutes from now, also close the kitchen blinds 1 to 85% in 28 minutes after the previous action, then bump the bathroom air purifier 1 fan to 70% in 19 minutes after the previous action, and finally adjust the kitchen blinds 1 to 60% in 16 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

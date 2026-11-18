@@ -1,0 +1,22 @@
+{
+  "seed": 50,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_50.json",
+  "query": "Quick heads up I am rinsing dishes at the sink and want to get the rooms ready before I jump into a shower. Turn on bathroom air purifier 1 and bump the fan to 40% 20 minutes from now. Also switch on utility room light 1 25 minutes from now since I will be checking the washer and need the room lit up.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

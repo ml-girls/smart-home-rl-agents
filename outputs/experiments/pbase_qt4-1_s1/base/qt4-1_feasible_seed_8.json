@@ -1,0 +1,22 @@
+{
+  "seed": 8,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_8.json",
+  "query": "Quick thing while I'm on the couch reading, turn on kitchen light 1 6 minutes from now because I'll head to the kitchen to grab a snack, and also for privacy and to soften the sunrise start bathroom blinds 1 at 75.0% closed 9 minutes from now and adjust it to 15.0% closed 11 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

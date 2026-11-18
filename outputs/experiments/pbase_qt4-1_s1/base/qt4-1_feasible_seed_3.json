@@ -1,0 +1,22 @@
+{
+  "seed": 3,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_3.json",
+  "query": "I am folding towels by the washer and want to check the shower without walking down a dark hallway, turn on bathroom light 1 9 minutes from now so I can peek into the stall. I am finishing a laundry load here in the utility room and want soft light for folding and brighter light for sorting, power up utility room dimmer light 1 20 minutes from now at level 40 and increase it to level 70 25 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

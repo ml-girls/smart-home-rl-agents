@@ -1,0 +1,22 @@
+{
+  "seed": 3037,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3037.json",
+  "query": "Just finished washing up and thought the kids might need a soft glow later so turn on light 1 in the kids room 8 minutes from now and set freezer 1 in the kitchen to minus 18.0°C 11 minutes from now and adjust it to minus 19.0°C 30 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

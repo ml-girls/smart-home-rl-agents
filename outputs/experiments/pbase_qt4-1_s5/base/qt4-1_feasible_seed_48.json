@@ -1,0 +1,22 @@
+{
+  "seed": 48,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_48.json",
+  "query": "While I am rinsing a bowl in the kitchen I just remembered the little office sprout needs light so turn on office light 1 in the office 22 minutes from now. While I am filling a thermos at the kitchen sink I want the drink chilled fast and brought back to normal for storage so set kitchen refrigerator 1 to 1.0°C 30 minutes from now and set it to 5.0°C 21 minutes after the previous action.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

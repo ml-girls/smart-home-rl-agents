@@ -1,0 +1,22 @@
+{
+  "seed": 3019,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "sft",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3019.json",
+  "query": "I am prepping breakfast in the kitchen and want the utility room blinds 1 to be 95 percent closed in 7 minutes from now and also have the utility room dimmer light 1 set to level 100 in 25 minutes from now and 19 minutes after the previous action adjust the blinds 1 to 35 percent closed and 21 minutes after the previous action dim the dimmer light 1 down to level 40",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 2,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_2.json",
+  "query": "I'm just finishing up in the shower and want the living room ready by the time I step out. Bring the living room blinds 1 down to 65.0% closed in 16 minutes from now, and then pull it fully closed 10 minutes after the previous action so the afternoon sun doesn't hit the sofa. Also power on the living room fan 1 and run it at 60% in 30 minutes from now, and then bump it to 80% 26 minutes after the previous action to cool the seating area before I get there.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 3059,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3059.json",
+  "query": "As I whisk eggs I need blinds 1 in the living room to close to 65.0% in 13 minutes from now and it to open to 5.0% 15 minutes after the previous action plus heat pump 1 in the bedroom to go into heating mode in 30 minutes from now",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

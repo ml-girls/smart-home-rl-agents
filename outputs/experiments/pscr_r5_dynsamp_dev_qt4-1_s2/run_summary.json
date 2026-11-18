@@ -1,0 +1,26 @@
+{
+  "run_id": "pscr_r5_dynsamp_dev_qt4-1_s2",
+  "generated_at": "2026-11-17T18:35:26",
+  "output_dir": "experiments/pscr_r5_dynsamp_dev_qt4-1_s2",
+  "totals": {
+    "models": 1,
+    "success": 1,
+    "failed": 0
+  },
+  "successful_models": [
+    "policy"
+  ],
+  "failed_models": [],
+  "results": [
+    {
+      "original_model": "policy",
+      "safe_model": "policy",
+      "port": 42719,
+      "success": true,
+      "returncode": 0,
+      "attempts": 1,
+      "phase": "evaluation",
+      "error": ""
+    }
+  ]
+}

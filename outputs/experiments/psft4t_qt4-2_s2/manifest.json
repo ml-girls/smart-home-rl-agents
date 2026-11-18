@@ -1,0 +1,41 @@
+{
+  "schema": "simuhome-eval-spec-v1",
+  "created_at": "2026-11-17T22:16:58",
+  "run_id": "psft4t_qt4-2_s2",
+  "spec_path": "evaluation_spec.yaml",
+  "spec_source_path": "/home/ec2-user/SimuHome/specs/psft4t_qt4-2_s2.yaml",
+  "spec_sha256": "ef4da9b519bd2ccb9e59604a07bc0b47e158d5632034a74adcddad0180f791e9",
+  "resolved": {
+    "run_id": "psft4t_qt4-2_s2",
+    "output_root": "experiments",
+    "strategy": {
+      "name": "react",
+      "timeout": 180.0,
+      "temperature": 0.0,
+      "max_steps": 20
+    },
+    "orchestration": {
+      "max_workers": 2,
+      "simulator_start_timeout": 240,
+      "simulator_start_retries": 3,
+      "evaluation_retries": 1,
+      "allow_partial_start": true
+    },
+    "selection": {
+      "episode_dir": "data/benchmark",
+      "qt": "qt4-2",
+      "case": "feasible",
+      "seed": "13,14,15,16,17,18,19,20,21,22"
+    },
+    "models": [
+      {
+        "model": "sft",
+        "api_base": "http://127.0.0.1:8001/v1",
+        "api_key": "<redacted>",
+        "judge_model": "accounts/fireworks/models/gpt-oss-120b",
+        "judge_api_base": "https://api.fireworks.ai/inference/v1",
+        "judge_api_key": "<redacted>"
+      }
+    ]
+  }
+}

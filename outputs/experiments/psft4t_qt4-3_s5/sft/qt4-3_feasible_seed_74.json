@@ -1,0 +1,22 @@
+{
+  "seed": 74,
+  "query_type": "qt4-3",
+  "case": "feasible",
+  "model": "sft",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-3_feasible_seed_74.json",
+  "query": "I just moved the drying rugs and don't want lint kicked up. Wait for dryer 1 in the utility room to finish. After 14 minutes start robot vacuum 1 in the office and set it to Running state.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

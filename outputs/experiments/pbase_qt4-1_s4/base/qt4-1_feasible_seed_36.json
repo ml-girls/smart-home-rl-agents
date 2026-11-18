@@ -1,0 +1,22 @@
+{
+  "seed": 36,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_36.json",
+  "query": "Quick heads up I am rinsing off and do not want to step straight into bright light so pull blinds 1 in living room to 85.0 percent closed 5 minutes from now and 21 minutes after the previous action move it to 65.0 percent closed. Also I am drying off and want the bathroom ready for evening prep so switch on dimmer light 1 in bathroom to power on and level 100 30 minutes from now and 14 minutes after the previous action reduce it to power on and level 90",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

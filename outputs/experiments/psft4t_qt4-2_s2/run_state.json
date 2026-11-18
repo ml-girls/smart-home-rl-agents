@@ -1,0 +1,28 @@
+{
+  "run_id": "psft4t_qt4-2_s2",
+  "created_at": "2026-11-17T22:16:58",
+  "updated_at": "2026-11-17T22:30:12",
+  "models": {
+    "sft": {
+      "model": "sft",
+      "status": "pending",
+      "attempts": 1,
+      "returncode": 0,
+      "error": "",
+      "port": 34943,
+      "updated_at": "2026-11-17T22:30:12",
+      "episode_progress": {
+        "total": 10,
+        "observed_files": 10,
+        "completed": 9,
+        "pending": 1,
+        "completed_without_runtime_error": 9,
+        "runtime_errors": 1,
+        "invalid_files": 0,
+        "completion_rate": 90.0,
+        "updated_at": "2026-11-17T22:30:12",
+        "last_completed_file": "qt4-2_feasible_seed_22.json"
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "run_id": "pbase_qt4-1_s3",
+  "created_at": "2026-11-18T00:55:45",
+  "updated_at": "2026-11-18T01:16:33",
+  "models": {
+    "base": {
+      "model": "base",
+      "status": "pending",
+      "attempts": 1,
+      "returncode": 0,
+      "error": "",
+      "port": 60431,
+      "updated_at": "2026-11-18T01:16:33",
+      "episode_progress": {
+        "total": 10,
+        "observed_files": 10,
+        "completed": 4,
+        "pending": 6,
+        "completed_without_runtime_error": 4,
+        "runtime_errors": 6,
+        "invalid_files": 0,
+        "completion_rate": 40.0,
+        "updated_at": "2026-11-18T01:16:33",
+        "last_completed_file": "qt4-1_feasible_seed_29.json"
+      }
+    }
+  }
+}

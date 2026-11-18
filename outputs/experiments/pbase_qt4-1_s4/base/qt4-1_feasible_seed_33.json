@@ -1,0 +1,22 @@
+{
+  "seed": 33,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_33.json",
+  "query": "While I am wiping down counters and juggling platters I want the humidity sorted and the living room cozy. Turn on dehumidifier 1 in the kitchen 13 minutes from now with the fan at 30% and keep it powered on plus set the fan to 70% 20 minutes after the previous action to dry things out gently. Also start heat pump 1 in the living room 22 minutes from now in heating mode because I am over here preparing food and want it comfortable when I carry dishes through.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 14,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_14.json",
+  "query": "I am still in bed reading and want to time a few things while I finish. Close blinds 2 in living room fully closed 13 minutes from now because I do not want street glare on the plants. Also get TV 1 in bedroom playing 28 minutes from now so it is ready when I get up. Plus nudge it to 65.0% closed 28 minutes after the previous action to keep a softer glow in the living room.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

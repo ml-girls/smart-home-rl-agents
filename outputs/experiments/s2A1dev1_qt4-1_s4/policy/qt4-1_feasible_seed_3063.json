@@ -1,0 +1,22 @@
+{
+  "seed": 3063,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3063.json",
+  "query": "I am just chilling on the couch and I want the air purifier 2 in bathroom to start at 12 minutes from now set to fan 40% and 6 minutes after the previous action bump it to fan 60% also get the air purifier 1 in bathroom going at 24 minutes from now at fan 40% and 16 minutes after the previous action crank it up to fan 60%",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

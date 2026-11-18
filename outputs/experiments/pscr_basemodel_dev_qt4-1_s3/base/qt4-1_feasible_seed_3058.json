@@ -1,0 +1,22 @@
+{
+  "seed": 3058,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3058.json",
+  "query": "I am wrapping up some emails and think the kitchen refrigerator 1 should be set to temp 2.0°C in 7 minutes from now, and the utility room AC 1 should be set to cooling + fan 30% in 13 minutes from now, once that is done I want the kitchen refrigerator 1 to change to temp 3.0°C 12 minutes after the previous action, and once that is done the utility room AC 1 to switch to cooling + fan 60% 9 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

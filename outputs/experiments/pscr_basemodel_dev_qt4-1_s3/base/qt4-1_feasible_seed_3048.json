@@ -1,0 +1,22 @@
+{
+  "seed": 3048,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3048.json",
+  "query": "While I finish arranging plates in the dining area I am about to start dinner prep and could you have the living room dehumidifier 1 set its fan to 70% 17 minutes from now, 9 minutes after the previous action lower it to 50% plus could you get the dining room humidifier 1 set its fan to 40% 29 minutes from now, 17 minutes after the previous action raise it to 60%",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

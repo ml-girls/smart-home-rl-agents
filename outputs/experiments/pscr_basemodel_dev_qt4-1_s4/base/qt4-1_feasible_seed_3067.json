@@ -1,0 +1,22 @@
+{
+  "seed": 3067,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3067.json",
+  "query": "Since I am making coffee I want the living room dehumidifier 1 to kick in at 5 minutes from now at 70% fan and the dining room air purifier 1 to start up in 7 minutes from now at 40% fan also boost it to 70% fan 21 minutes after the previous action and finally bring the living room dehumidifier 1 down to 50% fan 24 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

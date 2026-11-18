@@ -1,0 +1,22 @@
+{
+  "seed": 3032,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3032.json",
+  "query": "I am finishing a cup of coffee in the kitchen and thinking about a quick shower so turn on light 1 in the bathroom in 5 minutes from now, set air purifier 1 in the bathroom to fan 80% in 7 minutes from now, and 13 minutes after the previous action reduce it to fan 50%",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

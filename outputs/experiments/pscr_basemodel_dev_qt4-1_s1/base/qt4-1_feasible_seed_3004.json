@@ -1,0 +1,22 @@
+{
+  "seed": 3004,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3004.json",
+  "query": "I just finished a quick shower and want humidifier 1 in the bathroom to run the fan at 80% in 27 minutes from now and I also need fan 1 in the utility room to spin at 60% 28 minutes after the previous action plus later humidifier 1 in the bathroom should bump the fan up to 70% 7 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

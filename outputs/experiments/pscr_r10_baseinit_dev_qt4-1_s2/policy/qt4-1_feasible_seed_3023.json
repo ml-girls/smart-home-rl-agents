@@ -1,0 +1,22 @@
+{
+  "seed": 3023,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3023.json",
+  "query": "Just realized I need the air drier while I crunch these numbers, so could you power up dehumidifier 1 in the office at 6 minutes from now set fan 80% and also turn on light 1 in the office at 13 minutes from now and finally set its fan to 70% at 18 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

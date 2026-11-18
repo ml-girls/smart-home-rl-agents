@@ -1,0 +1,22 @@
+{
+  "seed": 3024,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3024.json",
+  "query": "While I am whipping up a quick breakfast I want AC 1 in the living room to start cooling with fan at 40 percent in 20 minutes from now and dimmer light 1 in the living room set to level 30 in 21 minutes from now plus 20 minutes after the previous action raise it to level 40",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

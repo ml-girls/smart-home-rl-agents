@@ -1,0 +1,22 @@
+{
+  "seed": 3050,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3050.json",
+  "query": "I am sorting the cleaning supplies and I want bathroom dimmer light 1 to go to level 70 in 7 minutes from now and kitchen dimmer light 1 to go to level 80 in 17 minutes from now. Now I also need bathroom dimmer light 1 down to level 40 15 minutes after the previous action and kitchen dimmer light 1 down to level 30 24 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

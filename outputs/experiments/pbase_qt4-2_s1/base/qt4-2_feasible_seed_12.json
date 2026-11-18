@@ -1,0 +1,22 @@
+{
+  "seed": 12,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-2_feasible_seed_12.json",
+  "query": "Laundry is almost done and I will relax in the living room. 9 minutes after the dryer 1 in the bathroom finishes, turn on light 1 in the living room and set refrigerator 1 in the kitchen to 5.0 C",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

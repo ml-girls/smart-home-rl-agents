@@ -1,0 +1,26 @@
+{
+  "run_id": "pbase_qt4-3_s3",
+  "generated_at": "2026-11-18T01:40:14",
+  "output_dir": "experiments/pbase_qt4-3_s3",
+  "totals": {
+    "models": 1,
+    "success": 1,
+    "failed": 0
+  },
+  "successful_models": [
+    "base"
+  ],
+  "failed_models": [],
+  "results": [
+    {
+      "original_model": "base",
+      "safe_model": "base",
+      "port": 56055,
+      "success": true,
+      "returncode": 0,
+      "attempts": 1,
+      "phase": "evaluation",
+      "error": ""
+    }
+  ]
+}

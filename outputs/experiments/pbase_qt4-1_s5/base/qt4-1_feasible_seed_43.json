@@ -1,0 +1,22 @@
+{
+  "seed": 43,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_43.json",
+  "query": "I am still in bed skimming the plan and want to stage a few things, pull down living room blinds 1 to 75.0% closed 19 minutes from now to cut the streetlight glare, switch on kitchen light 1 in the kitchen 27 minutes from now so the counter is ready for coffee, and move living room blinds 1 to 50.0% closed 16 minutes after the previous action so the plants get a bit of morning sun",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

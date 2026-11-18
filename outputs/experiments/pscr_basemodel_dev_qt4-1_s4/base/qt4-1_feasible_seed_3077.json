@@ -1,0 +1,22 @@
+{
+  "seed": 3077,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3077.json",
+  "query": "I just finished my shower and want the bathroom air balanced turn on dehumidifier 2 in the bathroom set fan to 60% in 6 minutes from now. I also need a little moisture back activate humidifier 1 in the bathroom set fan to 60% in 9 minutes from now. After those run I will be out of the house and want them to finish gradually turn on dehumidifier 2 in the bathroom set fan to 40% 5 minutes after the previous action and start humidifier 1 in the bathroom set fan to 40% 17 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

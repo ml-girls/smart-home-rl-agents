@@ -1,0 +1,26 @@
+{
+  "run_id": "pscr_r2_drgrpo_dev_qt4-1_s2",
+  "generated_at": "2026-11-17T15:22:01",
+  "output_dir": "experiments/pscr_r2_drgrpo_dev_qt4-1_s2",
+  "totals": {
+    "models": 1,
+    "success": 1,
+    "failed": 0
+  },
+  "successful_models": [
+    "policy"
+  ],
+  "failed_models": [],
+  "results": [
+    {
+      "original_model": "policy",
+      "safe_model": "policy",
+      "port": 51169,
+      "success": true,
+      "returncode": 0,
+      "attempts": 1,
+      "phase": "evaluation",
+      "error": ""
+    }
+  ]
+}

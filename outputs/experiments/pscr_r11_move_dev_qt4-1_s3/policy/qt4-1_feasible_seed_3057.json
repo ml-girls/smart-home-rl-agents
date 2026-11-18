@@ -1,0 +1,22 @@
+{
+  "seed": 3057,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3057.json",
+  "query": "I am wrapping up a report at my desk and thought the kitchen AC 2 should start cooling with the fan at 40% in 9 minutes from now, 13 minutes after the previous action bump its fan to 50% while I step out for a quick snack, also the utility room dimmer light 1 needs to dim to level 20 in 28 minutes from now for a brief inventory check, 30 minutes after the previous action raise it to level 100 when I begin the laundry",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

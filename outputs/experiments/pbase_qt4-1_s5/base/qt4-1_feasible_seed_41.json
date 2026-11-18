@@ -1,0 +1,22 @@
+{
+  "seed": 41,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_41.json",
+  "query": "Okay, I am on the floor with the kids finishing a story so I cannot run between rooms, set freezer 1 in kitchen 10 minutes from now to -23.0°C so the ice cream firms up for their bedtime snack, and 17 minutes after the previous action set it to -17.0°C to stop it getting rock hard. Also set blinds 1 in bathroom 27 minutes from now to 55.0% closed to dim the light for the bath, and 14 minutes after the previous action set it to fully open so the room can air out afterward.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

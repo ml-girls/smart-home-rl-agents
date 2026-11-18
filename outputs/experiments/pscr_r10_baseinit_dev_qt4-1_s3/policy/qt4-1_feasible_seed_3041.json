@@ -1,0 +1,22 @@
+{
+  "seed": 3041,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3041.json",
+  "query": "Since I am sorting supplies in the utility room I want the living room blinds 1 to be 25 percent closed in 7 minutes from now and the kitchen refrigerator 1 set to 2.0°C 8 minutes after the previous action then drop it to 1.0°C 19 minutes after the previous action and finally raise the living room blinds 1 to 55 percent closed 25 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 30,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_30.json",
+  "query": "I am folding a pile of damp towels over here and want the lights timed so I do not keep running between rooms. Put dimmer light 1 in the utility room on at 70% 5 minutes from now, and 24 minutes after the previous action bring it down to 60%. Also switch on light 1 in the kitchen 11 minutes from now so the countertop is lit when I pop in to check the timer.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

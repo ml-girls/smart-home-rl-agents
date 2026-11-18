@@ -1,0 +1,22 @@
+{
+  "seed": 2,
+  "query_type": "qt4-3",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-3_feasible_seed_2.json",
+  "query": "Kids are doing a paint craft and I need the kitchen free to rinse stuff, so start washer 1 in the bathroom on Heavy mode now and pause it when dishwasher 1 in the kitchen finishes",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

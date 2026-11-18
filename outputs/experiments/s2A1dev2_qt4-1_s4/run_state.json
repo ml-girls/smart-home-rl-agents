@@ -1,0 +1,28 @@
+{
+  "run_id": "s2A1dev2_qt4-1_s4",
+  "created_at": "2026-11-18T08:02:16",
+  "updated_at": "2026-11-18T08:28:00",
+  "models": {
+    "policy": {
+      "model": "policy",
+      "status": "pending",
+      "attempts": 1,
+      "returncode": 0,
+      "error": "",
+      "port": 58829,
+      "updated_at": "2026-11-18T08:28:00",
+      "episode_progress": {
+        "total": 20,
+        "observed_files": 20,
+        "completed": 14,
+        "pending": 6,
+        "completed_without_runtime_error": 14,
+        "runtime_errors": 6,
+        "invalid_files": 0,
+        "completion_rate": 70.0,
+        "updated_at": "2026-11-18T08:28:00",
+        "last_completed_file": "qt4-1_feasible_seed_3080.json"
+      }
+    }
+  }
+}

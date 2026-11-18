@@ -1,0 +1,26 @@
+{
+  "run_id": "psft4t_qt4-2_rr2",
+  "generated_at": "2026-11-17T22:36:23",
+  "output_dir": "experiments/psft4t_qt4-2_rr2",
+  "totals": {
+    "models": 1,
+    "success": 1,
+    "failed": 0
+  },
+  "successful_models": [
+    "sft"
+  ],
+  "failed_models": [],
+  "results": [
+    {
+      "original_model": "sft",
+      "safe_model": "sft",
+      "port": 40271,
+      "success": true,
+      "returncode": 0,
+      "attempts": 1,
+      "phase": "evaluation",
+      "error": ""
+    }
+  ]
+}

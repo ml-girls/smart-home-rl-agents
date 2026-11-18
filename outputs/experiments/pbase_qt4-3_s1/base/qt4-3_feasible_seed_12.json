@@ -1,0 +1,22 @@
+{
+  "seed": 12,
+  "query_type": "qt4-3",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-3_feasible_seed_12.json",
+  "query": "Trying to catch golden hour for photos so the outfit needs to be dry now, but I want to pause it when the other load finishes so I can swap in the heavy blanket. Start dryer 1 in the utility room at Normal dryness level now and pause dryer 1 in the utility room when dryer 1 in the bathroom finishes.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

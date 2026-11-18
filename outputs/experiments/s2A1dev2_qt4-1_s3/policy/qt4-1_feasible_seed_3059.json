@@ -1,0 +1,22 @@
+{
+  "seed": 3059,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3059.json",
+  "query": "As I whisk eggs I need blinds 1 in the living room to close to 65.0% in 13 minutes from now and it to open to 5.0% 15 minutes after the previous action plus heat pump 1 in the bedroom to go into heating mode in 30 minutes from now",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}
