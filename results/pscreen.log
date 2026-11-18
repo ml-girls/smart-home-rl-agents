@@ -75,3 +75,4 @@ qt4-3  pbase n=50/50  S=0 St=0 Rbar=0.026  S 95% CI [0.00, 0.07]  comps={'r_req'
 [04:28:10] QUEUE: ARM=A RSEED=1
 [04:28:10] AB start s2A1: builder='REWARD=bin ADV=grpo KAPPA=0 SELECT=random POS_BOOST=0' iters=3 episodes/iter=32
 [04:29:30] s2A1 it1 rollouts (model=sft seeds 2401..2432)
+{"out": "data/s2A1i1.jsonl", "pool": "s2A1i1_j", "groups": 32, "informative_used": 5, "records": 120, "infra_dropped": 0, "pool_mean_R": 0.508495473901043, "pool_success": 0.18359375, "recipe": {"REWARD": "bin", "ADV": "grpo", "KAPPA": "0", "SELECT": "random", "POS_BOOST": "0"}}
