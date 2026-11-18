@@ -32,6 +32,7 @@ The SimuHome evaluator checks device state only in a +-30 s window around the go
 | SFT (paper recipe) | QT4-1 | 12 | 10 | 2 |
 | SFT (paper recipe) | QT4-2 | 9 | 0 | 9 |
 | SFT (paper recipe) | QT4-3 | 0 | 0 | 0 |
+| GRPO A outcome-only, replicate 1 | QT4-1 | 2 | 0 | 2 |
 
 ## Worked example (QT4-2, SFT, seed 48)
 
@@ -63,6 +64,7 @@ Same SFT checkpoint, same training episodes, same budget; only the reward differ
 | SFT (paper recipe) | 12/80 (15%) | 10/80 (12%) |
 | A outcome-only reward (bin), replicate 1, after iteration 1 | 18/80 (22%) | 15/80 (19%) |
 | A outcome-only reward (bin), replicate 1, after iteration 2 | 12/80 (15%) | 8/80 (10%) |
+| A outcome-only reward (bin), replicate 1, after iteration 3 | 18/80 (22%) | 14/80 (18%) |
 
 ## Stage 1: dev results (QT4-1, 80 episodes, one update per recipe)
 
