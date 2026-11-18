@@ -12,6 +12,8 @@ if [ ! -f ~/logs/pbase.done ]; then
     specs/run_eval_splits.sh pbase base 8001
     uv run python scripts/metrics.py pbase base >> $L 2>&1; touch ~/logs/pbase.done; }
 fi
+[ -f ~/logs/move_T0.txt ] && export T0_OVERRIDE="$(cat ~/logs/move_T0.txt)"
+log "A/B/C trainer recipe: ${T0_OVERRIDE:-default (lr 2e-5, 1 epoch, ACC 8)}"
 for rseed in 1 2; do
   for arm in A B C; do
     [ -f ~/logs/s2${arm}${rseed}.done ] && continue

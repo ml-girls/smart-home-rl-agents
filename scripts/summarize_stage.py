@@ -38,6 +38,7 @@ RECIPES = [
     ("r8_posboost", "R8 positive-sample boost (+0.5 advantage on successes)"),
     ("r9_turncred", "R9 turn-level credit on schedule_workflow turns"),
     ("r10_baseinit", "R10 RL from base Qwen3-4B (no SFT), Eq.1 reward"),
+    ("r11_move", "R11 movement recipe on R0 data: lr 5e-5, 2 epochs, 120 steps, KL early-stop 0.03"),
 ]
 sft, basem = load("pscr_sft_dev"), load("pscr_basemodel_dev")
 ps, p3, pb = load("psft4t"), load("s3rl"), load("pbase")

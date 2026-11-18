@@ -61,7 +61,6 @@ Same SFT checkpoint, same training episodes, same budget; only the reward differ
 | Model | Dev success | Dev strict |
 |---|---|---|
 | SFT (paper recipe) | 12/80 (15%) | 10/80 (12%) |
-| A outcome-only reward (bin), replicate 1, after iteration 1 | 13/80 (16%) | 9/80 (11%) |
 
 ## Stage 1: dev results (QT4-1, 80 episodes, one update per recipe)
 
@@ -81,6 +80,7 @@ Same SFT checkpoint, same training episodes, same budget; only the reward differ
 | R8 positive-sample boost (+0.5 advantage on successes) | 16/80 (20%, CI 13-30%) | 16 / 14 / 0.515 (+4 vs SFT; +1 vs R0) | 10/42 |
 | R9 turn-level credit on schedule_workflow turns | 14/80 (18%, CI 11-27%) | 14 / 10 / 0.485 (+2 vs SFT; -1 vs R0) | 7/42 |
 | R10 RL from base Qwen3-4B (no SFT), Eq.1 reward | 0/80 (0%, CI -0-5%) | 0 / 0 / 0.056 (-12 vs SFT; -15 vs R0) | 0/42 |
+| R11 movement recipe on R0 data: lr 5e-5, 2 epochs, 120 steps, KL early-stop 0.03 | pending / failed | | |
 
 ## Data hygiene (leakage audit, `scripts/leak_audit.py`)
 
