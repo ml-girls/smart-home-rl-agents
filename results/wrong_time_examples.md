@@ -5,6 +5,7 @@ The SimuHome evaluator checks device state only in a +-30 s window around the go
 | Model | Split | Benchmark successes | of which strict | counted as success but wrong time |
 |---|---|---|---|---|
 | Base Qwen3-4B | QT4-1 | 0 | 0 | 0 |
+| Base Qwen3-4B | QT4-2 | 1 | 0 | 1 |
 | SFT (paper recipe) | QT4-1 | 12 | 10 | 2 |
 | SFT (paper recipe) | QT4-2 | 9 | 0 | 9 |
 | SFT (paper recipe) | QT4-3 | 0 | 0 | 0 |
