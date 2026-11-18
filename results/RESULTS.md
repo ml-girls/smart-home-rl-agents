@@ -56,6 +56,7 @@ The paper reports only the official success rate; on QT4-2 about half of `main`'
 
 | Model | Dev success | Dev strict |
 |---|---|---|
+| SFT (paper recipe) | 23/103 (22%) | 22/103 (21%) |
 
 ## Stage 1: dev results (QT4-1, 80 episodes, one update per recipe)
 

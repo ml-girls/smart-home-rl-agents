@@ -48,3 +48,5 @@ qt4-3  psft4t n=50/50  S=0 St=0 Rbar=0.047  S 95% CI [0.00, 0.07]  comps={'r_req
 [23:58:38] DEV pscr_r10_baseinit_dev: qt4-1  pscr_r10_baseinit_dev n=80/80  S=0 St=0 Rbar=0.056  S 95% CI [-0.00, 0.05]  comps={'r_req': 0.16, 'r_valid': 0.21, 'r_goal': 0.08, 'r_time': 0.11}
 [23:58:48] STAGE1 DONE
 [23:59:49] STAGE-M (matched outcome-only vs partial-credit) start: iters=3 episodes/iter=24 G=8 builder='ADV=grpo KAPPA=0 SELECT=random POS_BOOST=0 MAX_RECORDS=120' trainer='LR=5e-5 BETA=0.02 CLIP_LO=0.2 CLIP_HI=0.28 EPOCHS=1 ACC=8 MAX_SEQ=120 LOSS_NORM=tokens SEED=0'
+[00:22:56] DEV(valid) s3sft_dev: qt4-1  s3sft_dev n=103/103  S=23 St=22 Rbar=0.565  S 95% CI [0.15, 0.31]  comps={'r_req': 0.76, 'r_valid': 0.83, 'r_goal': 0.56, 'r_time': 0.76}
+[00:22:56] m/out it1 rollouts (model=sft, same 24 validated episodes for both arms)
