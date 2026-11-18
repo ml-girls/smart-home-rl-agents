@@ -60,3 +60,5 @@ qt4-3  pbase n=50/50  S=0 St=0 Rbar=0.026  S 95% CI [0.00, 0.07]  comps={'r_req'
 [01:49:35] s2A1 it1 rollouts (model=sft seeds 2401..2432)
 {"out": "data/s2A1i1.jsonl", "pool": "s2A1i1_j", "groups": 32, "informative_used": 7, "records": 120, "infra_dropped": 0, "pool_mean_R": 0.5113583595107554, "pool_success": 0.1796875, "recipe": {"REWARD": "bin", "ADV": "grpo", "KAPPA": "0", "SELECT": "random", "POS_BOOST": "0"}}
 [02:46:33] s2A1 it1 trained
+[03:05:05] DEV s2A1dev1: qt4-1  s2A1dev1 n=80/80  S=13 St=9 Rbar=0.485  S 95% CI [0.10, 0.26]  comps={'r_req': 0.82, 'r_valid': 0.86, 'r_goal': 0.51, 'r_time': 0.69}
+[03:05:05] s2A1 it2 rollouts (model=policy seeds 2433..2464)
