@@ -62,6 +62,7 @@ Same SFT checkpoint, same training episodes, same budget; only the reward differ
 |---|---|---|
 | SFT (paper recipe) | 12/80 (15%) | 10/80 (12%) |
 | A outcome-only reward (bin), replicate 1, after iteration 1 | 18/80 (22%) | 15/80 (19%) |
+| A outcome-only reward (bin), replicate 1, after iteration 2 | 12/80 (15%) | 8/80 (10%) |
 
 ## Stage 1: dev results (QT4-1, 80 episodes, one update per recipe)
 
