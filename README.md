@@ -21,8 +21,8 @@ Small (4B) models score near 0% on SimuHome's workflow-scheduling queries. We tr
 | Evaluation | ReAct, greedy, 1024-token cap per step, official scoring (stride 1) on the 50-episode benchmark splits | `specs/run_eval_splits.sh`, `scripts/metrics.py` |
 | RL rollouts | 8 samples per episode, T=1.0, scoring at checkpoint stride 50 (stricter, never looser) | `specs/run_policy.sh` |
 | RL update | GRPO-style: group-normalised advantages, PPO clipping, k3 KL to the SFT reference (adapter disabled), token-level loss | `scripts/build_rl_recipe.py`, `scripts/grpo_train2.py` |
-| Stage 1 | 11 one-factor recipes (R0-R10) from the same SFT checkpoint and rollout pool, dev eval each | `scripts/pscreen_chain.sh` |
-| Controlled reward comparison | Arms A / B / C, same SFT start and seeded LoRA init, same episodes and budget, only the reward differs; 2 replicates | `scripts/stage2_ab.sh`, `scripts/queue_ab.sh` |
+| Stage 1 | 11 one-factor recipes (R0-R10) from the same SFT checkpoint and rollout pool, dev eval each; R11 is a later pilot of a recipe that moves the policy more | `scripts/pscreen_chain.sh` |
+| Controlled reward comparison | Arms A / B / C (see below), same SFT start and seeded LoRA init, same episodes, rollouts and budget, only the reward differs; 2 replicates. Trainer recipe: lr 5e-5, 2 epochs, accumulation 2 (120 optimizer steps per iteration), KL early-stop guard on the 5-step median | `scripts/stage2_ab.sh`, `scripts/queue_ab.sh`, `scripts/pilot_move.sh` |
 | Stage 3 | Stronger on-policy run (validated episodes, 16 samples per episode, higher lr); runs only if time remains | `scripts/stage3_chain.sh` |
 | Reporting | Tables, wrong-time examples, auto-push to this branch every 15 min | `scripts/summarize_stage.py`, `scripts/wrong_time_examples.py`, `scripts/publish_watch.sh` |
 
@@ -32,6 +32,20 @@ Small (4B) models score near 0% on SimuHome's workflow-scheduling queries. We tr
 - **Eq. 1 reward (partial credit)**: `R = S + 0.5 (0.1 r_req + 0.1 r_valid + 0.4 r_goal + 0.4 r_time)`. The timing term is on for QT4-1; on QT4-2/3 it is off unless `RTIME=1` (inherited from `main`; it affects only the reported mean reward there, since training is QT4-1 only).
 - **Outcome-only reward**: `S`. **Timing-aware reward v2** (`scripts/reward_v2.py`): adds a strict-success bonus, an asymmetric early-start penalty and a penalty for duplicate workflows.
 - About half of the generated QT4-1 episodes have ambiguous timing (the query read literally disagrees with the gold times; `scripts/validate_qt41.py`), which caps all scores; Stage 3 and the validated-subset columns use unambiguous episodes only.
+
+## The three arms (controlled reward comparison)
+
+The question: does *what we reward* matter? All arms start from the same SFT checkpoint with the same seeded LoRA init, use the same training episodes, rollout counts and sampling seeds, the same number of training sequences and steps, and the same hyper-parameters. Success boost and turn-level credit are off. **Only the reward differs:**
+
+| Arm | Reward | What it encodes |
+|---|---|---|
+| **A** | outcome-only: `R = S` (1 if the benchmark scores the episode a success, else 0) | the plain pass/fail signal; sparse, and cannot tell an on-time success from one that fired far too early |
+| **B** | partial credit (Eq. 1): `R = S + 0.5 (0.1 r_req + 0.1 r_valid + 0.4 r_goal + 0.4 r_time)` | dense signal: required tool calls, valid format, goals met, and a timing term |
+| **C** | timing-aware v2 (`scripts/reward_v2.py`): `R = S + 0.5 St + 0.5 dense_v2` | adds a strict-success bonus (on-time success > loophole success > failure), an asymmetric penalty for starting early, and a penalty for duplicate workflows |
+
+Each arm runs 3 on-policy iterations (32 training episodes x 8 samples, 120 sequences per update), is evaluated on dev after every iteration, and its best-dev iteration is benchmarked on QT4-1/2/3 with success and strict success. Two replicates use different rollout-sampling seeds.
+
+Trainer recipe note: an earlier attempt used lr 2e-5 and 15 optimizer steps per update, which moved the policy very little (KL to SFT about 5e-4). A pilot (`scripts/pilot_move.sh`, R11 in the Stage 1 table) showed that lr 5e-5 with 2 epochs and accumulation 2 (120 steps) moves the KL to about 5e-3 without hurting dev, so every arm uses that recipe. The per-token KL estimator is clamped (it can explode on rare tokens), and the early-stop guard uses the median of the last 5 steps so that all arms train the same number of steps.
 
 ## Results so far
 
@@ -61,8 +75,19 @@ SimuHome paper, for reference: Gemma3-4B-it 0/2/0% zero-shot and 4/4/0% after SF
 | R8 | +0.5 advantage on successful rollouts | 16 | 14 | 0.515 |
 | R9 | turn-level credit on `schedule_workflow` turns | 14 | 10 | 0.485 |
 | R10 | RL from the base model (no SFT) | 0 | 0 | 0.056 |
+| R11 | movement recipe on R0's data: lr 5e-5, 2 epochs, 120 steps, KL early-stop | 13 | 10 | 0.454 |
 
-Honest reading: single-update gains over SFT are 0 to +4 episodes of 80, within noise (95% intervals overlap). The policy barely moves in one update (KL to SFT about 5e-4, PPO clip active on under 1% of tokens), so lr and number of steps, not KL or clipping, limit progress. RL without SFT does not get off the ground (0% rollout success). The controlled A/B/C comparison and the transfer check on QT4-2/3 are still running; see `results/RESULTS.md`.
+Honest reading: single-update gains over SFT are 0 to +4 episodes of 80, within noise (95% intervals overlap). The policy barely moves in one update with the original recipe (KL to SFT about 5e-4, PPO clip active on under 1% of tokens), so lr and number of steps, not KL or clipping, limit progress. R11 (lr 5e-5, 2 epochs, 120 steps, same data as R0) moves the KL to about 5e-3 and scores 13/80 (strict 10). RL without SFT does not get off the ground (0% rollout success).
+
+**Controlled comparison, arm A (outcome-only reward), replicate 1: dev, 80 QT4-1 episodes, SFT = 12/80 (strict 10)**
+
+| After iteration | Success | Strict | Mean R |
+|---|---|---|---|
+| 1 | 18/80 (22.5%) | 15 | 0.556 |
+| 2 | 12/80 | 8 | 0.455 |
+| 3 | 18/80 (22.5%) | 14 | 0.542 |
+
+Arm A is +6 successes over SFT on dev at iterations 1 and 3 and level with SFT at iteration 2; the intervals still overlap (about 15-33% vs 9-24%), and dev also selects the iteration, so this is directional, not significant. Its benchmark run (QT4-1/2/3 with strict success) is in progress; arms B and C and the second replicate are queued behind it. Everything is auto-published to [results/RESULTS.md](results/RESULTS.md).
 
 ## Reproduce
 
