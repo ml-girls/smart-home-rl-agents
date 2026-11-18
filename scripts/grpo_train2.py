@@ -69,7 +69,7 @@ for ep in range(EPOCHS):
             else: lp, en = token_logps(d, True), None
             old = d["old"].cuda(); ref = d["ref"].cuda(); A = d["adv"].cuda()
             ratio = torch.exp(lp - old); clipped = torch.clamp(ratio, 1 - CLO, 1 + CHI)
-            pg = -torch.minimum(ratio * A, clipped * A); dk = ref - lp; kl = torch.exp(dk) - dk - 1
+            pg = -torch.minimum(ratio * A, clipped * A); dk = (ref - lp).clamp(-20.0, 5.0); kl = torch.exp(dk) - dk - 1  # clamp: k3 explodes on rare tokens where the policy fell far below the reference
             tl = pg + BETA * kl - (ENT * en if en is not None else 0.0)
             (tl.sum() / denom).backward()
             st["pg"] += pg.sum().item() / ntok; st["kl"] += kl.sum().item() / ntok; st["clip"] += ((ratio - clipped).abs() > 1e-6).float().sum().item() / ntok

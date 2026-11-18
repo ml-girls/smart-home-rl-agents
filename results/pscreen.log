@@ -70,3 +70,8 @@ qt4-3  pbase n=50/50  S=0 St=0 Rbar=0.026  S 95% CI [0.00, 0.07]  comps={'r_req'
 [04:07:20] QUEUE: ARM=A RSEED=1
 [04:07:20] AB start s2A1: builder='REWARD=bin ADV=grpo KAPPA=0 SELECT=random POS_BOOST=0' iters=3 episodes/iter=32
 [04:08:40] s2A1 it1 rollouts (model=sft seeds 2401..2432)
+[corrected] MOVE gate (corrected: median KL, outlier step 28 KL=8220 was an estimator blow-up) -> 5e-5 | movement (median KL 0.0031 over the last 10 steps) and dev (S=13) both fine | LR=5e-5 BETA=0.02 CLIP_LO=0.2 CLIP_HI=0.2 EPOCHS=2 ACC=2 MAX_SEQ=120 LOSS_NORM=tokens KL_STOP=0.03
+[04:28:10] A/B/C trainer recipe: LR=5e-5 BETA=0.02 CLIP_LO=0.2 CLIP_HI=0.2 EPOCHS=2 ACC=2 MAX_SEQ=120 LOSS_NORM=tokens KL_STOP=0.03
+[04:28:10] QUEUE: ARM=A RSEED=1
+[04:28:10] AB start s2A1: builder='REWARD=bin ADV=grpo KAPPA=0 SELECT=random POS_BOOST=0' iters=3 episodes/iter=32
+[04:29:30] s2A1 it1 rollouts (model=sft seeds 2401..2432)
