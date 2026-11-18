@@ -9,7 +9,7 @@
  },
  "pscr_r10_baseinit_dev": {
   "S": 0,
-  "n_ran": 36
+  "n_ran": 42
  },
  "pscr_r1_reward_dev": {
   "S": 8,
@@ -54,5 +54,9 @@
  "pscr_sft_dev": {
   "S": 6,
   "n_ran": 42
+ },
+ "s3sft_dev": {
+  "S": 3,
+  "n_ran": 6
  }
 }

@@ -74,7 +74,7 @@ The paper reports only the official success rate; on QT4-2 about half of `main`'
 | R7 exploration (T=1.2 pool + entropy bonus) | 14/80 (18%, CI 11-27%) | 14 / 13 / 0.472 (+2 vs SFT; -1 vs R0) | 7/42 |
 | R8 positive-sample boost (+0.5 advantage on successes) | 16/80 (20%, CI 13-30%) | 16 / 14 / 0.515 (+4 vs SFT; +1 vs R0) | 10/42 |
 | R9 turn-level credit on schedule_workflow turns | 14/80 (18%, CI 11-27%) | 14 / 10 / 0.485 (+2 vs SFT; -1 vs R0) | 7/42 |
-| R10 RL from base Qwen3-4B (no SFT), Eq.1 reward | pending / failed | | |
+| R10 RL from base Qwen3-4B (no SFT), Eq.1 reward | 0/80 (0%, CI -0-5%) | 0 / 0 / 0.056 (-12 vs SFT; -15 vs R0) | 0/42 |
 
 ## Data hygiene (leakage audit, `scripts/leak_audit.py`)
 
