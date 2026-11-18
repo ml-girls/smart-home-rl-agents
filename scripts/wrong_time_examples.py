@@ -2,8 +2,7 @@
 import glob, json, os
 from datetime import datetime
 F = "%Y-%m-%d %H:%M:%S"
-ARMS = [("SFT (paper recipe)", "psft4t", "sft"), ("GRPO outcome-only reward", "m_out_bench", "policy"),
-        ("GRPO partial-credit reward", "m_par_bench", "policy"), ("GRPO Stage 3", "s3rl", "policy")]
+ARMS = [("Base Qwen3-4B", "pbase", "base"), ("SFT (paper recipe)", "psft4t", "sft")] + [("GRPO %s, replicate %d" % (n, r), "ps2%s%d" % (a, r), "policy") for r in (1, 2) for n, a in (("A outcome-only", "A"), ("B partial-credit", "B"), ("C timing-aware", "C"))] + [("GRPO Stage 3", "s3rl", "policy")]
 
 def analyse(tag, model, qt):
     out = []

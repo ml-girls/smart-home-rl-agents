@@ -19,7 +19,7 @@ devrun() {  # tag model : greedy dev eval on validated dev seeds, 4 shards
   log "DEV(valid) $1: $(NEXP=$n uv run python scripts/metrics.py $1 $2 qt4-1 --epdir data/dev 2>&1 | head -1 | cut -c1-220)"
 }
 
-while [ ! -f ~/logs/stagem.done ]; do sleep 120; done
+while [ ! -f ~/logs/queue_ab.done ]; do sleep 120; done
 log "STAGE3 start (validated episodes, G=16, lr 5e-5, $ITERS iterations): builder='$BENV' trainer='$TENV'"
 
 prev=-
@@ -30,7 +30,7 @@ for it in $(seq 1 $((ITERS+1))); do
   if [ "$prev" = "-" ]; then [ -f ~/logs/s3sft.done ] || { devrun s3sft_dev sft; touch ~/logs/s3sft.done; }
   else devrun s3dev$((it-1)) $name; fi
   [ $it -gt $ITERS ] && break
-  tag=s3i$it; off=$(( 72 + (it-1)*N )); seeds=$(printf "%s," "${TRAIN_SEEDS[@]:$off:$N}"); seeds=${seeds%,}
+  tag=s3i$it; off=$(( (it-1)*N )); seeds=$(printf "%s," "${TRAIN_SEEDS[@]:$off:$N}"); seeds=${seeds%,}
   log "s3 it$it rollouts (model=$name, $N validated episodes x 16)"
   for wave in 0 1; do
     for j in 1 2 3 4 5 6 7 8; do

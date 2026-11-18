@@ -38,7 +38,11 @@ for tf in sorted(glob.glob("traces/%s*.jsonl" % prefix)):
         if q not in res: continue
         d, seed = res[q]; er = d["evaluation_result"]
         if er.get("error_type") in ("Simulator Unavailable", "Network Error", "Fast Forward Failure"): fails += 1; continue
-        ep = json.load(open("%s/%s_feasible_seed_%d.json" % (epdir, QT, seed))); m = episode_metrics(d, ep, QT, TT)
+        ep = json.load(open("%s/%s_feasible_seed_%d.json" % (epdir, QT, seed)))
+        if REWARD == "v2":
+            from scripts.reward_v2 import reward_v2  # timing-aware reward (R = S + 0.5 St + 0.5 dense_v2)
+            m = reward_v2(d, ep, QT)
+        else: m = episode_metrics(d, ep, QT, TT)
         ge = {x["goal_index"]: x["satisfied"] for x in er.get("goals_eval", [])}; base = datetime.strptime(ep["initial_home_config"]["base_time"], F)
         convo = calls[-1]["messages"] + [{"role": "assistant", "content": calls[-1]["response"]}]
         ti = next(i for i, x in enumerate(convo) if x["role"] == "user" and MARK in x["content"])
