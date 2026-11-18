@@ -10,7 +10,7 @@ The SimuHome evaluator checks device state only in a +-30 s window around the go
 | SFT (paper recipe) | QT4-1 | 12 | 10 | 2 |
 | SFT (paper recipe) | QT4-2 | 9 | 0 | 9 |
 | SFT (paper recipe) | QT4-3 | 0 | 0 | 0 |
-| GRPO A outcome-only, replicate 1 | QT4-1 | 2 | 0 | 2 |
+| GRPO A outcome-only, replicate 1 | QT4-1 | 11 | 8 | 3 |
 
 ## Worked example (QT4-2, SFT, seed 48)
 
