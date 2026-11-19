@@ -34,7 +34,7 @@ def _make_embeddings() -> OpenAIEmbeddings:
 
 
 def load_docs():
-    docs_path = project_root / "docs" / "clusters"
+    docs_path = project_root / "data" / "docs" / "clusters"
     docs = []
     if docs_path.exists():
         for md_file in docs_path.glob("*.md"):

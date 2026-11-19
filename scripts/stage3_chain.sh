@@ -13,7 +13,7 @@ devrun() {  # tag model : greedy dev eval on validated dev seeds, 4 shards
   seeds=($(tr ',' ' ' < $DEV_FILE)); n=${#seeds[@]}; per=$(( (n+3)/4 ))
   for s in 0 1 2 3; do
     chunk=$(printf "%s," "${seeds[@]:$((s*per)):$per}"); chunk=${chunk%,}; [ -z "$chunk" ] && continue
-    SEEDS=$chunk QT=qt4-1 PORT=8001 specs/run_policy.sh $1_qt4-1_s$((s+1)) react feasible 0 0 data/dev $2 0.0 - 50 0 &
+    SEEDS=$chunk QT=qt4-1 PORT=8001 scripts/specs/run_policy.sh $1_qt4-1_s$((s+1)) react feasible 0 0 data/dev $2 0.0 - 50 0 &
     sleep 6
   done; wait
   log "DEV(valid) $1: $(NEXP=$n uv run python scripts/metrics.py $1 $2 qt4-1 --epdir data/dev 2>&1 | head -1 | cut -c1-220)"
@@ -35,7 +35,7 @@ for it in $(seq 1 $((ITERS+1))); do
   for wave in 0 1; do
     for j in 1 2 3 4 5 6 7 8; do
       k=$((wave*8+j))
-      SEEDS=$seeds QT=qt4-1 PORT=8001 specs/run_policy.sh ${tag}_j$k react feasible 0 0 data/train2 $name 1.0 $((it*1000+k)) 50 1 &
+      SEEDS=$seeds QT=qt4-1 PORT=8001 scripts/specs/run_policy.sh ${tag}_j$k react feasible 0 0 data/train2 $name 1.0 $((it*1000+k)) 50 1 &
       sleep 4
     done; wait
   done
@@ -59,7 +59,7 @@ PY
 log "STAGE3 best iteration by validated dev: $best"
 if [ "$best" != "0" ]; then
   killv; scripts/serve_lora.sh $SFT sft policy $H/ckpt/s3i$best 8001 0.85 && {
-    specs/run_eval_splits.sh s3rl policy 8001
+    scripts/specs/run_eval_splits.sh s3rl policy 8001
     uv run python scripts/metrics.py s3rl policy >> $L 2>&1; }
 fi
 killv; log "STAGE3 DONE"; echo DONE > ~/logs/stage3.done

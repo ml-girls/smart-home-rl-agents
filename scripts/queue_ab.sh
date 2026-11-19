@@ -9,7 +9,7 @@ if [ ! -f ~/logs/pbase.done ]; then
   log "base zero-shot benchmark (same vLLM / chat template / ReAct harness) start"
   killv
   scripts/serve_lora.sh Qwen/Qwen3-4B base policy - 8001 0.85 && {
-    specs/run_eval_splits.sh pbase base 8001
+    scripts/specs/run_eval_splits.sh pbase base 8001
     uv run python scripts/metrics.py pbase base >> $L 2>&1; touch ~/logs/pbase.done; }
 fi
 [ -f ~/logs/move_T0.txt ] && export T0_OVERRIDE="$(cat ~/logs/move_T0.txt)"

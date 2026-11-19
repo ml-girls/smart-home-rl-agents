@@ -8,7 +8,7 @@ pkill -f "[g]rpo_train2.py"; pkill -f "[b]uild_rl_recipe.py"; pkill -f "[b]in/vl
 log() { echo "[$(date +%T)] $*" >> $L; }
 log "SFT benchmark (priority run) start; Stage-1 chain paused before R10"
 scripts/serve_lora.sh $SFT sft policy - 8001 0.85 || { log "SFT benchmark: serve failed"; }
-specs/run_eval_splits.sh psft4t sft 8001
+scripts/specs/run_eval_splits.sh psft4t sft 8001
 uv run python scripts/metrics.py psft4t sft >> $L 2>&1
 touch ~/logs/sftbench.done
 pkill -f "[b]in/vllm serve"; sleep 10

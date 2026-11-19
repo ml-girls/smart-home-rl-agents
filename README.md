@@ -2,7 +2,7 @@
 
 Small (4B) models score near 0% on SimuHome's workflow-scheduling queries. We train on **QT4-1 only** (time-based scheduling) and test transfer to **QT4-2** (event-driven) and **QT4-3** (coordinated). The question: does GRPO with simulator rewards help beyond what SFT gives, and does the reward design matter?
 
-> The earlier README (expert-trace SFT, Qwen3-1.7B exploratory runs, light-SFT study) is archived in [legacy/README_OLD.md](legacy/README_OLD.md). Nothing from it is used in the results below.
+> The earlier README (expert-trace SFT, Qwen3-1.7B exploratory runs, light-SFT study) is in the git history (`README_OLD.md` on the `preetika` branch); the original midway pipeline is on the `midway-legacy` branch. Nothing from either is used in the results below.
 
 ## Status (final write-up of this phase)
 
@@ -19,13 +19,12 @@ Small (4B) models score near 0% on SimuHome's workflow-scheduling queries. We tr
 
 | Path | What |
 |---|---|
-| `scripts/` | the pipeline used for every reported number: SFT (`train_seq.py`, `build_sft.py`), serving, RL data + trainer, chains for Stage 1 / controlled comparison / Stage 3, metrics, leak audit, analysis (`timing_audit.py`, `failure_taxonomy.py`, `paired_stats.py`, `reward_v2.py`, `plot_timing.py`) |
-| `specs/` | evaluation and teacher/episode-generation launchers (`run_policy.sh`, `run_eval_splits.sh`, ...) and the base spec template; per-run specs are generated at run time |
-| `results/` | metrics JSONs, `RESULTS.md`, training logs, leak audit; `results/analysis/` = strict-timing, failure and significance analysis (`FINDINGS.md`) |
-| `outputs/` | per-episode results, RL datasets and logs of the reported runs |
+| `scripts/` | the pipeline behind every reported number: SFT (`build_sft.py`, `train_seq.py`), serving (`serve_lora.sh`), RL data + trainer (`build_rl_recipe.py`, `grpo_train2.py`), chains for Stage 1 / controlled comparison / Stage 3, metrics, leak audit, analysis (`timing_audit.py`, `failure_taxonomy.py`, `paired_stats.py`, `reward_v2.py`, `plot_timing.py`) |
+| `scripts/specs/` | evaluation and generation launchers (`run_policy.sh`, `run_eval_splits.sh`, ...) and the base spec template; per-run specs are generated here at run time (git-ignored) |
+| `results/` | metrics JSONs, `RESULTS.md`, training logs, leak audit; `episodes/` per-episode results, `datasets/` SFT + RL training data, `logs/` run logs, `analysis/` strict-timing, failure and significance analysis (`FINDINGS.md`) |
 | `reports/` | submitted reports (midway PDF) |
-| `legacy/` | earlier phases that are not used for the results (see `legacy/README.md`) |
-| `src/`, `prompts/`, `data/`, `docs/`, `assets/`, `pyproject.toml`, `uv.lock`, `*.example.yaml` | the SimuHome simulator, agent prompts, benchmark episodes and docs (upstream, with small env-knob patches) |
+| `src/`, `prompts/` | the SimuHome simulator, evaluator and agents (upstream, with small env-knob patches) and their prompts |
+| `data/` | benchmark episodes, Matter cluster docs and their vector index (used by the `get_cluster_doc` tool) |
 
 ## Data rules (read this first)
 
@@ -41,8 +40,8 @@ Small (4B) models score near 0% on SimuHome's workflow-scheduling queries. We tr
 |---|---|---|
 | SFT | Qwen3-4B, LoRA r=32 / alpha 64 (all attention + MLP projections), paper recipe (SimuHome Appendix P): Adam, lr 5e-5, batch size 1, 3 epochs, constant lr, loss on assistant turns | `scripts/train_seq.py` (`ACC=1 LR_DECAY=0`) |
 | Serving | vLLM, thinking off, 16k context, one LoRA adapter on the merged SFT model | `scripts/serve_lora.sh` |
-| Evaluation | ReAct, greedy, 1024-token cap per step, official scoring (stride 1) on the 50-episode benchmark splits | `specs/run_eval_splits.sh`, `scripts/metrics.py` |
-| RL rollouts | 8 samples per episode, T=1.0, scoring at checkpoint stride 50 (stricter, never looser) | `specs/run_policy.sh` |
+| Evaluation | ReAct, greedy, 1024-token cap per step, official scoring (stride 1) on the 50-episode benchmark splits | `scripts/specs/run_eval_splits.sh`, `scripts/metrics.py` |
+| RL rollouts | 8 samples per episode, T=1.0, scoring at checkpoint stride 50 (stricter, never looser) | `scripts/specs/run_policy.sh` |
 | RL update | GRPO-style: group-normalised advantages, PPO clipping, k3 KL to the SFT reference (adapter disabled, estimator clamped), token-level loss | `scripts/build_rl_recipe.py`, `scripts/grpo_train2.py` |
 | Stage 1 | 11 one-factor recipes (R0-R10) from the same SFT checkpoint and rollout pool, dev eval each; R11 is a later pilot of a recipe that moves the policy more | `scripts/pscreen_chain.sh`, `scripts/pilot_move.sh` |
 | Controlled reward comparison | Arms A / B / C (below), same SFT start and seeded LoRA init, same episodes, rollouts and budget, only the reward differs. Trainer recipe: lr 5e-5, 2 epochs, accumulation 2 (120 optimizer steps per iteration), KL early-stop guard on the 5-step median | `scripts/stage2_ab.sh`, `scripts/queue_ab.sh` |
@@ -122,9 +121,9 @@ Single-update gains over SFT are 0 to +4 episodes of 80, within noise (95% inter
 |---|---|
 | `results/` | metrics JSONs per run, `RESULTS.md`, `wrong_time_examples.md`, `leak_audit.txt`, training logs (KL / clip / ratio per step), `pscreen.log` (pipeline log) |
 | `results/analysis/` | strict-timing audit, failure breakdown, McNemar tests and reward v2 vs Eq. 1 on the base and SFT benchmarks (`FINDINGS.md`; scripts `timing_audit.py`, `failure_taxonomy.py`, `paired_stats.py`, `reward_v2.py`, `plot_timing.py`) |
-| `outputs/experiments/` | per-episode results (scores, tool calls, raw responses) for the base and SFT benchmarks, every Stage 1 dev run and arm A's dev runs |
-| `outputs/data/` | SFT training data, the RL training datasets of every Stage 1 recipe and of arm A's 3 iterations |
-| `outputs/logs/` | training and queue logs |
+| `results/episodes/` | per-episode results (scores, tool calls, raw responses) for the base and SFT benchmarks, every Stage 1 dev run and arm A's dev runs |
+| `results/datasets/` | SFT training data, the RL training datasets of every Stage 1 recipe and of arm A's 3 iterations |
+| `results/logs/` | training and queue logs |
 | GitHub release `outputs-2026-11-18` | LoRA adapters: SFT (`sft4b_paper`) and arm A iteration 1 (best by dev). Too large for git (253 MB each). Merge `sft4b_paper` into Qwen3-4B with PEFT `merge_and_unload()` to rebuild the SFT base. |
 
 Rollout traces (1.4 GB) and all other checkpoints (83 GB) are not committed.
@@ -135,10 +134,10 @@ Rollout traces (1.4 GB) and all other checkpoints (83 GB) are not committed.
 # SFT (teacher traces only), paper recipe
 ACC=1 LR_DECAY=0 python scripts/train_seq.py data/sft_v2.jsonl ckpt/sft4b_paper 3 5e-5 Qwen/Qwen3-4B
 # benchmark one model (serve first, e.g. scripts/serve_lora.sh ckpt/sft4b_paper_merged sft policy - 8001 0.85)
-specs/run_eval_splits.sh psft4t sft 8001 && python scripts/metrics.py psft4t sft
+scripts/specs/run_eval_splits.sh psft4t sft 8001 && python scripts/metrics.py psft4t sft
 # benchmark arm A's saved best adapter (the missing test-set number)
 scripts/serve_lora.sh ckpt/sft4b_paper_merged sft policy ckpt/s2A1i1 8001 0.85
-specs/run_eval_splits.sh ps2A1 policy 8001 && python scripts/metrics.py ps2A1 policy
+scripts/specs/run_eval_splits.sh ps2A1 policy 8001 && python scripts/metrics.py ps2A1 policy
 # remaining arms / replicates (A: bin, B: eq1, C: v2); the trainer recipe is in ~/logs/move_T0.txt format (T0_OVERRIDE)
 ARM=B RSEED=1 T0_OVERRIDE="LR=5e-5 BETA=0.02 CLIP_LO=0.2 CLIP_HI=0.2 EPOCHS=2 ACC=2 MAX_SEQ=120 LOSS_NORM=tokens KL_STOP=0.1" scripts/stage2_ab.sh
 ```

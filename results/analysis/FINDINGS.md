@@ -1,6 +1,6 @@
 # Analysis findings (unified setup: Qwen3-4B bf16, vLLM, greedy, official evaluator)
 
-Generated 2026-11-19 from Preetika's pushed per-episode results (`outputs/experiments/`), with
+Generated 2026-11-19 from Preetika's pushed per-episode results (`results/episodes/`), with
 `scripts/timing_audit.py`, `scripts/failure_taxonomy.py`, `scripts/paired_stats.py`, `scripts/reward_v2.py`, `scripts/plot_timing.py`.
 Runs: `pbase` = zero-shot base model, `psft4t` = teacher-only SFT, benchmark 50 feasible episodes per split.
 

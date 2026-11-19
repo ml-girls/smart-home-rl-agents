@@ -28,7 +28,7 @@ log "MOVE pilot trained: steps/median_kl_last10/clip_last10/kl_max = $STATS"
 scripts/serve_lora.sh $SFT sft policy $H/ckpt/pscr_r11_move 8001 0.85
 for s in 0 1 2 3; do
   lo=$(( DEV_LO + s*DEV_N/4 )); sd=$(seq -s, $lo $(( lo + DEV_N/4 - 1 )))
-  SEEDS=$sd QT=qt4-1 PORT=8001 specs/run_policy.sh pscr_r11_move_dev_qt4-1_s$((s+1)) react feasible 0 0 data/dev policy 0.0 - 50 0 &
+  SEEDS=$sd QT=qt4-1 PORT=8001 scripts/specs/run_policy.sh pscr_r11_move_dev_qt4-1_s$((s+1)) react feasible 0 0 data/dev policy 0.0 - 50 0 &
   sleep 6
 done; wait
 log "DEV pscr_r11_move_dev: $(NEXP=$DEV_N uv run python scripts/metrics.py pscr_r11_move_dev policy qt4-1 --epdir data/dev 2>&1 | head -1 | cut -c1-200)"

@@ -10,14 +10,14 @@ killv() { pkill -f "[b]in/vllm serve"; sleep 10; }
 
 rollouts() {  # tag model temp seedbase : 8 samples per episode on the shared pool episodes
   for j in 1 2 3 4 5 6 7 8; do
-    SEEDS=$POOL_SEEDS QT=qt4-1 PORT=8001 specs/run_policy.sh $1_j$j react feasible 0 0 data/train2 $2 $3 $(( $4 + j )) 50 1 &
+    SEEDS=$POOL_SEEDS QT=qt4-1 PORT=8001 scripts/specs/run_policy.sh $1_j$j react feasible 0 0 data/train2 $2 $3 $(( $4 + j )) 50 1 &
     sleep 4
   done; wait
 }
 devrun() {  # tag model : greedy dev eval, 4 shards
   for s in 0 1 2 3; do
     lo=$(( DEV_LO + s*DEV_N/4 )); sd=$(seq -s, $lo $(( lo + DEV_N/4 - 1 )))
-    SEEDS=$sd QT=qt4-1 PORT=8001 specs/run_policy.sh $1_qt4-1_s$((s+1)) react feasible 0 0 data/dev $2 0.0 - 50 0 &
+    SEEDS=$sd QT=qt4-1 PORT=8001 scripts/specs/run_policy.sh $1_qt4-1_s$((s+1)) react feasible 0 0 data/dev $2 0.0 - 50 0 &
     sleep 6
   done; wait
   log "DEV $1: $(NEXP=$DEV_N uv run python scripts/metrics.py $1 $2 qt4-1 --epdir data/dev 2>&1 | head -1 | cut -c1-220)"
@@ -67,7 +67,7 @@ recipe r10_baseinit ppoolb base $Q4  base "REWARD=eq1 ADV=grpo KAPPA=0 SELECT=in
 # 3) SFT benchmark (QT4-1 + zero-shot QT4-2/3) for the final table
 if [ ! -f ~/logs/sftbench.done ]; then
   killv; scripts/serve_lora.sh $SFT sft policy - 8001 0.85 || exit 1
-  specs/run_eval_splits.sh psft4t sft 8001
+  scripts/specs/run_eval_splits.sh psft4t sft 8001
   uv run python scripts/metrics.py psft4t sft >> $L 2>&1; touch ~/logs/sftbench.done
 fi
 killv; log "STAGE1 DONE"; echo DONE > ~/logs/pscreen_stage1.done
