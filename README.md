@@ -109,6 +109,7 @@ Single-update gains over SFT are 0 to +4 episodes of 80, within noise (95% inter
 | Path | Contents |
 |---|---|
 | `results/` | metrics JSONs per run, `RESULTS.md`, `wrong_time_examples.md`, `leak_audit.txt`, training logs (KL / clip / ratio per step), `pscreen.log` (pipeline log) |
+| `results/analysis/` | strict-timing audit, failure breakdown, McNemar tests and reward v2 vs Eq. 1 on the base and SFT benchmarks (`FINDINGS.md`; scripts `timing_audit.py`, `failure_taxonomy.py`, `paired_stats.py`, `reward_v2.py`, `plot_timing.py`) |
 | `outputs/experiments/` | per-episode results (scores, tool calls, raw responses) for the base and SFT benchmarks, every Stage 1 dev run and arm A's dev runs |
 | `outputs/data/` | SFT training data, the RL training datasets of every Stage 1 recipe and of arm A's 3 iterations |
 | `outputs/logs/` | training and queue logs |
