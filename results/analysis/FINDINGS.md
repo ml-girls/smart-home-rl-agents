@@ -70,6 +70,16 @@ No Stage-1 recipe and no arm-A iteration differs significantly from SFT at α = 
 
 Figure: `results/analysis/failures_bench.png`.
 
+### 3a. What "right time, wrong action" is (SFT, QT4-1)
+Unsatisfied targets in the 18 right-time-wrong-action episodes, by device type: freezer 10 (of 12 freezer targets in the split), dimmable light 4, refrigerator 3, heat pump 3, window covering 3, air conditioner 2, air purifier 2, on/off light 2.
+- **Freezer / refrigerator:** the model writes `TemperatureControl.TemperatureSetpoint` directly (`write_attribute`), or uses the `Thermostat` cluster. In the simulator `TemperatureSetpoint` is read-only (`src/simulator/domain/clusters/temperature_control.py`, `readonly_attributes`); the setpoint can only be changed with the `SetTemperature` command. `schedule_workflow` accepts the workflow, so the error only surfaces when the workflow executes and is never shown to the agent: the timing is right and the goal still fails.
+- This is the same class of silent API-convention error found in the teacher data earlier in the project. Neither SFT on 122 teacher traces nor outcome reward fixes it, because the agent never observes the failure. Validating workflow arguments at scheduling time, or surfacing `get_workflow_status` errors, would turn it into a learnable signal.
+
+### 3b. Difficulty breakdown (SFT, benchmark)
+- QT4-1 by number of goals: 1 goal 1/3, 2 goals 1/7, 3 goals 6/26, 4 goals 4/14 (strict 1, 1, 5, 3). No clear trend; failures are dominated by device-API errors, not by sequence length.
+- QT4-1 literal-reading validity (`scripts/validate_qt41.py`): 47 of the 50 benchmark episodes read unambiguously (S 12, St 10); the 3 ambiguous ones are all failures. The benchmark is much cleaner than the generated training episodes (about half ambiguous).
+- QT4-2 has one goal per episode, so its failures are about *when* (anchor appliance), not *how many*.
+
 ## 4. Reward v2 vs Eq. 1 on the same benchmark episodes (mean reward per outcome)
 
 | Model | Split | Outcome | n | Eq. 1 | v2 |

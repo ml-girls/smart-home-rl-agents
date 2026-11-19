@@ -19,7 +19,7 @@ Small (4B) models score near 0% on SimuHome's workflow-scheduling queries. We tr
 
 | Path | What |
 |---|---|
-| `scripts/` | the pipeline behind every reported number: SFT (`build_sft.py`, `train_seq.py`), serving (`serve_lora.sh`), RL data + trainer (`build_rl_recipe.py`, `grpo_train2.py`), chains for Stage 1 / controlled comparison / Stage 3, metrics, leak audit, analysis (`timing_audit.py`, `failure_taxonomy.py`, `paired_stats.py`, `reward_v2.py`, `plot_timing.py`) |
+| `scripts/` | the pipeline behind every reported number: SFT (`build_sft.py`, `train_seq.py`), serving (`serve_lora.sh`), RL data + trainer (`build_rl_recipe.py`, `grpo_train2.py`), chains for Stage 1 / controlled comparison / Stage 3, metrics, leak audit, analysis (`timing_audit.py`, `failure_taxonomy.py`, `paired_stats.py`, `reward_v2.py`, `plot_timing.py`; `analyze_all.sh` reruns all of it on every benchmark run) |
 | `scripts/specs/` | evaluation and generation launchers (`run_policy.sh`, `run_eval_splits.sh`, ...) and the base spec template; per-run specs are generated here at run time (git-ignored) |
 | `results/` | metrics JSONs, `RESULTS.md`, training logs, leak audit; `episodes/` per-episode results, `datasets/` SFT + RL training data, `logs/` run logs, `analysis/` strict-timing, failure and significance analysis (`FINDINGS.md`) |
 | `reports/` | submitted reports (midway PDF) |
