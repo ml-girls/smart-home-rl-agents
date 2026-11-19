@@ -1,0 +1,22 @@
+{
+  "seed": 3025,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3025.json",
+  "query": "I am chopping veggies and the kitchen gets steamy so could you start the fan 1 in the utility room at 30% in 20 minutes from now and also set the blinds 1 in the living room to 60.0% closed in 29 minutes from now and 11 minutes after the previous action to 55.0% closed and the fan 1 in the utility room should go up to 50% in 28 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

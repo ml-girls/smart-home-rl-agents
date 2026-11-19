@@ -1,0 +1,22 @@
+{
+  "seed": 3007,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3007.json",
+  "query": "I am folding the laundry in the utility room and want a bit of fresh air so air purifier 1 in the utility room run at fan 30% in 7 minutes from now and light 1 in the utility room turn on in 20 minutes from now plus increase it to fan 40% 16 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 3061,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3061.json",
+  "query": "Looks like I am sorting laundry so turn on bathroom light 1 in 8 minutes from now and set utility room dimmer light 1 to level 90 in 29 minutes from now plus lower it to level 60 15 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

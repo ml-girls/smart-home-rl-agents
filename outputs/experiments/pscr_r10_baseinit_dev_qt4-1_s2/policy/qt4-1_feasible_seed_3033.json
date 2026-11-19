@@ -1,0 +1,22 @@
+{
+  "seed": 3033,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3033.json",
+  "query": "While I am at my desk I think I will start office fan 1 at 30% in 7 minutes from now and bump it to 80% 18 minutes after the previous action. Also I will get office fan 2 at 30% in 26 minutes from now and lift it to 80% 8 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

@@ -38,3 +38,58 @@
 [21:30:55] trained r9_turncred: {"pg": -0.16794354236844905, "kl": 0.003893437528723254, "clip": 0.007374242823281538, "ratio": 0.9998354526265596, "ent": 0.0, "step": 15, "epoch": 0, "seqs": 
 [21:49:48] DEV pscr_r9_turncred_dev: qt4-1  pscr_r9_turncred_dev n=80/80  S=14 St=10 Rbar=0.485  S 95% CI [0.11, 0.27]  comps={'r_req': 0.79, 'r_valid': 0.84, 'r_goal': 0.49, 'r_time': 0.65}
 [21:50:06] SFT benchmark (priority run) start; Stage-1 chain paused before R10
+qt4-1  psft4t n=50/50  S=12 St=10 Rbar=0.557  S 95% CI [0.14, 0.37]  comps={'r_req': 0.72, 'r_valid': 0.8, 'r_goal': 0.51, 'r_time': 0.7}
+qt4-2  psft4t n=50/50  S=9 St=0 Rbar=0.361  S 95% CI [0.10, 0.31]  comps={'r_req': 0.43, 'r_valid': 0.62, 'r_goal': 0.28, 'r_time': 0.12}
+qt4-3  psft4t n=50/50  S=0 St=0 Rbar=0.047  S 95% CI [0.00, 0.07]  comps={'r_req': 0.16, 'r_valid': 0.16, 'r_goal': 0.06, 'r_time': 0.0}
+[22:55:23] SFT benchmark done; resuming Stage-1 chain
+[22:55:23] SFT (paper recipe: lr 5e-5, bs 1, 3 ep; sft_v2) finished
+{"out": "data/pscr_r10_baseinit.jsonl", "pool": "ppoolb", "groups": 32, "informative_used": 15, "records": 120, "infra_dropped": 0, "pool_mean_R": 0.05803813426650854, "pool_success": 0.0, "recipe": {"REWARD": "eq1", "ADV": "grpo", "KAPPA": "0", "SELECT": "informative"}}
+[23:24:55] trained r10_baseinit: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[23:58:38] DEV pscr_r10_baseinit_dev: qt4-1  pscr_r10_baseinit_dev n=80/80  S=0 St=0 Rbar=0.056  S 95% CI [-0.00, 0.05]  comps={'r_req': 0.16, 'r_valid': 0.21, 'r_goal': 0.08, 'r_time': 0.11}
+[23:58:48] STAGE1 DONE
+[23:59:49] STAGE-M (matched outcome-only vs partial-credit) start: iters=3 episodes/iter=24 G=8 builder='ADV=grpo KAPPA=0 SELECT=random POS_BOOST=0 MAX_RECORDS=120' trainer='LR=5e-5 BETA=0.02 CLIP_LO=0.2 CLIP_HI=0.28 EPOCHS=1 ACC=8 MAX_SEQ=120 LOSS_NORM=tokens SEED=0'
+[00:22:56] DEV(valid) s3sft_dev: qt4-1  s3sft_dev n=103/103  S=23 St=22 Rbar=0.565  S 95% CI [0.15, 0.31]  comps={'r_req': 0.76, 'r_valid': 0.83, 'r_goal': 0.56, 'r_time': 0.76}
+[00:22:56] m/out it1 rollouts (model=sft, same 24 validated episodes for both arms)
+{"out": "data/m_out_i1.jsonl", "pool": "m_out_i1_j", "groups": 24, "informative_used": 5, "records": 120, "infra_dropped": 0, "pool_mean_R": 0.628622637144339, "pool_success": 0.2760416666666667, "recipe": {"REWARD": "bin", "ADV": "grpo", "KAPPA": "0", "SELECT": "random", "POS_BOOST": "0"}}
+[00:53:32] base zero-shot benchmark (same vLLM / chat template / ReAct harness) start
+qt4-1  pbase n=50/50  S=0 St=0 Rbar=0.045  S 95% CI [0.00, 0.07]  comps={'r_req': 0.18, 'r_valid': 0.19, 'r_goal': 0.04, 'r_time': 0.09}
+qt4-2  pbase n=50/50  S=2 St=0 Rbar=0.117  S 95% CI [0.01, 0.13]  comps={'r_req': 0.21, 'r_valid': 0.31, 'r_goal': 0.1, 'r_time': 0.15}
+qt4-3  pbase n=50/50  S=0 St=0 Rbar=0.026  S 95% CI [0.00, 0.07]  comps={'r_req': 0.12, 'r_valid': 0.12, 'r_goal': 0.02, 'r_time': 0.02}
+[01:48:10] QUEUE: ARM=A RSEED=1
+[01:48:10] AB start s2A1: builder='REWARD=bin ADV=grpo KAPPA=0 SELECT=random POS_BOOST=0' iters=3 episodes/iter=32
+[01:49:35] s2A1 it1 rollouts (model=sft seeds 2401..2432)
+{"out": "data/s2A1i1.jsonl", "pool": "s2A1i1_j", "groups": 32, "informative_used": 7, "records": 120, "infra_dropped": 0, "pool_mean_R": 0.5113583595107554, "pool_success": 0.1796875, "recipe": {"REWARD": "bin", "ADV": "grpo", "KAPPA": "0", "SELECT": "random", "POS_BOOST": "0"}}
+[02:46:33] s2A1 it1 trained
+[03:05:05] DEV s2A1dev1: qt4-1  s2A1dev1 n=80/80  S=13 St=9 Rbar=0.485  S 95% CI [0.10, 0.26]  comps={'r_req': 0.82, 'r_valid': 0.86, 'r_goal': 0.51, 'r_time': 0.69}
+[03:05:05] s2A1 it2 rollouts (model=policy seeds 2433..2464)
+[03:21:01] MOVE pilot start (R11): LR=5e-5 BETA=0.02 CLIP_LO=0.2 CLIP_HI=0.2 EPOCHS=2 ACC=2 MAX_SEQ=120 LOSS_NORM=tokens KL_STOP=0.03 on data/pscr_r0_base.jsonl
+[03:39:43] MOVE pilot trained: steps/kl_last10/clip_last10/kl_max = 28 821.98241 0.0244 8219.79754
+[04:07:09] DEV pscr_r11_move_dev: qt4-1  pscr_r11_move_dev n=80/80  S=13 St=10 Rbar=0.454  S 95% CI [0.10, 0.26]  comps={'r_req': 0.74, 'r_valid': 0.8, 'r_goal': 0.45, 'r_time': 0.62}
+[04:07:20] MOVE gate: 3e-5|KL too large -> lower lr|dev S=13 kl=821.9824 -> A/B/C recipe: LR=3e-5 BETA=0.02 CLIP_LO=0.2 CLIP_HI=0.2 EPOCHS=2 ACC=2 MAX_SEQ=120 LOSS_NORM=tokens KL_STOP=0.03
+[04:07:20] A/B/C trainer recipe: LR=3e-5 BETA=0.02 CLIP_LO=0.2 CLIP_HI=0.2 EPOCHS=2 ACC=2 MAX_SEQ=120 LOSS_NORM=tokens KL_STOP=0.03
+[04:07:20] QUEUE: ARM=A RSEED=1
+[04:07:20] AB start s2A1: builder='REWARD=bin ADV=grpo KAPPA=0 SELECT=random POS_BOOST=0' iters=3 episodes/iter=32
+[04:08:40] s2A1 it1 rollouts (model=sft seeds 2401..2432)
+[corrected] MOVE gate (corrected: median KL, outlier step 28 KL=8220 was an estimator blow-up) -> 5e-5 | movement (median KL 0.0031 over the last 10 steps) and dev (S=13) both fine | LR=5e-5 BETA=0.02 CLIP_LO=0.2 CLIP_HI=0.2 EPOCHS=2 ACC=2 MAX_SEQ=120 LOSS_NORM=tokens KL_STOP=0.03
+[04:28:10] A/B/C trainer recipe: LR=5e-5 BETA=0.02 CLIP_LO=0.2 CLIP_HI=0.2 EPOCHS=2 ACC=2 MAX_SEQ=120 LOSS_NORM=tokens KL_STOP=0.03
+[04:28:10] QUEUE: ARM=A RSEED=1
+[04:28:10] AB start s2A1: builder='REWARD=bin ADV=grpo KAPPA=0 SELECT=random POS_BOOST=0' iters=3 episodes/iter=32
+[04:29:30] s2A1 it1 rollouts (model=sft seeds 2401..2432)
+{"out": "data/s2A1i1.jsonl", "pool": "s2A1i1_j", "groups": 32, "informative_used": 5, "records": 120, "infra_dropped": 0, "pool_mean_R": 0.508495473901043, "pool_success": 0.18359375, "recipe": {"REWARD": "bin", "ADV": "grpo", "KAPPA": "0", "SELECT": "random", "POS_BOOST": "0"}}
+[05:22:48] s2A1 it1 trained
+[05:24:03] A/B/C trainer recipe: LR=5e-5 BETA=0.02 CLIP_LO=0.2 CLIP_HI=0.2 EPOCHS=2 ACC=2 MAX_SEQ=120 LOSS_NORM=tokens KL_STOP=0.1
+[05:24:03] QUEUE: ARM=A RSEED=1
+[05:24:03] AB start s2A1: builder='REWARD=bin ADV=grpo KAPPA=0 SELECT=random POS_BOOST=0' iters=3 episodes/iter=32
+[05:25:03] s2A1 it1 rollouts (model=sft seeds 2401..2432)
+{"out": "data/s2A1i1.jsonl", "pool": "s2A1i1_j", "groups": 32, "informative_used": 5, "records": 120, "infra_dropped": 0, "pool_mean_R": 0.508495473901043, "pool_success": 0.18359375, "recipe": {"REWARD": "bin", "ADV": "grpo", "KAPPA": "0", "SELECT": "random", "POS_BOOST": "0"}}
+[06:15:57] s2A1 it1 trained
+[06:37:53] DEV s2A1dev1: qt4-1  s2A1dev1 n=80/80  S=18 St=15 Rbar=0.556  S 95% CI [0.15, 0.33]  comps={'r_req': 0.8, 'r_valid': 0.87, 'r_goal': 0.53, 'r_time': 0.71}
+[06:37:53] s2A1 it2 rollouts (model=policy seeds 2433..2464)
+{"out": "data/s2A1i2.jsonl", "pool": "s2A1i2_j", "groups": 32, "informative_used": 8, "records": 120, "infra_dropped": 0, "pool_mean_R": 0.5713548453347895, "pool_success": 0.2421875, "recipe": {"REWARD": "bin", "ADV": "grpo", "KAPPA": "0", "SELECT": "random", "POS_BOOST": "0"}}
+[08:00:37] s2A1 it2 trained
+[08:28:01] DEV s2A1dev2: qt4-1  s2A1dev2 n=80/80  S=12 St=8 Rbar=0.455  S 95% CI [0.09, 0.24]  comps={'r_req': 0.74, 'r_valid': 0.8, 'r_goal': 0.49, 'r_time': 0.65}
+[08:28:01] s2A1 it3 rollouts (model=policy seeds 2465..2496)
+{"out": "data/s2A1i3.jsonl", "pool": "s2A1i3_j", "groups": 32, "informative_used": 8, "records": 120, "infra_dropped": 0, "pool_mean_R": 0.5769244577330277, "pool_success": 0.2421875, "recipe": {"REWARD": "bin", "ADV": "grpo", "KAPPA": "0", "SELECT": "random", "POS_BOOST": "0"}}
+[09:54:32] s2A1 it3 trained
+[10:18:53] DEV s2A1dev3: qt4-1  s2A1dev3 n=80/80  S=18 St=14 Rbar=0.542  S 95% CI [0.15, 0.33]  comps={'r_req': 0.76, 'r_valid': 0.82, 'r_goal': 0.52, 'r_time': 0.67}
+[10:18:53] s2A1 best iteration by dev: 1

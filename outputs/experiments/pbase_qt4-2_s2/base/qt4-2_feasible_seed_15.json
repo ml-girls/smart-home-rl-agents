@@ -1,0 +1,22 @@
+{
+  "seed": 15,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-2_feasible_seed_15.json",
+  "query": "I'm going to fold laundry in the utility room. 6 minutes before the dishwasher 1 in the kitchen finishes, power on AC 1 in the living room and set it to cooling and fan 80 percent and power on dimmer light 1 in the utility room plus set level 50",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

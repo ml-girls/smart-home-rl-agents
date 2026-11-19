@@ -1,0 +1,22 @@
+{
+  "seed": 3064,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "sft",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3064.json",
+  "query": "While I am whisking a sauce I realize I need AC 1 in the utility room to start cooling plus fan 30% 11 minutes from now and boost it to cooling plus fan 70% 10 minutes after the previous action so the space is comfy when I head there and dimmer light 1 in the office should shine at level 80 22 minutes from now and fade it to level 30 13 minutes after the previous action for a mellow vibe while I review reports",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 3072,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3072.json",
+  "query": "I just rinsed off and realized I should get light 2 in the utility room going in 10 minutes from now while I finish folding, and I want TV 1 in the living room to start playing 26 minutes after the previous action so I can catch the show when I head over",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

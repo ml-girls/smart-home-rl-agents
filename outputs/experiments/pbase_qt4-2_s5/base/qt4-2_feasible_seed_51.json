@@ -1,0 +1,22 @@
+{
+  "seed": 51,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-2_feasible_seed_51.json",
+  "query": "Folding laundry. 22 minutes after the dryer 1 in the utility room finishes, power on light 1 in the dining room and fully open blinds 1 in the utility room.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

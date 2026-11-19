@@ -1,0 +1,26 @@
+{
+  "run_id": "s2A1dev3_qt4-1_s2",
+  "generated_at": "2026-11-18T10:13:36",
+  "output_dir": "experiments/s2A1dev3_qt4-1_s2",
+  "totals": {
+    "models": 1,
+    "success": 1,
+    "failed": 0
+  },
+  "successful_models": [
+    "policy"
+  ],
+  "failed_models": [],
+  "results": [
+    {
+      "original_model": "policy",
+      "safe_model": "policy",
+      "port": 57537,
+      "success": true,
+      "returncode": 0,
+      "attempts": 1,
+      "phase": "evaluation",
+      "error": ""
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 8,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-2_feasible_seed_8.json",
+  "query": "I am clearing the dining table and getting things ready for dinner. 11 minutes before the washer 1 in the utility room finishes, turn on light 1 in the dining room and power on fan 2 in the bathroom and set it to 30 percent",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

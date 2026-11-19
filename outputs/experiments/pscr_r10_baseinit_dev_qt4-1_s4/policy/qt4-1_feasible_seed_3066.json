@@ -1,0 +1,22 @@
+{
+  "seed": 3066,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3066.json",
+  "query": "I am getting ready for a long shower so from the bathroom turn on air purifier 1 at 16 minutes from now set fan to 70 percent and from the kitchen set freezer 1 at 18 minutes from now to minus 17.0°C plus 20 minutes after the previous action raise air purifier 1 fan to 80 percent and 19 minutes after the previous action drop freezer 1 temperature to minus 20.0°C",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

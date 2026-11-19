@@ -1,0 +1,22 @@
+{
+  "seed": 3016,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3016.json",
+  "query": "Okay while I’m still at my desk sorting papers could you drop freezer 1 in the kitchen to minus 20.0°C in 7 minutes from now and lower blinds 1 in the living room to 65.0% closed in 17 minutes from now after that push freezer 1 down to minus 21.0°C 12 minutes after the previous action and finally close blinds 1 a bit more to 70.0% closed 14 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

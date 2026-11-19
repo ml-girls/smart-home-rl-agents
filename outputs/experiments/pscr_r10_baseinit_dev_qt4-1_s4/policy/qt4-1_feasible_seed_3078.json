@@ -1,0 +1,22 @@
+{
+  "seed": 3078,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3078.json",
+  "query": "While I whisk eggs I realize I want bathroom AC 1 cooling + fan 40% in 11 minutes from now and also living room light 2 turned on in 18 minutes from now plus bathroom AC 1 cooling + fan 60% in 26 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

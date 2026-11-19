@@ -1,0 +1,22 @@
+{
+  "seed": 35,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_35.json",
+  "query": "I am rinsing pans at the sink and want the bathroom warm for a quick soak. Switch on heat pump 1 in the bathroom in heating mode 14 minutes from now. Also switch on light 1 in the utility room 14 minutes after the previous action because I will be hauling the laundry there and need to see what I am doing",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

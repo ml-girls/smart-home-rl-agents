@@ -1,0 +1,22 @@
+{
+  "seed": 57,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "sft",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-2_feasible_seed_57.json",
+  "query": "Finishing up folding and getting the living room set for some quiet time. 5 minutes before the washer 1 in the bathroom finishes, set blinds 1 in the living room to 75.0% closed and power on AC 1 in the utility room set to cooling with fan 60%",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Context Overflow",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: LLM context window exceeded: Error code: 400 - {'error': {'message': \"This model's maximum context length is 16384 tokens. However, your prompt contains at least 16385 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=16385)\", 'type': 'BadRequestError', 'param': 'input_tokens', 'code': 400}} | This model's maximum context length is 16384 tokens. However, your prompt contains at least 16385 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=16385)"
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

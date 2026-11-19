@@ -1,0 +1,22 @@
+{
+  "seed": 3013,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3013.json",
+  "query": "While I get ready in the bathroom I want the AC 2 in kids room set to cooling with fan 50% in 6 minutes from now and I also need light 2 in utility room turned on in 9 minutes from now and 9 minutes after the previous action bump the AC 2 in kids room up to cooling with fan 80%",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

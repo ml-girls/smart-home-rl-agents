@@ -1,0 +1,22 @@
+{
+  "seed": 37,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_37.json",
+  "query": "Quick note since I'm on the couch finishing a video call and the sun is glaring. Close blinds 1 in the living room fully at 8 minutes from now and adjust it to 10.0% closed 26 minutes after the previous action so there is a sliver of light. Also switch heat pump 1 in the living room to heating mode 19 minutes from now to take the chill off.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

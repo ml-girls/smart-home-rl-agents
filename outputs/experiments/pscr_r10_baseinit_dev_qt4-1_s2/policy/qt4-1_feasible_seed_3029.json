@@ -1,0 +1,22 @@
+{
+  "seed": 3029,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3029.json",
+  "query": "While I am prepping a quick omelet I think the living room could use a bit less moisture so turn on dehumidifier 1 in the living room at 9 minutes from now set fan to 50 percent and I need some light for the video call so switch on light 1 in the office at 13 minutes from now also bring the dehumidifier 1 in the living room at 21 minutes after the previous action down to fan 30 percent",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

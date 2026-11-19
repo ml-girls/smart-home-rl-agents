@@ -1,0 +1,80 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  25%|██▌       | 101/398 [00:00<00:00, 998.32it/s]Loading weights:  51%|█████     | 201/398 [00:00<00:00, 930.90it/s]Loading weights:  74%|███████▍  | 295/398 [00:00<00:00, 901.75it/s]Loading weights:  97%|█████████▋| 386/398 [00:00<00:00, 863.30it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 908.76it/s]
+sequences=122/122 max_len=10117
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+ep0 step5/366 nll=0.3812
+ep0 step10/366 nll=0.3548
+ep0 step15/366 nll=0.2568
+ep0 step20/366 nll=0.2892
+ep0 step25/366 nll=0.2510
+ep0 step30/366 nll=0.2544
+ep0 step35/366 nll=0.2058
+ep0 step40/366 nll=0.2443
+ep0 step45/366 nll=0.1980
+ep0 step50/366 nll=0.2009
+ep0 step55/366 nll=0.2677
+[W1117 09:11:26.072814610 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1040187392 bytes (free: 884080640, total: 23661248512).
+ep0 step60/366 nll=0.1862
+ep0 step65/366 nll=0.1490
+ep0 step70/366 nll=0.1525
+ep0 step75/366 nll=0.1686
+ep0 step80/366 nll=0.1300
+ep0 step85/366 nll=0.1424
+ep0 step90/366 nll=0.1788
+ep0 step95/366 nll=0.1931
+ep0 step100/366 nll=0.1443
+ep0 step105/366 nll=0.1455
+ep0 step110/366 nll=0.1298
+ep0 step115/366 nll=0.1876
+ep0 step120/366 nll=0.2024
+ep1 step125/366 nll=0.1723
+ep1 step130/366 nll=0.1257
+ep1 step135/366 nll=0.1375
+ep1 step140/366 nll=0.1203
+ep1 step145/366 nll=0.1518
+ep1 step150/366 nll=0.1839
+ep1 step155/366 nll=0.1373
+ep1 step160/366 nll=0.1398
+ep1 step165/366 nll=0.1461
+ep1 step170/366 nll=0.1259
+ep1 step175/366 nll=0.1555
+ep1 step180/366 nll=0.1473
+ep1 step185/366 nll=0.1391
+ep1 step190/366 nll=0.1356
+ep1 step195/366 nll=0.1450
+ep1 step200/366 nll=0.1002
+ep1 step205/366 nll=0.1376
+ep1 step210/366 nll=0.1198
+ep1 step215/366 nll=0.1230
+ep1 step220/366 nll=0.1618
+ep1 step225/366 nll=0.1196
+ep1 step230/366 nll=0.1262
+ep1 step235/366 nll=0.0953
+ep1 step240/366 nll=0.1241
+ep2 step245/366 nll=0.1068
+ep2 step250/366 nll=0.0867
+ep2 step255/366 nll=0.1315
+ep2 step260/366 nll=0.1049
+ep2 step265/366 nll=0.0794
+ep2 step270/366 nll=0.0780
+ep2 step275/366 nll=0.1286
+ep2 step280/366 nll=0.1161
+ep2 step285/366 nll=0.1321
+ep2 step290/366 nll=0.1020
+ep2 step295/366 nll=0.0935
+ep2 step300/366 nll=0.0894
+ep2 step305/366 nll=0.0832
+ep2 step310/366 nll=0.1046
+ep2 step315/366 nll=0.1028
+ep2 step320/366 nll=0.0988
+ep2 step325/366 nll=0.1223
+ep2 step330/366 nll=0.0981
+ep2 step335/366 nll=0.1103
+ep2 step340/366 nll=0.1313
+ep2 step345/366 nll=0.1258
+ep2 step350/366 nll=0.0973
+ep2 step355/366 nll=0.0777
+ep2 step360/366 nll=0.1279
+ep2 step365/366 nll=0.1107
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [01:02<00:00, 62.49s/it]Writing model shards: 100%|██████████| 1/1 [01:02<00:00, 62.49s/it]
+saved ckpt/sft4b_paper

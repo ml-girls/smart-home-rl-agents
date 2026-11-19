@@ -1,0 +1,22 @@
+{
+  "seed": 3017,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3017.json",
+  "query": "While I am down in the utility room fixing the sink I want the blinds 1 in the living room to be 80 percent closed in 28 minutes and the heat pump 1 in the kitchen to go to heating mode 30 minutes after the previous action and then set blinds 1 to 35 percent closed 22 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

@@ -1,0 +1,26 @@
+{
+  "run_id": "pscr_r8_posboost_dev_qt4-1_s4",
+  "generated_at": "2026-11-17T21:01:13",
+  "output_dir": "experiments/pscr_r8_posboost_dev_qt4-1_s4",
+  "totals": {
+    "models": 1,
+    "success": 1,
+    "failed": 0
+  },
+  "successful_models": [
+    "policy"
+  ],
+  "failed_models": [],
+  "results": [
+    {
+      "original_model": "policy",
+      "safe_model": "policy",
+      "port": 43885,
+      "success": true,
+      "returncode": 0,
+      "attempts": 1,
+      "phase": "evaluation",
+      "error": ""
+    }
+  ]
+}

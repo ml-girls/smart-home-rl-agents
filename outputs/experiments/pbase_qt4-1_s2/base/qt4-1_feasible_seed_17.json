@@ -1,0 +1,22 @@
+{
+  "seed": 17,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_17.json",
+  "query": "I just noticed the laundry in the utility room still feels damp while I'm sitting on the couch. Get AC 1 in the utility room running 16 minutes from now, power on with cooling and fan 60%, and 14 minutes after the previous action bump it to fan 70% while keeping cooling and power on. Also, to stop the kitchen from getting steamy before I finish cooking, start dehumidifier 1 in the kitchen 29 minutes from now and power on with fan 70%.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

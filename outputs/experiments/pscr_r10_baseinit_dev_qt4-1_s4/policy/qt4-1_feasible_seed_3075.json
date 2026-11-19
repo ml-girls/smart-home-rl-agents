@@ -1,0 +1,22 @@
+{
+  "seed": 3075,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3075.json",
+  "query": "While I am juggling a few boxes in the utility room I think I will ask the freezer 1 in the kitchen to chill to minus 19 point 0 degrees celsius in 5 minutes from now and I also want TV 1 in the office to start playing in 22 minutes after the previous action.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

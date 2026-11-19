@@ -1,0 +1,22 @@
+{
+  "seed": 3002,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3002.json",
+  "query": "I’m still drying off after a quick shower and want the bathroom light 1 to turn on in 6 minutes from now, plus I need freezer 1 in the kitchen set to minus 17 point 0 degrees celsius in 28 minutes from now and to minus 22 point 0 degrees celsius 23 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

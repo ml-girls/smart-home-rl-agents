@@ -1,0 +1,28 @@
+{
+  "run_id": "pscr_r7_explore_dev_qt4-1_s4",
+  "created_at": "2026-11-17T19:51:38",
+  "updated_at": "2026-11-17T20:09:57",
+  "models": {
+    "policy": {
+      "model": "policy",
+      "status": "pending",
+      "attempts": 1,
+      "returncode": 0,
+      "error": "",
+      "port": 33727,
+      "updated_at": "2026-11-17T20:09:57",
+      "episode_progress": {
+        "total": 20,
+        "observed_files": 20,
+        "completed": 16,
+        "pending": 4,
+        "completed_without_runtime_error": 16,
+        "runtime_errors": 4,
+        "invalid_files": 0,
+        "completion_rate": 80.0,
+        "updated_at": "2026-11-17T20:09:57",
+        "last_completed_file": "qt4-1_feasible_seed_3080.json"
+      }
+    }
+  }
+}

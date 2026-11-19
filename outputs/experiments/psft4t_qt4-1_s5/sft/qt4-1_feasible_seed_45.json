@@ -1,0 +1,22 @@
+{
+  "seed": 45,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "sft",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_45.json",
+  "query": "Quick thing while I am at my desk finishing a report. Power up dimmer light 1 in bathroom to level 70 13 minutes from now and drop it to level 20 7 minutes after the previous action so it is bright for a quick rinse and then gentle for winding down. Gently lower blinds 1 in kitchen to 60.0% closed 15 minutes from now and ease them to 50.0% closed 5 minutes after the previous action to cut the glare on the counter while I wrap up here at my desk",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

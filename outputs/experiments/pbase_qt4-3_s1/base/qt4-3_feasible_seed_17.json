@@ -1,0 +1,22 @@
+{
+  "seed": 17,
+  "query_type": "qt4-3",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-3_feasible_seed_17.json",
+  "query": "The dog needs his blanket dry for tonight, so get dryer 1 in the utility room going now on Extra dryness level and run it, and pause dryer 1 when washer 1 in the bathroom finishes so I can swap in the big duvet.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

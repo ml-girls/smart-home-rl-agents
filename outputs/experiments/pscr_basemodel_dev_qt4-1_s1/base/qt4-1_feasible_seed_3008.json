@@ -1,0 +1,22 @@
+{
+  "seed": 3008,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3008.json",
+  "query": "Just got out of the shower and I am thinking about getting some sunlight while I get ready, so set blinds 1 in the utility room to 15.0 percent closed 7 minutes from now and also lower blinds 1 in the bathroom fully closed 10 minutes from now and after that set blinds 1 in the bathroom to 40.0 percent closed 18 minutes after the previous action and finally set blinds 1 in the utility room to 80.0 percent closed 23 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

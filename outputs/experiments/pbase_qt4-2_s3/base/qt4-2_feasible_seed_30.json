@@ -1,0 +1,22 @@
+{
+  "seed": 30,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-2_feasible_seed_30.json",
+  "query": "I am finishing up emails and want the office darker and the bathroom cool, 24 minutes before the washer 1 in the utility room finishes, set blinds 1 in the office to 75.0% closed and power on AC 1 in the bathroom set to cooling with fan 80%",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

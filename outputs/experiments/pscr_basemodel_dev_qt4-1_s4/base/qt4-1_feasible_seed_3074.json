@@ -1,0 +1,22 @@
+{
+  "seed": 3074,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3074.json",
+  "query": "Just getting out of the shower and noticing the living room is still warm, could you power up the living room fan 1 to 50% in 5 minutes from now and also start the bathroom dehumidifier 1 at fan 80% in 30 minutes from now and bump the living room fan 1 up to 80% 27 minutes after the previous action and finally lower the bathroom dehumidifier 1 to fan 60% 25 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

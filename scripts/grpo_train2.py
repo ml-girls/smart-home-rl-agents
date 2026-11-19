@@ -25,6 +25,7 @@ def encode(row):
         ids += h + b + t; mask += [0] * len(h) + [1 if train_turn else 0] * len(b) + [0] * len(t); turn += [-1] * len(h) + [tj if train_turn else -1] * len(b) + [-1] * len(t)
     return ids, mask, turn
 
+torch.manual_seed(int(os.getenv("SEED", "0")))  # same LoRA init across runs started from the same checkpoint
 model = AutoModelForCausalLM.from_pretrained(base, dtype=torch.bfloat16, attn_implementation="sdpa").cuda()
 model.gradient_checkpointing_enable(); model.enable_input_require_grads()
 if init: model = PeftModel.from_pretrained(model, init, is_trainable=True)
@@ -57,7 +58,7 @@ for d in data:
     with model.disable_adapter(): d["ref"] = token_logps(d, False).cpu()
 print("old/ref logps done in %.0fs" % (time.time() - t0), flush=True)
 model.train(); params = [p for p in model.parameters() if p.requires_grad]; opt = torch.optim.AdamW(params, lr=LR, weight_decay=0.0)
-os.makedirs(os.path.dirname(LOG) or ".", exist_ok=True); step = 0
+os.makedirs(os.path.dirname(LOG) or ".", exist_ok=True); step = 0; stop = False; klh = []; KL_STOP = float(os.getenv("KL_STOP", "0"))
 for ep in range(EPOCHS):
     random.seed(ep); random.shuffle(data)
     for g0 in range(0, len(data), ACC):
@@ -68,7 +69,7 @@ for ep in range(EPOCHS):
             else: lp, en = token_logps(d, True), None
             old = d["old"].cuda(); ref = d["ref"].cuda(); A = d["adv"].cuda()
             ratio = torch.exp(lp - old); clipped = torch.clamp(ratio, 1 - CLO, 1 + CHI)
-            pg = -torch.minimum(ratio * A, clipped * A); dk = ref - lp; kl = torch.exp(dk) - dk - 1
+            pg = -torch.minimum(ratio * A, clipped * A); dk = (ref - lp).clamp(-20.0, 5.0); kl = torch.exp(dk) - dk - 1  # clamp: k3 explodes on rare tokens where the policy fell far below the reference
             tl = pg + BETA * kl - (ENT * en if en is not None else 0.0)
             (tl.sum() / denom).backward()
             st["pg"] += pg.sum().item() / ntok; st["kl"] += kl.sum().item() / ntok; st["clip"] += ((ratio - clipped).abs() > 1e-6).float().sum().item() / ntok
@@ -77,4 +78,7 @@ for ep in range(EPOCHS):
         torch.nn.utils.clip_grad_norm_(params, 1.0); opt.step(); opt.zero_grad(); step += 1
         rec = dict(st, step=step, epoch=ep, seqs=len(grp), tokens=ntok); print(json.dumps(rec), flush=True)
         with open(LOG, "a") as fh: fh.write(json.dumps(dict(rec, data=os.path.basename(data_path))) + "\n")
+        klh.append(st["kl"])
+        if KL_STOP > 0 and len(klh) >= 5 and sorted(klh[-5:])[2] > KL_STOP: print("KL_STOP at step %d (median kl %.4f)" % (step, sorted(klh[-5:])[2]), flush=True); stop = True; break
+    if stop: break
 model.save_pretrained(out_dir); print("saved", out_dir)

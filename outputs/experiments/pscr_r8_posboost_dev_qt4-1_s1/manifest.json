@@ -1,0 +1,41 @@
+{
+  "schema": "simuhome-eval-spec-v1",
+  "created_at": "2026-11-17T20:42:42",
+  "run_id": "pscr_r8_posboost_dev_qt4-1_s1",
+  "spec_path": "evaluation_spec.yaml",
+  "spec_source_path": "/home/ec2-user/SimuHome/specs/pscr_r8_posboost_dev_qt4-1_s1.yaml",
+  "spec_sha256": "60facd1a938fda89707778bc5fa60960bd82fd4f52e2824548119a7c6afd8bc5",
+  "resolved": {
+    "run_id": "pscr_r8_posboost_dev_qt4-1_s1",
+    "output_root": "experiments",
+    "strategy": {
+      "name": "react",
+      "timeout": 180.0,
+      "temperature": 0.0,
+      "max_steps": 20
+    },
+    "orchestration": {
+      "max_workers": 2,
+      "simulator_start_timeout": 240,
+      "simulator_start_retries": 3,
+      "evaluation_retries": 1,
+      "allow_partial_start": true
+    },
+    "selection": {
+      "episode_dir": "data/dev",
+      "qt": "qt4-1",
+      "case": "feasible",
+      "seed": "3001,3002,3003,3004,3005,3006,3007,3008,3009,3010,3011,3012,3013,3014,3015,3016,3017,3018,3019,3020"
+    },
+    "models": [
+      {
+        "model": "policy",
+        "api_base": "http://127.0.0.1:8001/v1",
+        "api_key": "<redacted>",
+        "judge_model": "accounts/fireworks/models/gpt-oss-120b",
+        "judge_api_base": "https://api.fireworks.ai/inference/v1",
+        "judge_api_key": "<redacted>"
+      }
+    ]
+  }
+}

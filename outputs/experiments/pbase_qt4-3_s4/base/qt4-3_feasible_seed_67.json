@@ -1,0 +1,22 @@
+{
+  "seed": 67,
+  "query_type": "qt4-3",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-3_feasible_seed_67.json",
+  "query": "Babysitter's coming and I want the whites ready to hang without juggling two machines, so start and run washer 1 in the bathroom in Whites mode now and pause washer 1 in the bathroom when washer 1 in the utility room finishes",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

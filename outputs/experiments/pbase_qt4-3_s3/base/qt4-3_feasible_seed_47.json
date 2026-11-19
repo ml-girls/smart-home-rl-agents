@@ -1,0 +1,22 @@
+{
+  "seed": 47,
+  "query_type": "qt4-3",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-3_feasible_seed_47.json",
+  "query": "I want to fold clothes while the kitchen is quiet, so wait for dishwasher 1 in the kitchen to finish. After 15 minutes start washer 1 in the utility room and set it to Running state in Quick Normal mode.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

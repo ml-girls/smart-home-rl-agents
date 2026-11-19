@@ -1,0 +1,22 @@
+{
+  "seed": 3046,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3046.json",
+  "query": "Just rinsed off and realized I need the kitchen refrigerator 1 at 2.0°C in 9 minutes from now while I head to the living room, so turn on the living room light 1 in 27 minutes from now and finally adjust it to 6.0°C in 22 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

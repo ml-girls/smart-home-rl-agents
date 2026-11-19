@@ -1,0 +1,22 @@
+{
+  "seed": 11,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_11.json",
+  "query": "I am settled on the couch with a mug and do not want to get up, so I will sort the kitchen cold stuff from here. In 11 minutes from now cool refrigerator 2 in the kitchen to 3.0°C so the salads and drinks are perfect when I go grab them. Also, for freezer 1 in the kitchen in 19 minutes from now drop it to -19.0°C and 21 minutes after the previous action ease it to -18.0°C because I am timing a thaw for desserts.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 3078,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3078.json",
+  "query": "While I whisk eggs I realize I want bathroom AC 1 cooling + fan 40% in 11 minutes from now and also living room light 2 turned on in 18 minutes from now plus bathroom AC 1 cooling + fan 60% in 26 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

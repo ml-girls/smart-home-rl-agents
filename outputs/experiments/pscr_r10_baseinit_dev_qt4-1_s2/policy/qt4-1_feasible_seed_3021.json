@@ -1,0 +1,22 @@
+{
+  "seed": 3021,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3021.json",
+  "query": "Just finished my morning rinse and thought I’d prep the office and living room so when I step out the light 2 in the office should turn on 5 minutes from now and the heat pump 1 in the living room should switch to heating mode 13 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

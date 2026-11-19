@@ -1,0 +1,22 @@
+{
+  "seed": 3040,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "policy",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3040.json",
+  "query": "Just finished rinsing off and thinking the house could use a cooler vibe so turn on AC 1 in the bathroom with cooling and fan set to 30 percent in 7 minutes from now and bump the fan up to 60 percent in 5 minutes after the previous action and also fire up heat pump 2 in the office to heating mode in 11 minutes from now",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

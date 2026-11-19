@@ -8,7 +8,7 @@
 # QT4-1/2/3 benchmark of the best dev iteration (tag ps2<ARM><RSEED>) -> results/metrics_ps2<ARM><RSEED>.json.
 cd ~/SimuHome; export PATH=$HOME/.local/bin:$PATH; H=$HOME/SimuHome; L=~/logs/pscreen.log; PY=~/vllm-env/.venv/bin/python
 SFT=$H/ckpt/sft4b_paper_merged; DEV_LO=3001; DEV_N=80; ITERS=${ITERS:-3}; N=32; TEMP=1.0; RSEED=${RSEED:-1}
-T0="LR=2e-5 BETA=0.02 CLIP_LO=0.2 CLIP_HI=0.2 EPOCHS=1 ACC=8 MAX_SEQ=120 LOSS_NORM=tokens"
+T0="${T0_OVERRIDE:-LR=2e-5 BETA=0.02 CLIP_LO=0.2 CLIP_HI=0.2 EPOCHS=1 ACC=8 MAX_SEQ=120 LOSS_NORM=tokens}"  # T0_OVERRIDE: same trainer recipe for all arms
 case $ARM in
   A) REW=bin ;;
   B) REW=eq1 ;;
@@ -37,10 +37,12 @@ for it in $(seq 1 $((ITERS+1))); do
   [ $it -gt $ITERS ] && break
   tag=${P}i$it; lo=$(( 2401 + (it-1)*N )); seeds=$(seq -s, $lo $((lo+N-1)))  # same training episodes for every arm
   log "$P it$it rollouts (model=$name seeds $lo..$((lo+N-1)))"
+  if [ ! -f ~/logs/${tag}.rolldone ]; then
   for j in 1 2 3 4 5 6 7 8; do
     SEEDS=$seeds QT=qt4-1 PORT=8001 specs/run_policy.sh ${tag}_j$j react feasible 0 0 data/train2 $name $TEMP $((RSEED*100000+it*1000+j)) 50 1 &
     sleep 4
-  done; wait
+  done; wait; touch ~/logs/${tag}.rolldone
+  fi
   env $BENV uv run python scripts/build_rl_recipe.py data/$tag.jsonl ${tag}_j $name data/train2 >> $L 2>&1
   killv
   [ -s data/$tag.jsonl ] || { log "$P it$it: no usable groups"; break; }

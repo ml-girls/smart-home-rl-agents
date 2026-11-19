@@ -1,0 +1,22 @@
+{
+  "seed": 3079,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "base",
+  "strategy": "react",
+  "config_path": "data/dev/qt4-1_feasible_seed_3079.json",
+  "query": "Since I'm chilling on the couch and the bathroom always feels damp after the morning shower, start the dehumidifier 1 in the bathroom at fan 60% in 6 minutes from now and while the sun's getting stronger I want the blinds 1 in the utility room at 50.0% closed in 17 minutes after the previous action plus close them further to 30.0% in 5 minutes after the previous action also drop the dehumidifier 1 back to fan 40% in 29 minutes after the previous action",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

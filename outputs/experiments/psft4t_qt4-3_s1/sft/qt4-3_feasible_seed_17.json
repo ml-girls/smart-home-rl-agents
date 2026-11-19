@@ -1,0 +1,22 @@
+{
+  "seed": 17,
+  "query_type": "qt4-3",
+  "case": "feasible",
+  "model": "sft",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-3_feasible_seed_17.json",
+  "query": "The dog needs his blanket dry for tonight, so get dryer 1 in the utility room going now on Extra dryness level and run it, and pause dryer 1 when washer 1 in the bathroom finishes so I can swap in the big duvet.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

@@ -1,0 +1,28 @@
+{
+  "run_id": "pscr_r8_posboost_dev_qt4-1_s4",
+  "created_at": "2026-11-17T20:43:00",
+  "updated_at": "2026-11-17T21:01:13",
+  "models": {
+    "policy": {
+      "model": "policy",
+      "status": "pending",
+      "attempts": 1,
+      "returncode": 0,
+      "error": "",
+      "port": 43885,
+      "updated_at": "2026-11-17T21:01:13",
+      "episode_progress": {
+        "total": 20,
+        "observed_files": 20,
+        "completed": 18,
+        "pending": 2,
+        "completed_without_runtime_error": 18,
+        "runtime_errors": 2,
+        "invalid_files": 0,
+        "completion_rate": 90.0,
+        "updated_at": "2026-11-17T21:01:13",
+        "last_completed_file": "qt4-1_feasible_seed_3080.json"
+      }
+    }
+  }
+}
