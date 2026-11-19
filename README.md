@@ -2,7 +2,7 @@
 
 Small (4B) models score near 0% on SimuHome's workflow-scheduling queries. We train on **QT4-1 only** (time-based scheduling) and test transfer to **QT4-2** (event-driven) and **QT4-3** (coordinated). The question: does GRPO with simulator rewards help beyond what SFT gives, and does the reward design matter?
 
-> The earlier README (expert-trace SFT, Qwen3-1.7B exploratory runs, light-SFT study) is archived in [README_OLD.md](README_OLD.md). Nothing from it is used in the results below.
+> The earlier README (expert-trace SFT, Qwen3-1.7B exploratory runs, light-SFT study) is archived in [legacy/README_OLD.md](legacy/README_OLD.md). Nothing from it is used in the results below.
 
 ## Status (final write-up of this phase)
 
@@ -14,6 +14,18 @@ Small (4B) models score near 0% on SimuHome's workflow-scheduling queries. We tr
 | Leakage audit, strict-timing audit with a worked example | Stage 3 (stronger on-policy run); second-model study (Gemma3-4B-it: only groundwork) |
 
 **Bottom line so far:** on the 80-episode dev set, arm A beats SFT by 6 successes at iterations 1 and 3 (18/80 vs 12/80), but the intervals overlap, iteration 2 fell back to SFT's level, there is one replicate, and the test set was not reached. RL is *directionally* better than SFT on dev; it is **not established** on the test set.
+
+## Repository layout
+
+| Path | What |
+|---|---|
+| `scripts/` | the pipeline used for every reported number: SFT (`train_seq.py`, `build_sft.py`), serving, RL data + trainer, chains for Stage 1 / controlled comparison / Stage 3, metrics, leak audit, analysis (`timing_audit.py`, `failure_taxonomy.py`, `paired_stats.py`, `reward_v2.py`, `plot_timing.py`) |
+| `specs/` | evaluation and teacher/episode-generation launchers (`run_policy.sh`, `run_eval_splits.sh`, ...) and the base spec template; per-run specs are generated at run time |
+| `results/` | metrics JSONs, `RESULTS.md`, training logs, leak audit; `results/analysis/` = strict-timing, failure and significance analysis (`FINDINGS.md`) |
+| `outputs/` | per-episode results, RL datasets and logs of the reported runs |
+| `reports/` | submitted reports (midway PDF) |
+| `legacy/` | earlier phases that are not used for the results (see `legacy/README.md`) |
+| `src/`, `prompts/`, `data/`, `docs/`, `assets/`, `pyproject.toml`, `uv.lock`, `*.example.yaml` | the SimuHome simulator, agent prompts, benchmark episodes and docs (upstream, with small env-knob patches) |
 
 ## Data rules (read this first)
 
