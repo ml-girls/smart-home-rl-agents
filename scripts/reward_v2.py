@@ -13,8 +13,8 @@ S, St, r_req, r_valid, r_goal are exactly metrics.episode_metrics. Changes vs Eq
 usage (offline comparison over rollout groups, CPU only):
   reward_v2.py groups [--epdir data/train2] "RUN_GLOB" [...]
     RUN_GLOB matches per-episode result dirs of one rollout pool, e.g. "experiments/ppool0_j*/sft"; rollouts of the
-    same (split, seed) form one group. Prints, per reward (bin / eq1 / v2): informative groups, and the mean
-    group-normalised advantage of on-time successes, loophole successes and failures.
+    same (split, seed) form one group. Prints pass@k for S and St (k = 1, 2, 4, 8) and, per reward (bin / eq1 / v2):
+    informative groups, and the mean group-normalised advantage of on-time successes, loophole successes and failures.
 """
 import collections, glob, json, math, os, statistics as st, sys
 from datetime import datetime
@@ -62,6 +62,11 @@ def groups(globs, epdir):
     cat = lambda r: "on-time success" if r["St"] else ("loophole success" if r["S"] else "failure")
     print("groups=%d rollouts=%d  " % (len(G), sum(map(len, G.values()))) +
           "  ".join("%s=%d" % (c, sum(cat(r) == c for g in G.values() for r in g)) for c in ("on-time success", "loophole success", "failure")))
+    # pass@k headroom (unbiased estimator, Chen et al. 2021): chance that at least one of k samples succeeds
+    pk = lambda n, c, k: 1.0 - math.comb(n - c, k) / math.comb(n, k)
+    for key in ("S", "St"):
+        print("pass@k %-2s " % key + "  ".join("k=%d %.3f" % (k, st.mean(pk(len(g), sum(r[key] for r in g), k) for g in G.values() if len(g) >= k))
+                                             for k in (1, 2, 4, 8) if any(len(g) >= k for g in G.values())))
     print("| Reward | informative groups | adv: on-time success | adv: loophole success | adv: failure |\n|---|---|---|---|---|")
     for name, key in (("bin (S)", "S"), ("eq1", "R_eq1"), ("v2", "R")):
         inf, adv = 0, collections.defaultdict(list)
