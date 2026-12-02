@@ -22,7 +22,7 @@ killv() { pkill -f "[b]in/vllm serve"; sleep 10; }
 devrun() {  # tag model
   for s in 0 1 2 3; do
     lo=$(( DEV_LO + s*DEV_N/4 )); sd=$(seq -s, $lo $(( lo + DEV_N/4 - 1 )))
-    SEEDS=$sd QT=qt4-1 PORT=8001 scripts/specs/run_policy.sh $1_qt4-1_s$((s+1)) react feasible 0 0 data/dev $2 0.0 - 50 0 &
+    SEEDS=$sd QT=qt4-1 PORT=8001 specs/run_policy.sh $1_qt4-1_s$((s+1)) react feasible 0 0 data/dev $2 0.0 - 50 0 &
     sleep 6
   done; wait
   log "DEV $1: $(NEXP=$DEV_N uv run python scripts/metrics.py $1 $2 qt4-1 --epdir data/dev 2>&1 | head -1 | cut -c1-220)"
@@ -39,14 +39,14 @@ for it in $(seq 1 $((ITERS+1))); do
   log "$P it$it rollouts (model=$name seeds $lo..$((lo+N-1)))"
   if [ ! -f ~/logs/${tag}.rolldone ]; then
   for j in 1 2 3 4 5 6 7 8; do
-    SEEDS=$seeds QT=qt4-1 PORT=8001 scripts/specs/run_policy.sh ${tag}_j$j react feasible 0 0 data/train2 $name $TEMP $((RSEED*100000+it*1000+j)) 50 1 &
+    SEEDS=$seeds QT=qt4-1 PORT=8001 specs/run_policy.sh ${tag}_j$j react feasible 0 0 data/train2 $name $TEMP $((RSEED*100000+it*1000+j)) 50 1 &
     sleep 4
   done; wait; touch ~/logs/${tag}.rolldone
   fi
   env $BENV uv run python scripts/build_rl_recipe.py data/$tag.jsonl ${tag}_j $name data/train2 >> $L 2>&1
   killv
   [ -s data/$tag.jsonl ] || { log "$P it$it: no usable groups"; break; }
-  env $T0 $TENV LOG=results/${P}_train_log.jsonl $PY scripts/grpo_train2.py data/$tag.jsonl ckpt/$tag $SFT $( [ "$prev" = "-" ] && echo - || echo $H/$prev ) > ~/logs/${tag}_train.log 2>&1
+  env $T0 $TENV WANDB_NAME="$tag" REWARD="$REW" LOG=results/${P}_train_log.jsonl $PY scripts/grpo_train2.py data/$tag.jsonl ckpt/$tag $SFT $( [ "$prev" = "-" ] && echo - || echo $H/$prev ) > ~/logs/${tag}_train.log 2>&1
   [ -f ckpt/$tag/adapter_config.json ] || { log "$P it$it TRAIN FAILED"; break; }
   log "$P it$it trained"; prev=ckpt/$tag
 done
@@ -63,7 +63,7 @@ PY
 log "$P best iteration by dev: $best"
 if [ "$best" != "0" ]; then
   killv; scripts/serve_lora.sh $SFT sft policy $H/ckpt/${P}i$best 8001 0.85 && {
-    scripts/specs/run_eval_splits.sh ps2${ARM}${RSEED} policy 8001
+    specs/run_eval_splits.sh ps2${ARM}${RSEED} policy 8001
     uv run python scripts/metrics.py ps2${ARM}${RSEED} policy >> $L 2>&1; }
 fi
 killv; log "AB $P DONE"; echo DONE > ~/logs/${P}.done

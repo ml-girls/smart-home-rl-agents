@@ -27,6 +27,7 @@ def encode(row):
 
 torch.manual_seed(int(os.getenv("SEED", "0")))  # same LoRA init across runs started from the same checkpoint
 model = AutoModelForCausalLM.from_pretrained(base, dtype=torch.bfloat16, attn_implementation="sdpa").cuda()
+model.config.use_cache = False
 model.gradient_checkpointing_enable(); model.enable_input_require_grads()
 if init: model = PeftModel.from_pretrained(model, init, is_trainable=True)
 else: model = get_peft_model(model, LoraConfig(r=32, lora_alpha=64, lora_dropout=0.0, task_type="CAUSAL_LM", target_modules=["q_proj","k_proj","v_proj","o_proj","gate_proj","up_proj","down_proj"]))
@@ -52,6 +53,18 @@ def token_logps(d, grad, ent=False):
             if ent: ens.append(-(ls.exp() * ls).sum(-1))
         return (torch.cat(lps), torch.cat(ens)) if ent else torch.cat(lps)
 
+if not data: raise ValueError("No usable GRPO sequences")
+wb = None
+if os.getenv("WANDB_MODE", "disabled") != "disabled":
+    import wandb
+    wb = wandb.init(project=os.getenv("WANDB_PROJECT", "simuhome-rl"),
+        name=os.getenv("WANDB_NAME") or os.path.basename(out_dir), job_type="grpo",
+        config=dict(base_model=base, init_adapter=init, dataset=os.path.basename(data_path),
+                    lr=LR, beta=BETA, clip_lo=CLO, clip_hi=CHI, epochs=EPOCHS,
+                    accumulation=ACC, loss_norm=LOSS_NORM, entropy_coef=ENT,
+                    seed=int(os.getenv("SEED", "0")), sequences=len(data),
+                    reward=os.getenv("REWARD", "unspecified")))
+    wb.define_metric("train/*", step_metric="optimizer_step")
 model.eval(); t0 = time.time()
 for d in data:
     d["old"] = token_logps(d, False).cpu()
@@ -75,10 +88,23 @@ for ep in range(EPOCHS):
             st["pg"] += pg.sum().item() / ntok; st["kl"] += kl.sum().item() / ntok; st["clip"] += ((ratio - clipped).abs() > 1e-6).float().sum().item() / ntok
             st["ratio"] += ratio.sum().item() / ntok
             if en is not None: st["ent"] += en.sum().item() / ntok
-        torch.nn.utils.clip_grad_norm_(params, 1.0); opt.step(); opt.zero_grad(); step += 1
+        grad_norm = torch.nn.utils.clip_grad_norm_(params, 1.0); opt.step(); opt.zero_grad(); step += 1
         rec = dict(st, step=step, epoch=ep, seqs=len(grp), tokens=ntok); print(json.dumps(rec), flush=True)
         with open(LOG, "a") as fh: fh.write(json.dumps(dict(rec, data=os.path.basename(data_path))) + "\n")
+        if wb is not None:
+            metrics = {"optimizer_step":step, "train/policy_loss":st["pg"],
+                       "train/kl":st["kl"], "train/clip_fraction":st["clip"],
+                       "train/ratio":st["ratio"], "train/grad_norm":float(grad_norm),
+                       "train/lr":LR, "train/tokens":ntok, "train/epoch":ep,
+                       "train/peak_gpu_gib":torch.cuda.max_memory_allocated()/2**30}
+            if ENT > 0: metrics["train/entropy"] = st["ent"]
+            wb.log(metrics)
         klh.append(st["kl"])
         if KL_STOP > 0 and len(klh) >= 5 and sorted(klh[-5:])[2] > KL_STOP: print("KL_STOP at step %d (median kl %.4f)" % (step, sorted(klh[-5:])[2]), flush=True); stop = True; break
     if stop: break
-model.save_pretrained(out_dir); print("saved", out_dir)
+model.save_pretrained(out_dir)
+if wb is not None:
+    wb.summary["optimizer_steps"] = step
+    wb.summary["kl_early_stop"] = stop
+    wb.finish()
+print("saved", out_dir)

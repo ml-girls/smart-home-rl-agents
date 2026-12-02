@@ -1,0 +1,32 @@
+episode:
+  base_date: '2025-08-23'
+  case: feasible
+  home:
+    devices_per_room:
+      max: 7
+      min: 4
+    environment:
+      humidity_pct:
+        max: 65
+        min: 35
+      illuminance_lux:
+        max: 1500
+        min: 100
+      pm10_ugm3:
+        max: 100
+        min: 20
+      temperature_c:
+        max: 32
+        min: 22
+    room_count: 5
+  qt: qt4-1
+  seed: '2599'
+llm:
+  api_base: https://api.fireworks.ai/inference/v1
+  api_key: env:FIREWORKS_API_KEY
+  model: accounts/fireworks/models/deepseek-v4p1-flash
+  temperature: 1.0
+run:
+  id: pilot
+  output_root: data/generated
+schema: simuhome-gen-spec-v1
