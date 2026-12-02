@@ -11,4 +11,8 @@ sed -e "s|^  id: .*|  id: $id|" -e "s|name: react|name: $strat|" -e "s|case: fea
 [ "$trace" = "1" ] && export LLM_TRACE_FILE=traces/$id.jsonl
 export EVAL_CHECKPOINT_STRIDE=$stride
 export LLM_MAX_TOKENS=${LLM_MAX_TOKENS:-1024}  # per-step output cap, same protocol for every model
-uv run simuhome eval-start --spec scripts/specs/$id.yaml > ~/logs/$id.log 2>&1
+if [ -x .venv/bin/simuhome ]; then
+  .venv/bin/simuhome eval-start --spec scripts/specs/$id.yaml > ~/logs/$id.log 2>&1
+else
+  uv run simuhome eval-start --spec scripts/specs/$id.yaml > ~/logs/$id.log 2>&1
+fi

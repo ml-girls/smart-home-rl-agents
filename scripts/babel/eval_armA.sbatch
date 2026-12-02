@@ -55,4 +55,5 @@ curl -fs http://127.0.0.1:$PORT/v1/models
 
 bash scripts/specs/run_eval_splits.sh "$TAG" policy "$PORT" "$QT"
 
+.venv/bin/python scripts/babel/check_runs.py eval "$TAG" policy "$QT" data/benchmark
 .venv/bin/python scripts/metrics.py "$TAG" policy "$QT"
