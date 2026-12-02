@@ -19,7 +19,7 @@ Small (4B) models score near 0% on SimuHome's workflow-scheduling queries. We tr
 
 | Path | What |
 |---|---|
-| `scripts/` | the pipeline behind every reported number: SFT (`build_sft.py`, `train_seq.py`), serving (`serve_lora.sh`), RL data + trainer (`build_rl_recipe.py`, `grpo_train2.py`), chains for Stage 1 / controlled comparison / Stage 3, metrics, leak audit, analysis (`timing_audit.py`, `failure_taxonomy.py`, `paired_stats.py`, `reward_v2.py`, `plot_timing.py`; `analyze_all.sh` reruns all of it on every benchmark run) |
+| `scripts/` | the pipeline behind every reported number: SFT (`build_sft.py`, `train_seq.py`), serving (`serve_lora.sh`), RL data + trainer (`build_rl_recipe.py`, `grpo_train2.py`), chains for Stage 1 / controlled comparison / Stage 3, metrics, leak audit, analysis (`timing_audit.py`, `failure_taxonomy.py`, `paired_stats.py`, `reward_v2.py`, `plot_timing.py`; `analyze_all.sh` reruns all of it on every benchmark run); Slurm jobs for the Babel cluster incl. Stage 3 in `scripts/babel/` |
 | `scripts/specs/` | evaluation and generation launchers (`run_policy.sh`, `run_eval_splits.sh`, ...) and the base spec template; per-run specs are generated here at run time (git-ignored) |
 | `results/` | metrics JSONs, `RESULTS.md`, training logs, leak audit; `episodes/` per-episode results, `datasets/` SFT + RL training data, `logs/` run logs, `analysis/` strict-timing, failure and significance analysis (`FINDINGS.md`) |
 | `reports/` | submitted reports (midway PDF) |
@@ -30,7 +30,7 @@ Small (4B) models score near 0% on SimuHome's workflow-scheduling queries. We tr
 
 - **No expert / oracle traces.** SFT data are LLM-teacher trajectories (gpt-oss-120b via Fireworks) produced with the unmodified upstream ReAct prompt on separate training episodes, kept only when the simulator scores them a success. No hand-written solution recipes and no hints derived from inspecting dev or benchmark failures. Prompts and tool descriptions are identical to upstream SimuHome; our source changes are env knobs for sampling, logging, embeddings and the rollout checkpoint stride.
 - **SFT data:** `data/sft_v2.jsonl` only (122 verified trajectories, 66 distinct queries). Nothing is added for any model.
-- **Splits are disjoint:** SFT episodes (seeds 1001-1300), RL train (`data/train2`, seeds 2001-2500), dev (`data/dev`, seeds 3001-3200), benchmark (upstream, 50 per split). `scripts/leak_audit.py` finds zero shared queries, home configs or seeds (`results/leak_audit.txt`); `scripts/build_rl_recipe.py` aborts if any training query appears in dev or the benchmark.
+- **Splits are disjoint:** SFT episodes (seeds 1001-1300), RL train (`data/train2`, seeds 2001-2500), dev (`data/dev`, QT4-1 seeds 3001-3200), QT4-2 RL train for Stage 3 (`data/train_q2`, 24 episodes, QT4-2 seeds 3002-3032; same seed numbers as dev but a different split, so different episodes), benchmark (upstream, 50 per split). `scripts/leak_audit.py` finds zero shared queries, home configs or seeds (`results/leak_audit.txt`; `results/leak_audit_train_q2.txt` for `data/train_q2`); `scripts/build_rl_recipe.py` aborts if any training query appears in dev or the benchmark.
 - **The benchmark is only used for final numbers.** Dev is used for iteration selection.
 - RL rewards come from the simulator's official evaluation of training episodes; the policy never sees gold goals or times.
 
@@ -45,7 +45,7 @@ Small (4B) models score near 0% on SimuHome's workflow-scheduling queries. We tr
 | RL update | GRPO-style: group-normalised advantages, PPO clipping, k3 KL to the SFT reference (adapter disabled, estimator clamped), token-level loss | `scripts/build_rl_recipe.py`, `scripts/grpo_train2.py` |
 | Stage 1 | 11 one-factor recipes (R0-R10) from the same SFT checkpoint and rollout pool, dev eval each; R11 is a later pilot of a recipe that moves the policy more | `scripts/pscreen_chain.sh`, `scripts/pilot_move.sh` |
 | Controlled reward comparison | Arms A / B / C (below), same SFT start and seeded LoRA init, same episodes, rollouts and budget, only the reward differs. Trainer recipe: lr 5e-5, 2 epochs, accumulation 2 (120 optimizer steps per iteration), KL early-stop guard on the 5-step median | `scripts/stage2_ab.sh`, `scripts/queue_ab.sh` |
-| Stage 3 | Stronger on-policy run (validated episodes, 16 samples per episode); not run | `scripts/stage3_chain.sh` |
+| Stage 3 | Does a timing-aware reward stop GRPO from learning the QT4-2 loophole? One shared pool of SFT rollouts (8 at T=1.0 on the 24 QT4-2 training episodes in `data/train_q2`) scored as D = early-gated v2 (`REWARD=v2g`), A = outcome only (`bin`), C = v2; one GRPO update per arm from SFT with arm A's recipe; QT4-2 benchmark. Offline motivation: `scripts/loophole_advantage.py` (`results/analysis/loophole_advantage.md`) | `scripts/babel/stage3.sbatch`, `scripts/kaggle/stage3_arm.ipynb` |
 | Reporting | Tables, wrong-time examples, auto-publisher | `scripts/summarize_stage.py`, `scripts/wrong_time_examples.py`, `scripts/publish_watch.sh` |
 
 ### Metrics and rewards

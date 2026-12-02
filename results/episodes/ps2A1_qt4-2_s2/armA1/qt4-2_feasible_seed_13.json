@@ -1,0 +1,22 @@
+{
+  "seed": 13,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "armA1",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-2_feasible_seed_13.json",
+  "query": "Heading to the study to finish some paperwork. 10 minutes before the dishwasher 1 in the kitchen finishes, power on light 1 in the study room and power on dehumidifier 1 in the utility room and set its fan to 60%",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

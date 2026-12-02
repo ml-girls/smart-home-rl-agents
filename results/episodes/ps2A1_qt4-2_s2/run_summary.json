@@ -1,0 +1,26 @@
+{
+  "run_id": "ps2A1_qt4-2_s2",
+  "generated_at": "2026-12-01T22:50:13",
+  "output_dir": "experiments/ps2A1_qt4-2_s2",
+  "totals": {
+    "models": 1,
+    "success": 1,
+    "failed": 0
+  },
+  "successful_models": [
+    "armA1"
+  ],
+  "failed_models": [],
+  "results": [
+    {
+      "original_model": "armA1",
+      "safe_model": "armA1",
+      "port": 38617,
+      "success": true,
+      "returncode": 0,
+      "attempts": 1,
+      "phase": "evaluation",
+      "error": ""
+    }
+  ]
+}

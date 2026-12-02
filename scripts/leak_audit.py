@@ -6,14 +6,14 @@ def load(pat):
     rows = {}
     for f in sorted(glob.glob(pat)):
         e = json.load(open(f)); s = int(f.rsplit("seed_", 1)[1].split(".")[0])
-        rows[(f.split("/")[-1].split("_")[0], s)] = (norm(e["query"]), home(e))
+        rows[(f.split("/")[-1].rsplit("_seed_", 1)[0], s)] = (norm(e["query"]), home(e))
     return rows
-bench = load("data/benchmark/*feasible_seed_*.json"); train = load("data/train2/*_seed_*.json"); dev = load("data/dev/*_seed_*.json")
-sft = set(norm(json.loads(l)["query"]) for l in open("data/sft_v2.jsonl"))
-sets = {"benchmark": bench, "train2": train, "dev": dev}
+bench = load("data/benchmark/*feasible_seed_*.json"); train = load("data/train2/*_seed_*.json"); dev = load("data/dev/*_seed_*.json"); q2 = load("data/train_q2/*_seed_*.json")
+sft = set(norm(json.loads(l)["query"]) for l in open("results/datasets/sft_v2.jsonl"))
+sets = {"benchmark": bench, "train2": train, "dev": dev, "train_q2": q2}
 q = {k: {v[0] for v in d.values()} for k, d in sets.items()}; h = {k: {v[1] for v in d.values()} for k, d in sets.items()}
 print("sizes:", {k: len(v) for k, v in sets.items()}, "sft_v2 queries:", len(sft))
-for a, b in (("train2", "benchmark"), ("dev", "benchmark"), ("train2", "dev")):
+for a, b in (("train2", "benchmark"), ("dev", "benchmark"), ("train2", "dev"), ("train_q2", "benchmark")):
     print("%s ∩ %s: queries=%d home_configs=%d" % (a, b, len(q[a] & q[b]), len(h[a] & h[b])))
 for k in sets: print("sft_v2 ∩ %s queries: %d" % (k, len(sft & q[k])))
 used = {"stage1_pool": set(range(2301, 2333)), "stage2": set(range(2401, 2497)),

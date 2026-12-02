@@ -46,7 +46,7 @@ for it in $(seq 1 $((ITERS+1))); do
   env $BENV uv run python scripts/build_rl_recipe.py data/$tag.jsonl ${tag}_j $name data/train2 >> $L 2>&1
   killv
   [ -s data/$tag.jsonl ] || { log "$P it$it: no usable groups"; break; }
-  env $T0 $TENV LOG=results/${P}_train_log.jsonl $PY scripts/grpo_train2.py data/$tag.jsonl ckpt/$tag $SFT $( [ "$prev" = "-" ] && echo - || echo $H/$prev ) > ~/logs/${tag}_train.log 2>&1
+  env $T0 $TENV WANDB_NAME="$tag" REWARD="$REW" LOG=results/${P}_train_log.jsonl $PY scripts/grpo_train2.py data/$tag.jsonl ckpt/$tag $SFT $( [ "$prev" = "-" ] && echo - || echo $H/$prev ) > ~/logs/${tag}_train.log 2>&1
   [ -f ckpt/$tag/adapter_config.json ] || { log "$P it$it TRAIN FAILED"; break; }
   log "$P it$it trained"; prev=ckpt/$tag
 done

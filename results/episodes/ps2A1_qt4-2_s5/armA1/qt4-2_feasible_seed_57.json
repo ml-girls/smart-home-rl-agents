@@ -1,0 +1,22 @@
+{
+  "seed": 57,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "armA1",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-2_feasible_seed_57.json",
+  "query": "Finishing up folding and getting the living room set for some quiet time. 5 minutes before the washer 1 in the bathroom finishes, set blinds 1 in the living room to 75.0% closed and power on AC 1 in the utility room set to cooling with fan 60%",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Network Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: LLM request exhausted 11 attempts: Request timed out."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

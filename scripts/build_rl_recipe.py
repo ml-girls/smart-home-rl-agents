@@ -1,6 +1,6 @@
 """Recipe-driven GRPO data builder over a shared rollout pool (reads traces/<prefix>*.jsonl, experiments/<run>/<model>/).
 usage: build_rl_recipe.py out.jsonl <run_prefix> <model_name> <episode_dir>
-env: REWARD=eq1|bin  ADV=grpo|dr|rloo  KAPPA (turn credit)  SELECT=random|informative|hard|mid
+env: REWARD=eq1|bin|v2|v2g (v2g = early-gated v2: any goal scheduled >60 s early -> 0, else 1.5 St + 0.5 dense_v2)  ADV=grpo|dr|rloo  KAPPA (turn credit)  SELECT=random|informative|hard|mid
      POS_BOOST (added to advantage of successful rollouts)  MAX_RECORDS  MIN_GROUP  QT  RTIME"""
 import collections, glob, json, os, random, re, statistics as st, sys
 from datetime import datetime
@@ -39,9 +39,12 @@ for tf in sorted(glob.glob("traces/%s*.jsonl" % prefix)):
         d, seed = res[q]; er = d["evaluation_result"]
         if er.get("error_type") in ("Simulator Unavailable", "Network Error", "Fast Forward Failure"): fails += 1; continue
         ep = json.load(open("%s/%s_feasible_seed_%d.json" % (epdir, QT, seed)))
-        if REWARD == "v2":
+        if REWARD in ("v2", "v2g"):
             from scripts.reward_v2 import reward_v2  # timing-aware reward (R = S + 0.5 St + 0.5 dense_v2)
             m = reward_v2(d, ep, QT)
+            if REWARD == "v2g":
+                from scripts.timing_audit import signed_errors
+                m["R"] = 0.0 if any(e is not None and e < -60 for e in signed_errors(d, ep)) else 1.5 * m["St"] + (m["R"] - m["S"] - 0.5 * m["St"])
         else: m = episode_metrics(d, ep, QT, TT)
         ge = {x["goal_index"]: x["satisfied"] for x in er.get("goals_eval", [])}; base = datetime.strptime(ep["initial_home_config"]["base_time"], F)
         convo = calls[-1]["messages"] + [{"role": "assistant", "content": calls[-1]["response"]}]

@@ -1,0 +1,5 @@
+# Leak audit for data/train_q2 (the 24 QT4-2 training episodes used in Stage 3), scripts/leak_audit.py, 2026-12-02. train2/dev are not in the repo (see results/leak_audit.txt for those).
+sizes: {'benchmark': 600, 'train2': 0, 'dev': 0, 'train_q2': 24} sft_v2 queries: 66
+train_q2 ∩ benchmark: queries=0 home_configs=0
+sft_v2 ∩ benchmark queries: 0
+sft_v2 ∩ train_q2 queries: 0

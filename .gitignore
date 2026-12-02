@@ -27,3 +27,12 @@ server.out
 scripts/specs/*.yaml
 !scripts/specs/pilot_react_base.yaml
 !scripts/specs/teacher_test.yaml
+
+# run artifacts (Babel / Kaggle / local runs)
+ckpt/
+experiments/
+traces/
+runs/
+.train-venv/
+data/b3*.jsonl
+/*.out
