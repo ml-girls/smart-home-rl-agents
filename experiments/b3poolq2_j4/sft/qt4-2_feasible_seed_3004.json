@@ -1,0 +1,22 @@
+{
+  "seed": 3004,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "sft",
+  "strategy": "react",
+  "config_path": "data/train_q2/qt4-2_feasible_seed_3004.json",
+  "query": "I am folding laundry upstairs and getting the kids ready for bed. 28 minutes before the dryer 1 in the utility room finishes drying, power on light 1 in the kids room and power on humidifier 1 in the bathroom plus set its fan to 60 percent.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

@@ -1,0 +1,883 @@
+{
+  "seed": 3015,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "sft",
+  "strategy": "react",
+  "config_path": "data/train_q2/qt4-2_feasible_seed_3015.json",
+  "query": "I am folding towels and thinking about the air in the house. 28 minutes after the washer 1 in the utility room finishes washing, power on the humidifier 1 in the bathroom and set its fan to 30 percent, plus fully open the blinds 1 in the living room.",
+  "duration": 13.750307523994707,
+  "evaluation_result": {
+    "score": 0,
+    "required_actions": [
+      {
+        "tool": "get_room_devices",
+        "params": {
+          "room_id": "bathroom"
+        },
+        "invoked": true
+      },
+      {
+        "tool": "get_room_devices",
+        "params": {
+          "room_id": "living_room"
+        },
+        "invoked": true
+      }
+    ],
+    "goals_eval": [
+      {
+        "goal_index": 0,
+        "at_tick": 52350,
+        "tolerance_ticks": 300,
+        "targets_count": 2,
+        "tested_ticks": [
+          52050,
+          52100,
+          52150,
+          52200,
+          52250,
+          52300,
+          52350,
+          52400,
+          52450,
+          52500,
+          52550,
+          52600,
+          52650
+        ],
+        "monotonic_window_clipped": false,
+        "monotonic_window_partially_clipped": false,
+        "monotonic_window_missed": false,
+        "satisfied": false
+      }
+    ],
+    "total_goals": 1,
+    "satisfied_goals": 0,
+    "optimization": {
+      "selective_fast_forward": true,
+      "monotonic_checkpoints": true,
+      "relevant_room_ids": [
+        "living_room",
+        "bathroom",
+        "utility_room"
+      ],
+      "rooms_count": 3
+    }
+  },
+  "tools_invoked": [
+    {
+      "tool": "get_room_devices",
+      "params": {
+        "room_id": "utility_room"
+      },
+      "outcome": {
+        "ok": true,
+        "status_code": 200,
+        "error_type": null
+      }
+    },
+    {
+      "tool": "get_device_structure",
+      "params": {
+        "device_id": "utility_room_laundry_washer_1"
+      },
+      "outcome": {
+        "ok": true,
+        "status_code": 200,
+        "error_type": null
+      }
+    },
+    {
+      "tool": "get_room_devices",
+      "params": {
+        "room_id": "bathroom"
+      },
+      "outcome": {
+        "ok": true,
+        "status_code": 200,
+        "error_type": null
+      }
+    },
+    {
+      "tool": "get_room_devices",
+      "params": {
+        "room_id": "living_room"
+      },
+      "outcome": {
+        "ok": true,
+        "status_code": 200,
+        "error_type": null
+      }
+    },
+    {
+      "tool": "get_device_structure",
+      "params": {
+        "device_id": "bathroom_humidifier_1"
+      },
+      "outcome": {
+        "ok": true,
+        "status_code": 200,
+        "error_type": null
+      }
+    },
+    {
+      "tool": "schedule_workflow",
+      "params": {
+        "start_time": "2025-08-23 18:47:02",
+        "steps": [
+          {
+            "tool": "execute_command",
+            "args": {
+              "device_id": "bathroom_humidifier_1",
+              "endpoint_id": 1,
+              "cluster_id": "OnOff",
+              "command_id": "On",
+              "args": {}
+            }
+          },
+          {
+            "tool": "write_attribute",
+            "args": {
+              "device_id": "bathroom_humidifier_1",
+              "endpoint_id": 1,
+              "cluster_id": "FanControl",
+              "attribute_id": "PercentSetting",
+              "value": 30
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "ok": true,
+        "status_code": 200,
+        "error_type": null
+      }
+    },
+    {
+      "tool": "get_device_structure",
+      "params": {
+        "device_id": "living_room_window_covering_controller_1"
+      },
+      "outcome": {
+        "ok": true,
+        "status_code": 200,
+        "error_type": null
+      }
+    },
+    {
+      "tool": "schedule_workflow",
+      "params": {
+        "start_time": "2025-08-23 18:47:02",
+        "steps": [
+          {
+            "tool": "write_attribute",
+            "args": {
+              "device_id": "living_room_window_covering_controller_1",
+              "endpoint_id": 1,
+              "cluster_id": "WindowCovering",
+              "attribute_id": "TargetPositionLiftPercent100ths",
+              "value": 10000
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "ok": true,
+        "status_code": 200,
+        "error_type": null
+      }
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "thought": "First, discover devices in the utility_room to find washer 1 and get its finish time.",
+      "action": "get_room_devices",
+      "action_input": {
+        "room_id": "utility_room"
+      },
+      "observation": {
+        "status": {
+          "code": 200,
+          "message": "OK"
+        },
+        "data": {
+          "utility_room_air_purifier_1": {
+            "device_type": "air_purifier"
+          },
+          "utility_room_air_purifier_2": {
+            "device_type": "air_purifier"
+          },
+          "utility_room_fan_1": {
+            "device_type": "fan"
+          },
+          "utility_room_fan_2": {
+            "device_type": "fan"
+          },
+          "utility_room_laundry_dryer_1": {
+            "device_type": "laundry_dryer"
+          },
+          "utility_room_laundry_washer_1": {
+            "device_type": "laundry_washer"
+          },
+          "utility_room_on_off_light_1": {
+            "device_type": "on_off_light"
+          }
+        },
+        "error": null
+      }
+    },
+    {
+      "step": 2,
+      "thought": "I need to know when utility_room_laundry_washer_1 finishes washing. I will get its status.",
+      "action": "get_device_structure",
+      "action_input": {
+        "device_id": "utility_room_laundry_washer_1"
+      },
+      "observation": {
+        "status": {
+          "code": 200,
+          "message": "OK"
+        },
+        "data": {
+          "device_id": "utility_room_laundry_washer_1",
+          "device_type": "laundry_washer",
+          "endpoints": {
+            "0": {
+              "clusters": {
+                "BasicInformation": {
+                  "cluster_id": "BasicInformation",
+                  "attributes": {
+                    "VendorName": {
+                      "value": "Samsung Electronics",
+                      "type": "str",
+                      "readonly": true
+                    },
+                    "VendorID": {
+                      "value": 1,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "ProductName": {
+                      "value": "Laundry Washer",
+                      "type": "str",
+                      "readonly": true
+                    },
+                    "ProductID": {
+                      "value": 81,
+                      "type": "int",
+                      "readonly": true
+                    }
+                  },
+                  "commands": []
+                }
+              }
+            },
+            "1": {
+              "clusters": {
+                "OnOff": {
+                  "cluster_id": "OnOff",
+                  "attributes": {
+                    "OnOff": {
+                      "value": true,
+                      "type": "bool",
+                      "readonly": true
+                    }
+                  },
+                  "commands": [
+                    "Off",
+                    "On",
+                    "Toggle"
+                  ]
+                },
+                "OperationalState": {
+                  "cluster_id": "OperationalState",
+                  "attributes": {
+                    "PhaseList": {
+                      "value": [
+                        "Pre-wash",
+                        "Main wash",
+                        "Rinse",
+                        "Spin",
+                        "Complete"
+                      ],
+                      "type": "list",
+                      "readonly": true
+                    },
+                    "CurrentPhase": {
+                      "value": 0,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "CountdownTime": {
+                      "value": 3554,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "OperationalStateList": {
+                      "value": [
+                        {
+                          "operational_state_id": 0
+                        },
+                        {
+                          "operational_state_id": 1
+                        },
+                        {
+                          "operational_state_id": 2
+                        },
+                        {
+                          "operational_state_id": 3
+                        }
+                      ],
+                      "type": "list",
+                      "readonly": true
+                    },
+                    "OperationalState": {
+                      "value": 1,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "OperationalError": {
+                      "value": {
+                        "error_state_id": 0
+                      },
+                      "type": "dict",
+                      "readonly": true
+                    }
+                  },
+                  "commands": [
+                    "Pause",
+                    "Resume",
+                    "Stop",
+                    "Start",
+                    "OperationalCommandResponse"
+                  ]
+                },
+                "LaundryWasherMode": {
+                  "cluster_id": "LaundryWasherMode",
+                  "attributes": {
+                    "SupportedModes": {
+                      "value": [
+                        {
+                          "label": "Normal",
+                          "mode": 0,
+                          "ModeTags": [
+                            16384
+                          ]
+                        },
+                        {
+                          "label": "Delicate",
+                          "mode": 1,
+                          "ModeTags": [
+                            16385
+                          ]
+                        },
+                        {
+                          "label": "Heavy",
+                          "mode": 2,
+                          "ModeTags": [
+                            16386
+                          ]
+                        },
+                        {
+                          "label": "Whites",
+                          "mode": 3,
+                          "ModeTags": [
+                            16387
+                          ]
+                        },
+                        {
+                          "label": "Quick Normal",
+                          "mode": 4,
+                          "ModeTags": [
+                            1,
+                            16384
+                          ]
+                        },
+                        {
+                          "label": "Heavy Whites",
+                          "mode": 5,
+                          "ModeTags": [
+                            16386,
+                            16387
+                          ]
+                        }
+                      ],
+                      "type": "list",
+                      "readonly": true
+                    },
+                    "CurrentMode": {
+                      "value": 0,
+                      "type": "int",
+                      "readonly": false
+                    }
+                  },
+                  "commands": [
+                    "ChangeToMode"
+                  ]
+                },
+                "LaundryWasherControls": {
+                  "cluster_id": "LaundryWasherControls",
+                  "attributes": {
+                    "SpinSpeeds": {
+                      "value": [
+                        0,
+                        1,
+                        2
+                      ],
+                      "type": "list",
+                      "readonly": true
+                    },
+                    "SpinSpeedCurrent": {
+                      "value": 1,
+                      "type": "int",
+                      "readonly": false
+                    },
+                    "NumberOfRinses": {
+                      "value": 1,
+                      "type": "int",
+                      "readonly": false
+                    },
+                    "SupportedRinses": {
+                      "value": [
+                        0,
+                        1,
+                        2
+                      ],
+                      "type": "list",
+                      "readonly": true
+                    }
+                  },
+                  "commands": []
+                },
+                "TemperatureControl": {
+                  "cluster_id": "TemperatureControl",
+                  "attributes": {
+                    "TemperatureSetpoint": {
+                      "value": 2000,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "MinTemperature": {
+                      "value": 500,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "MaxTemperature": {
+                      "value": 9500,
+                      "type": "int",
+                      "readonly": true
+                    }
+                  },
+                  "commands": [
+                    "SetTemperature"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "error": null
+      }
+    },
+    {
+      "step": 3,
+      "thought": "Retrieve the bathroom devices to find humidifier_1.",
+      "action": "get_room_devices",
+      "action_input": {
+        "room_id": "bathroom"
+      },
+      "observation": {
+        "status": {
+          "code": 200,
+          "message": "OK"
+        },
+        "data": {
+          "bathroom_air_purifier_1": {
+            "device_type": "air_purifier"
+          },
+          "bathroom_humidifier_1": {
+            "device_type": "humidifier"
+          },
+          "bathroom_on_off_light_1": {
+            "device_type": "on_off_light"
+          },
+          "bathroom_on_off_light_2": {
+            "device_type": "on_off_light"
+          }
+        },
+        "error": null
+      }
+    },
+    {
+      "step": 4,
+      "thought": "Retrieve the living_room devices to find blinds controller.",
+      "action": "get_room_devices",
+      "action_input": {
+        "room_id": "living_room"
+      },
+      "observation": {
+        "status": {
+          "code": 200,
+          "message": "OK"
+        },
+        "data": {
+          "living_room_dimmable_light_1": {
+            "device_type": "dimmable_light"
+          },
+          "living_room_fan_1": {
+            "device_type": "fan"
+          },
+          "living_room_on_off_light_1": {
+            "device_type": "on_off_light"
+          },
+          "living_room_tv_1": {
+            "device_type": "tv"
+          },
+          "living_room_tv_2": {
+            "device_type": "tv"
+          },
+          "living_room_window_covering_controller_1": {
+            "device_type": "window_covering_controller"
+          },
+          "living_room_window_covering_controller_2": {
+            "device_type": "window_covering_controller"
+          }
+        },
+        "error": null
+      }
+    },
+    {
+      "step": 5,
+      "thought": "I need the cluster and attribute details for the bathroom humidifier to know which cluster to write the fan percentage to. I will get its device structure.",
+      "action": "get_device_structure",
+      "action_input": {
+        "device_id": "bathroom_humidifier_1"
+      },
+      "observation": {
+        "status": {
+          "code": 200,
+          "message": "OK"
+        },
+        "data": {
+          "device_id": "bathroom_humidifier_1",
+          "device_type": "humidifier",
+          "endpoints": {
+            "0": {
+              "clusters": {
+                "BasicInformation": {
+                  "cluster_id": "BasicInformation",
+                  "attributes": {
+                    "VendorName": {
+                      "value": "LG Electronics",
+                      "type": "str",
+                      "readonly": true
+                    },
+                    "VendorID": {
+                      "value": 1,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "ProductName": {
+                      "value": "Humidifier",
+                      "type": "str",
+                      "readonly": true
+                    },
+                    "ProductID": {
+                      "value": 6,
+                      "type": "int",
+                      "readonly": true
+                    }
+                  },
+                  "commands": []
+                }
+              }
+            },
+            "1": {
+              "clusters": {
+                "OnOff": {
+                  "cluster_id": "OnOff",
+                  "attributes": {
+                    "OnOff": {
+                      "value": true,
+                      "type": "bool",
+                      "readonly": true
+                    }
+                  },
+                  "commands": [
+                    "Off",
+                    "On",
+                    "Toggle"
+                  ]
+                },
+                "FanControl": {
+                  "cluster_id": "FanControl",
+                  "attributes": {
+                    "FanMode": {
+                      "value": 2,
+                      "type": "int",
+                      "readonly": false
+                    },
+                    "FanModeSequence": {
+                      "value": 1,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "PercentSetting": {
+                      "value": 61,
+                      "type": "int",
+                      "readonly": false
+                    },
+                    "PercentCurrent": {
+                      "value": 61,
+                      "type": "int",
+                      "readonly": true
+                    }
+                  },
+                  "commands": [
+                    "Step"
+                  ]
+                }
+              }
+            },
+            "2": {
+              "clusters": {
+                "RelativeHumidityMeasurement": {
+                  "cluster_id": "RelativeHumidityMeasurement",
+                  "attributes": {
+                    "MeasuredValue": {
+                      "value": 3761,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "MinMeasuredValue": {
+                      "value": 1000,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "MaxMeasuredValue": {
+                      "value": 9500,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "Tolerance": {
+                      "value": null,
+                      "type": "NoneType",
+                      "readonly": true
+                    }
+                  },
+                  "commands": []
+                }
+              }
+            }
+          }
+        },
+        "error": null
+      }
+    },
+    {
+      "step": 6,
+      "thought": "Schedule a workflow to run 28 minutes from now (2025-08-23 18:47:02) that will turn on the bathroom humidifier (OnOff On) and set its fan to 30% (write FanControl.PercentSetting=30).",
+      "action": "schedule_workflow",
+      "action_input": {
+        "start_time": "2025-08-23 18:47:02",
+        "steps": [
+          {
+            "tool": "execute_command",
+            "args": {
+              "device_id": "bathroom_humidifier_1",
+              "endpoint_id": 1,
+              "cluster_id": "OnOff",
+              "command_id": "On",
+              "args": {}
+            }
+          },
+          {
+            "tool": "write_attribute",
+            "args": {
+              "device_id": "bathroom_humidifier_1",
+              "endpoint_id": 1,
+              "cluster_id": "FanControl",
+              "attribute_id": "PercentSetting",
+              "value": 30
+            }
+          }
+        ]
+      },
+      "observation": {
+        "status": {
+          "code": 200,
+          "message": "OK"
+        },
+        "data": {
+          "workflow_id": "372d26c8-c083-4607-a80c-b0a11b622f81"
+        },
+        "error": null
+      }
+    },
+    {
+      "step": 7,
+      "thought": "Retrieve the living room devices to find the window covering controller that controls the blinds. The controller is likely in the living_room_window_covering_controller_1 or living_room_window_covering_controller_2.",
+      "action": "get_device_structure",
+      "action_input": {
+        "device_id": "living_room_window_covering_controller_1"
+      },
+      "observation": {
+        "status": {
+          "code": 200,
+          "message": "OK"
+        },
+        "data": {
+          "device_id": "living_room_window_covering_controller_1",
+          "device_type": "window_covering_controller",
+          "endpoints": {
+            "0": {
+              "clusters": {
+                "BasicInformation": {
+                  "cluster_id": "BasicInformation",
+                  "attributes": {
+                    "VendorName": {
+                      "value": "LG Electronics",
+                      "type": "str",
+                      "readonly": true
+                    },
+                    "VendorID": {
+                      "value": 1,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "ProductName": {
+                      "value": "Window Covering Controller",
+                      "type": "str",
+                      "readonly": true
+                    },
+                    "ProductID": {
+                      "value": 10,
+                      "type": "int",
+                      "readonly": true
+                    }
+                  },
+                  "commands": []
+                }
+              }
+            },
+            "1": {
+              "clusters": {
+                "WindowCovering": {
+                  "cluster_id": "WindowCovering",
+                  "attributes": {
+                    "Type": {
+                      "value": 0,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "ConfigStatus": {
+                      "value": 1,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "OperationalStatus": {
+                      "value": 0,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "EndProductType": {
+                      "value": 0,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "Mode": {
+                      "value": 1,
+                      "type": "int",
+                      "readonly": false
+                    },
+                    "SafetyStatus": {
+                      "value": 0,
+                      "type": "int",
+                      "readonly": true
+                    },
+                    "CurrentPositionLiftPercent100ths": {
+                      "value": 0,
+                      "type": "int",
+                      "readonly": false
+                    },
+                    "TargetPositionLiftPercent100ths": {
+                      "value": 0,
+                      "type": "int",
+                      "readonly": false
+                    },
+                    "NumberOfActuationsLift": {
+                      "value": 0,
+                      "type": "int",
+                      "readonly": false
+                    }
+                  },
+                  "commands": [
+                    "UpOrOpen",
+                    "DownOrClose",
+                    "StopMotion",
+                    "GoToLiftPercentage"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "error": null
+      }
+    },
+    {
+      "step": 8,
+      "thought": "Schedule a workflow to run 28 minutes from now (2025-08-23 18:47:02) that will set the living room window covering controller target position to fully open (100%).",
+      "action": "schedule_workflow",
+      "action_input": {
+        "start_time": "2025-08-23 18:47:02",
+        "steps": [
+          {
+            "tool": "write_attribute",
+            "args": {
+              "device_id": "living_room_window_covering_controller_1",
+              "endpoint_id": 1,
+              "cluster_id": "WindowCovering",
+              "attribute_id": "TargetPositionLiftPercent100ths",
+              "value": 10000
+            }
+          }
+        ]
+      },
+      "observation": {
+        "status": {
+          "code": 200,
+          "message": "OK"
+        },
+        "data": {
+          "workflow_id": "aa88a903-b372-49d3-81b6-ceaa0a4f3b62"
+        },
+        "error": null
+      }
+    },
+    {
+      "step": 9,
+      "thought": "Both actions have been scheduled successfully, so I will inform the user.",
+      "action": "finish",
+      "action_input": {
+        "answer": "The humidifier in the bathroom will turn on and set its fan to 30% in 28 minutes, and the blinds in the living room will fully open at the same time. The workflows have been scheduled."
+      },
+      "observation": null
+    }
+  ],
+  "trace_type": "react",
+  "raw_responses": [
+    "{\"thought\":\"First, discover devices in the utility_room to find washer 1 and get its finish time.\", \"action\":\"get_room_devices\",\"action_input\":\"{\\\"room_id\\\": \\\"utility_room\\\"}\"}",
+    "{\"thought\":\"I need to know when utility_room_laundry_washer_1 finishes washing. I will get its status.\", \"action\":\"get_device_structure\",\"action_input\":\"{\\\"device_id\\\": \\\"utility_room_laundry_washer_1\\\"}\"}",
+    "{\"thought\":\"Retrieve the bathroom devices to find humidifier_1.\", \"action\":\"get_room_devices\",\"action_input\":\"{\\\"room_id\\\": \\\"bathroom\\\"}\"}",
+    "{\"thought\":\"Retrieve the living_room devices to find blinds controller.\", \"action\":\"get_room_devices\",\"action_input\":\"{\\\"room_id\\\": \\\"living_room\\\"}\"}",
+    "{\"thought\":\"I need the cluster and attribute details for the bathroom humidifier to know which cluster to write the fan percentage to. I will get its device structure.\", \"action\":\"get_device_structure\",\"action_input\":\"{\\\"device_id\\\": \\\"bathroom_humidifier_1\\\"}\"}",
+    "{\"thought\":\"Schedule a workflow to run 28 minutes from now (2025-08-23 18:47:02) that will turn on the bathroom humidifier (OnOff On) and set its fan to 30% (write FanControl.PercentSetting=30).\", \"action\":\"schedule_workflow\",\"action_input\":\"{\\\"start_time\\\": \\\"2025-08-23 18:47:02\\\", \\\"steps\\\": [{\\\"tool\\\": \\\"execute_command\\\", \\\"args\\\": {\\\"device_id\\\": \\\"bathroom_humidifier_1\\\", \\\"endpoint_id\\\": 1, \\\"cluster_id\\\": \\\"OnOff\\\", \\\"command_id\\\": \\\"On\\\", \\\"args\\\": {}}}, {\\\"tool\\\": \\\"write_attribute\\\", \\\"args\\\": {\\\"device_id\\\": \\\"bathroom_humidifier_1\\\", \\\"endpoint_id\\\": 1, \\\"cluster_id\\\": \\\"FanControl\\\", \\\"attribute_id\\\": \\\"PercentSetting\\\", \\\"value\\\": 30}}]}\"}",
+    "{\"thought\":\"Retrieve the living room devices to find the window covering controller that controls the blinds. The controller is likely in the living_room_window_covering_controller_1 or living_room_window_covering_controller_2.\", \"action\":\"get_device_structure\",\"action_input\":\"{\\\"device_id\\\": \\\"living_room_window_covering_controller_1\\\"}\"}",
+    "{\"thought\":\"Schedule a workflow to run 28 minutes from now (2025-08-23 18:47:02) that will set the living room window covering controller target position to fully open (100%).\", \"action\":\"schedule_workflow\",\"action_input\":\"{\\\"start_time\\\": \\\"2025-08-23 18:47:02\\\", \\\"steps\\\": [{\\\"tool\\\": \\\"write_attribute\\\", \\\"args\\\": {\\\"device_id\\\": \\\"living_room_window_covering_controller_1\\\", \\\"endpoint_id\\\": 1, \\\"cluster_id\\\": \\\"WindowCovering\\\", \\\"attribute_id\\\": \\\"TargetPositionLiftPercent100ths\\\", \\\"value\\\": 10000}}]}\"}",
+    "{\"thought\":\"Both actions have been scheduled successfully, so I will inform the user.\", \"action\":\"finish\",\"action_input\":\"{\\\"answer\\\": \\\"The humidifier in the bathroom will turn on and set its fan to 30% in 28 minutes, and the blinds in the living room will fully open at the same time. The workflows have been scheduled.\\\"}\"}"
+  ],
+  "final_answer": "The humidifier in the bathroom will turn on and set its fan to 30% in 28 minutes, and the blinds in the living room will fully open at the same time. The workflows have been scheduled."
+}
