@@ -1,0 +1,22 @@
+{
+  "seed": 3017,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "sft",
+  "strategy": "react",
+  "config_path": "data/train_q2/qt4-2_feasible_seed_3017.json",
+  "query": "Folding can wait while I get the living room set. 5 minutes after the dryer 1 in the utility room finishes drying, switch the TV 1 in the living room to KBS2 and open the blinds 1 in the living room fully.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 3006,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "sft",
+  "strategy": "react",
+  "config_path": "data/train_q2/qt4-2_feasible_seed_3006.json",
+  "query": "I am folding clothes in the bedroom and getting ready to relax in the living room. 21 minutes after the dryer 1 in the utility room finishes drying, power on the dehumidifier 1 in the utility room and set its fan to 50 percent plus switch the heat pump 1 in the living room to heating mode.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

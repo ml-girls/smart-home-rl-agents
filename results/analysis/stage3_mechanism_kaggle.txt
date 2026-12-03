@@ -1,0 +1,21 @@
+pool: 192 trajectories in 24 groups; S=47 St=2 early=92 anchor=84
+bin  informative groups 15/24, mean reward 0.245
+v2   informative groups 22/24, mean reward 0.370
+v2g  informative groups 11/24, mean reward 0.033
+
+| behaviour | n | adv bin | adv v2 | adv v2g |
+|---|---|---|---|---|
+| loophole success (S=1,St=0) | 45 | +1.12 | +1.11 | -0.20 |
+| on-time success (St=1) | 2 | +1.73 | +1.72 | +1.73 |
+| early schedule (any goal >60 s early) | 92 | +0.41 | +0.65 | -0.18 |
+| read anchor appliance | 84 | +0.25 | +0.46 | +0.18 |
+| read and reasoned about its end | 69 | +0.17 | +0.41 | +0.22 |
+| never read it | 108 | -0.20 | -0.35 | -0.14 |
+| all goals within 5 min | 13 | +0.32 | +0.85 | +0.79 |
+| format error | 26 | -0.33 | -0.61 | -0.12 |
+| scheduled, nothing early, failed | 14 | -0.43 | -0.16 | +1.41 |
+
+anchor read: mean adv(anchor) - mean adv(no anchor), and total advantage mass on anchor-reading trajectories
+  bin  diff +0.45   sum over anchor trajs +21.1
+  v2   diff +0.81   sum over anchor trajs +38.3
+  v2g  diff +0.33   sum over anchor trajs +15.4

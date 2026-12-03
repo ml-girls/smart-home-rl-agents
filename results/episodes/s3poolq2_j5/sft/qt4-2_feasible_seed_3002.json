@@ -1,0 +1,22 @@
+{
+  "seed": 3002,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "sft",
+  "strategy": "react",
+  "config_path": "data/train_q2/qt4-2_feasible_seed_3002.json",
+  "query": "My bathroom gets muggy and dusty by the end of the day. 28 minutes after the dryer 1 in the utility room finishes drying, power on the AC 1 in the bathroom and set it to cooling with the fan at 70 percent. Also power on the air purifier 1 in the bathroom and set its fan to 60 percent.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

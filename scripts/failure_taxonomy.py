@@ -13,14 +13,14 @@ Categories (S=0 only), checked in this order:
   right_time_wrong_action  every goal on time (<= 60 s) yet a goal is unsatisfied: wrong command, argument
                     name or value, or a workflow that failed silently at execution
 anchor_checked (QT4-2/3 goals with an anchor appliance): the agent read that appliance's state at least once
-(get_attribute / get_all_attributes on it, get_room_states of its room, or get_home_state). Reported for all episodes.
+(get_attribute / get_all_attributes / get_device_structure on it, get_room_states of its room, or get_home_state). Reported for all episodes.
 """
 import csv, glob, json, os, re, sys
 sys.path.insert(0, ".")
 from scripts.timing_audit import signed_errors, INFRA
 
 DECLINE = re.compile(r"\b(cannot|can't|can not|unable|not able|not possible|impossible)\b", re.I)
-STATE_TOOLS = {"get_attribute", "get_all_attributes"}
+STATE_TOOLS = {"get_attribute", "get_all_attributes", "get_device_structure"}  # get_device_structure returns live attribute values (e.g. CountdownTime)
 
 
 def anchor_checked(d, ep):

@@ -1,0 +1,22 @@
+{
+  "seed": 3028,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "sft",
+  "strategy": "react",
+  "config_path": "data/train_q2/qt4-2_feasible_seed_3028.json",
+  "query": "I am prepping dinner and aiming for a cozy dining space. 23 minutes after the washer 2 in the utility room finishes washing, power on dimmer light 1 in the kitchen and set it to level 10 plus power on light 2 in the dining room.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

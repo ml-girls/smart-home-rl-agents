@@ -1,0 +1,22 @@
+{
+  "seed": 3029,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "sft",
+  "strategy": "react",
+  "config_path": "data/train_q2/qt4-2_feasible_seed_3029.json",
+  "query": "I am prepping a big dinner and want the kitchen and living room ready. 26 minutes before the dishwasher 1 in the kitchen finishes cleaning, set freezer 1 in the kitchen to minus 17 point 0 degrees Celsius and power on air purifier 2 in the living room with fan at 30 percent.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Context Overflow",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: LLM context window exceeded: Error code: 400 - {'error': {'message': \"'max_tokens' or 'max_completion_tokens' is too large: 1024. This model's maximum context length is 16384 tokens and your request has 15503 input tokens (1024 > 16384 - 15503). None\", 'type': 'BadRequestError', 'param': None, 'code': 400}} | 'max_tokens' or 'max_completion_tokens' is too large: 1024. This model's maximum context length is 16384 tokens and your request has 15503 input tokens (1024 > 16384 - 15503). None"
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

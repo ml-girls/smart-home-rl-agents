@@ -1,0 +1,22 @@
+{
+  "seed": 3005,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "sft",
+  "strategy": "react",
+  "config_path": "data/train_q2/qt4-2_feasible_seed_3005.json",
+  "query": "I am winding down in bed and thinking ahead to the kitchen. 11 minutes before the dishwasher 1 in the kitchen finishes cleaning, start the TV 1 in the bedroom playing and power on the light 1 in the kitchen.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

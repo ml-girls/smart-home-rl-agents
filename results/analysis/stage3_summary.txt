@@ -1,0 +1,64 @@
+## Per run (QT4-2, n=50)
+| run | S | St | on time | read | read+reasoned | R eq1 | R v2 | format err | unfinished | steps |
+|---|---|---|---|---|---|---|---|---|---|---|
+| base | 2 | 0 | 7 | 15 | 14 | 0.117 | 0.113 | 30 | 4 | 2.1 |
+| sft | 9 | 0 | 1 | 19 | 10 | 0.361 | 0.301 | 5 | 14 | 4.8 |
+| armA | 14 | 0 | 2 | 20 | 7 | 0.506 | 0.425 | 1 | 16 | 5.4 |
+| b3A | 10 | 0 | 3 | 20 | 11 | 0.392 | 0.331 | 7 | 11 | 5.2 |
+| b3C | 13 | 2 | 7 | 35 | 21 | 0.523 | 0.474 | 0 | 4 | 7.7 |
+| b3D | 13 | 0 | 6 | 26 | 25 | 0.490 | 0.422 | 5 | 8 | 6.0 |
+
+## Paired exact McNemar (only-first / only-second / p)
+  S        sft>b3A 5/6 p=1  sft>b3C 3/7 p=0.344  sft>b3D 3/7 p=0.344  b3A>b3C 5/8 p=0.581  b3A>b3D 8/11 p=0.648  b3C>b3D 7/7 p=1  armA>b3A 8/4 p=0.388  base>sft 2/9 p=0.0654
+  St       sft>b3A 0/0 p=1  sft>b3C 0/2 p=0.5  sft>b3D 0/0 p=1  b3A>b3C 0/2 p=0.5  b3A>b3D 0/0 p=1  b3C>b3D 2/0 p=0.5  armA>b3A 0/0 p=1  base>sft 0/0 p=1
+  on_time  sft>b3A 1/3 p=0.625  sft>b3C 0/6 p=0.0312  sft>b3D 0/5 p=0.0625  b3A>b3C 1/5 p=0.219  b3A>b3D 1/4 p=0.375  b3C>b3D 4/3 p=1  armA>b3A 2/3 p=1  base>sft 7/1 p=0.0703
+  anchor   sft>b3A 9/10 p=1  sft>b3C 2/18 p=0.000402  sft>b3D 6/13 p=0.167  b3A>b3C 4/19 p=0.0026  b3A>b3D 6/12 p=0.238  b3C>b3D 13/4 p=0.049  armA>b3A 10/10 p=1  base>sft 12/16 p=0.572
+
+## Paired sign-flip permutation on per-episode reward (diff = second - first)
+  R_eq1  sft>b3A +0.031 p=0.730  sft>b3C +0.163 p=0.050  sft>b3D +0.129 p=0.139  b3A>b3C +0.132 p=0.201  b3A>b3D +0.098 p=0.417  b3C>b3D -0.034 p=0.750
+  R_v2   sft>b3A +0.030 p=0.724  sft>b3C +0.173 p=0.032  sft>b3D +0.120 p=0.115  b3A>b3C +0.143 p=0.162  b3A>b3D +0.090 p=0.384  b3C>b3D -0.053 p=0.596
+
+## Tolerance sweep: successes whose every goal starts within tau minutes of gold
+  base  <=1m:0 <=2m:0 <=5m:0 <=10m:0 <=15m:0 <=30m:0 <=60m:1
+  sft   <=1m:0 <=2m:1 <=5m:1 <=10m:2 <=15m:3 <=30m:4 <=60m:8
+  armA  <=1m:0 <=2m:0 <=5m:1 <=10m:1 <=15m:2 <=30m:3 <=60m:11
+  b3A   <=1m:0 <=2m:0 <=5m:0 <=10m:0 <=15m:1 <=30m:2 <=60m:8
+  b3C   <=1m:2 <=2m:3 <=5m:4 <=10m:5 <=15m:5 <=30m:7 <=60m:11
+  b3D   <=1m:0 <=2m:0 <=5m:0 <=10m:1 <=15m:3 <=30m:6 <=60m:12
+
+## Goal-level timing (all scheduled goals)
+  base  goals 14  median signed -7.4 min  median |err| 7.6  within 1 min 7
+  sft   goals 31  median signed -31.1 min  median |err| 31.1  within 1 min 1
+  armA  goals 33  median signed -44.1 min  median |err| 44.1  within 1 min 2
+  b3A   goals 32  median signed -37.2 min  median |err| 37.2  within 1 min 3
+  b3C   goals 46  median signed -35.6 min  median |err| 35.6  within 1 min 7
+  b3D   goals 37  median signed -17.1 min  median |err| 22.9  within 1 min 6
+
+## Funnel: read -> reasoned -> on-time timing outcome (pooled over sft, armA, b3A, b3C, b3D)
+  read+reasoned  n= 74 on time 16 (22%)
+  read only      n= 46 on time 1 (2%)
+  no read        n=130 on time 2 (2%)
+  base  read=1 scheduled 13 median |worst err| 0.9 min
+  base  read=0 scheduled  1 median |worst err| 30.9 min
+  sft   read=1 scheduled 19 median |worst err| 17.4 min
+  sft   read=0 scheduled 12 median |worst err| 55.2 min
+  armA  read=1 scheduled 20 median |worst err| 38.2 min
+  armA  read=0 scheduled 13 median |worst err| 51.4 min
+  b3A   read=1 scheduled 20 median |worst err| 15.5 min
+  b3A   read=0 scheduled 12 median |worst err| 44.7 min
+  b3C   read=1 scheduled 35 median |worst err| 34.1 min
+  b3C   read=0 scheduled 11 median |worst err| 39.1 min
+  b3D   read=1 scheduled 26 median |worst err| 15.9 min
+  b3D   read=0 scheduled 11 median |worst err| 52.4 min
+
+## Overlap of solved episodes
+  J(b3A,b3C) = 0.28
+  J(b3A,b3D) = 0.10
+  J(b3C,b3D) = 0.30
+  J(sft,b3C) = 0.38
+  solved by all three arms 1, by at least one 24; episodes by number of runs solving them {0: 23, 1: 11, 2: 5, 3: 7, 4: 3, 5: 1}
+
+## Power of exact McNemar (alpha .05) if observed discordance rates were true
+  b3A vs b3C: n=50 0.08  n=100 0.15  n=200 0.32  n=400 0.63
+  b3A vs b3D: n=50 0.08  n=100 0.13  n=200 0.23  n=400 0.48
+  sft vs b3C: n=50 0.14  n=100 0.37  n=200 0.68  n=400 0.94

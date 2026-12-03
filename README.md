@@ -8,12 +8,12 @@ Small (4B) models score near 0% on SimuHome's workflow-scheduling queries. We tr
 
 | Done | Not run (scripts are in the repo) |
 |---|---|
-| SFT on teacher traces (paper recipe); base and SFT benchmarks (QT4-1/2/3, success and strict) | Arms **B** (partial credit) and **C** (timing-aware) of the controlled comparison |
-| Stage 1: 11 one-factor RL recipes (R0-R10) + the movement pilot R11, dev eval each | Second replicate of the A/B/C comparison |
-| Controlled comparison, **arm A** (outcome-only reward), replicate 1: 3 iterations, dev eval after each | Benchmark (test set) of arm A: **interrupted** (QT4-1 was at 36/50 episodes, QT4-2/3 not started), so no test-set RL number exists yet |
-| Leakage audit, strict-timing audit with a worked example | Stage 3 (stronger on-policy run); second-model study (Gemma3-4B-it: only groundwork) |
+| SFT on teacher traces (paper recipe); base and SFT benchmarks (QT4-1/2/3, success and strict) | Arm **B** (partial credit) of the controlled comparison; Stage 3 arm B (Eq. 1, array task 3) |
+| Stage 1: 11 one-factor RL recipes (R0-R10) + the movement pilot R11, dev eval each | Second replicate of the A/B/C comparison; a second LoRA seed for the Stage 3 arms |
+| Controlled comparison, **arm A** (outcome-only reward): 3 iterations, dev eval after each; benchmark of iteration 1 on QT4-1/2/3 (QT4-2 on Kaggle fp16, QT4-1/3 on Babel) | Second-model study (Gemma3-4B-it: only groundwork) |
+| Leakage audit, strict-timing audit with a worked example; **Stage 3** (A / C / D rewards on one shared QT4-2 rollout pool, benchmarked) | |
 
-**Bottom line so far:** on the 80-episode dev set, arm A beats SFT by 6 successes at iterations 1 and 3 (18/80 vs 12/80), but the intervals overlap, iteration 2 fell back to SFT's level, there is one replicate, and the test set was not reached. RL is *directionally* better than SFT on dev; it is **not established** on the test set.
+**Bottom line:** on the 80-episode dev set, arm A beats SFT by 6 successes at iterations 1 and 3 (18/80 vs 12/80, p = 0.07), but on the benchmark it matches SFT on QT4-1 (12/50) and QT4-3 (0/50), and its 14/50 on QT4-2 are all early loophole passes. In Stage 3, timing-aware rewards leave QT4-2 success unchanged (A 10, C 13, D 13 of 50; all p ≥ 0.34) but make the policy read the triggering appliance and schedule on time more often, including the first two strictly on-time QT4-2 successes (arm C). Details: `results/analysis/FINDINGS.md`.
 
 ## Repository layout
 
@@ -45,7 +45,7 @@ Small (4B) models score near 0% on SimuHome's workflow-scheduling queries. We tr
 | RL update | GRPO-style: group-normalised advantages, PPO clipping, k3 KL to the SFT reference (adapter disabled, estimator clamped), token-level loss | `scripts/build_rl_recipe.py`, `scripts/grpo_train2.py` |
 | Stage 1 | 11 one-factor recipes (R0-R10) from the same SFT checkpoint and rollout pool, dev eval each; R11 is a later pilot of a recipe that moves the policy more | `scripts/pscreen_chain.sh`, `scripts/pilot_move.sh` |
 | Controlled reward comparison | Arms A / B / C (below), same SFT start and seeded LoRA init, same episodes, rollouts and budget, only the reward differs. Trainer recipe: lr 5e-5, 2 epochs, accumulation 2 (120 optimizer steps per iteration), KL early-stop guard on the 5-step median | `scripts/stage2_ab.sh`, `scripts/queue_ab.sh` |
-| Stage 3 | Does a timing-aware reward stop GRPO from learning the QT4-2 loophole? One shared pool of SFT rollouts (8 at T=1.0 on the 24 QT4-2 training episodes in `data/train_q2`) scored as D = early-gated v2 (`REWARD=v2g`), A = outcome only (`bin`), C = v2; one GRPO update per arm from SFT with arm A's recipe; QT4-2 benchmark. Offline motivation: `scripts/loophole_advantage.py` (`results/analysis/loophole_advantage.md`) | `scripts/babel/stage3.sbatch`, `scripts/kaggle/stage3_arm.ipynb` |
+| Stage 3 | Does a timing-aware reward stop GRPO from learning the QT4-2 loophole? One shared pool of SFT rollouts (8 at T=1.0 on the 24 QT4-2 training episodes in `data/train_q2`) scored as D = early-gated v2 (`REWARD=v2g`), A = outcome only (`bin`), C = v2; one GRPO update per arm from SFT with arm A's recipe; QT4-2 benchmark. Offline motivation: `scripts/loophole_advantage.py` (`results/analysis/loophole_advantage.md`) | `scripts/babel/stage3.sbatch`, `scripts/kaggle/stage3_arm.ipynb`; results `results/metrics_pb3{A,C,D}.json`, analysis `scripts/stage3_bench.py`, `scripts/stage3_mechanism.py` (summary in `results/analysis/FINDINGS.md`) |
 | Reporting | Tables, wrong-time examples, auto-publisher | `scripts/summarize_stage.py`, `scripts/wrong_time_examples.py`, `scripts/publish_watch.sh` |
 
 ### Metrics and rewards

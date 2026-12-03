@@ -55,17 +55,17 @@ No Stage-1 recipe and no arm-A iteration differs significantly from SFT at α = 
 | Model | Split | success | format error | no finish | missed device | early | late | right time, wrong action | anchor read |
 |---|---|---|---|---|---|---|---|---|---|
 | base | QT4-1 | 0 | 36 | 4 | 0 | 8 | 0 | 0 | – |
-| base | QT4-2 | 2 | 30 | 4 | 4 | 5 | 0 | 5 | 1/50 |
+| base | QT4-2 | 2 | 30 | 4 | 4 | 5 | 0 | 5 | 15/50 |
 | base | QT4-3 | 0 | 27 | 17 | 1 | 0 | 1 | 0 | 4/50 |
 | SFT | QT4-1 | 12 | 8 | 2 | 2 | 6 | 2 | **18** | – |
-| SFT | QT4-2 | 9 | 5 | 14 | 1 | **19** | 2 | 0 | **1/50** |
-| SFT | QT4-3 | 0 | 19 | 23 | 0 | 8 | 0 | 0 | 1/50 |
+| SFT | QT4-2 | 9 | 5 | 14 | 1 | **19** | 2 | 0 | 19/50 |
+| SFT | QT4-3 | 0 | 19 | 23 | 0 | 8 | 0 | 0 | 8/50 |
 
-(gave up / no schedule are 0–3 everywhere and omitted.)
+(gave up / no schedule are 0–3 everywhere and omitted. Anchor read counts `get_attribute`, `get_all_attributes` or `get_device_structure` on the anchor appliance, `get_room_states` of its room, or `get_home_state`; an earlier version missed `get_device_structure`, which returns the appliance's live countdown, and undercounted reads as 1/50.)
 
 - **Base model:** mostly cannot produce valid tool calls (format errors 27–36 per split).
 - **SFT fixes the format** on QT4-1 (36 → 8). Its dominant QT4-1 failure becomes "right time, wrong action" (18/38 failures): the workflow fires on time but a command, argument name or value is wrong, or the workflow fails silently at execution (the scheduler accepts it and only fails later).
-- **On QT4-2, SFT reads the triggering appliance's state in only 1 of 50 episodes.** It reuses the QT4-1 "N minutes from now" template, so 19 failures fire early, and the 9 successes are early too.
+- **On QT4-2, SFT reads the triggering appliance in 19 of 50 episodes but reasons about its finish time in only 10, and schedules on time in 1.** It mostly reuses the QT4-1 "N minutes from now" template, so 19 failures fire early, and the 9 successes are early too. Reading helps when it happens: SFT's worst-goal error is 17 min with a read and 55 min without. The zero-shot base model, when it manages to schedule at all, is on time in 7 of 14 episodes (SFT: 1 of 31), so SFT on QT4-1 traces made scheduling reliable but taught the wrong timing template (`scripts/stage3_bench.py`).
 - **QT4-3** fails through format errors and no-finish (long coordinated episodes), so timing is rarely even reached.
 
 Figure: `results/analysis/failures_bench.png`.
@@ -136,3 +136,20 @@ What the gap is made of (teacher SFT, QT4-1 benchmark):
 - **Spearman with binary St is a weak metric.** St is binary, and a continuous reward is penalised for spreading its failures, so binary S scores the highest ρ (0.89 on QT4-1) even though it cannot tell loophole from on-time. The AUC column is the clean ordering test.
 - **Signal density.** Binary reward gives a gradient in 88% (QT4-1) and 79% (QT4-2) of SFT-like groups, and in **0%** on QT4-3, where SFT never succeeds. Base-model groups are 0% / 27% / 0%. Eq. 1 and v2 give a nonzero-variance group almost always (≥ 99.9% on QT4-1/2, 65–75% on QT4-3, 82–85% for the base model). On QT4-3, all of that variance comes from partial credit among failures. It is denser, but it is not evidence of a better direction.
 - **Caveats.** The benchmark is decoded greedily, with one rollout per prompt. The bootstrap groups therefore mix prompts, and they estimate how often a group *could* be informative given each split's outcome distribution, not the on-policy within-prompt variance that GRPO sees (the Stage-1 logs report binary 4/15 vs Eq. 1 14/15 informative groups). The `rr` reruns are infrastructure retries and are deduplicated, not extra samples. Dev runs (`pscr_*`, `s2A1dev*`) cannot be rescored, because `data/dev` episode files are not in the repo. n = 50 per split, and there are only 10 on-time and 11 loophole successes in total.
+
+## Stage 3: controlled reward comparison on QT4-2 (Babel, bf16)
+
+One pool of 192 SFT rollouts on the 24 `data/train_q2` episodes, scored as A = `bin`, C = `v2`, D = `v2g` (early-gated); one GRPO update per arm from SFT; QT4-2 benchmark (`scripts/stage3_bench.py`, output `results/analysis/stage3_summary.txt`; mechanism: `scripts/stage3_mechanism.py`).
+
+| Run | S | St | on time (any outcome) | anchor read | read + reasoned | R̄ Eq. 1 |
+|---|---|---|---|---|---|---|
+| SFT | 9 | 0 | 1 | 19 | 10 | .361 |
+| A (`bin`) | 10 | 0 | 3 | 20 | 11 | .392 |
+| C (`v2`) | 13 | **2** | **7** | **35** | 21 | .523 |
+| D (`v2g`) | 13 | 0 | 6 | 26 | **25** | .490 |
+
+- **Success does not separate the rewards** (every pairwise McNemar p ≥ 0.34; power ≈ 0.08 for arm-vs-arm at n = 50; the three arms share only 1 solved episode).
+- **Behaviour does:** C reads the anchor in 35/50 (vs SFT p = 0.0004, vs A p = 0.003) and schedules on time in 7 (vs SFT p = 0.03), with the first two strict QT4-2 successes; D reasons about the finish time in 25/50 and has the smallest timing errors (median −17 min vs −37 for A).
+- **Funnel (pooled):** read + reasoned → on time 22% (16/74); read only 2% (1/46); no read 2% (2/130). After a correct read, errors are arithmetic slips and device-API mistakes (11 on-time-but-failed episodes in C and D).
+- **Mechanism (Babel pool the arms trained on; `results/analysis/stage3_mechanism.txt`):** `bin` and `v2` give a loophole pass ≈ +1 advantage (+0.98, +0.93); `v2g` makes it negative (−0.21). `v2` pays most for reading the anchor (+0.33 vs +0.14), and `v2` and `v2g` both pay for reading *and* reasoning about it (+0.30 vs +0.07 for `bin`). For schedules within 5 min of gold, `v2g` gives +1.52, `v2` +0.55 and `bin` −0.14; `v2g` also rewards scheduled-but-not-early failures (+1.38 vs −0.43 for `bin`), so it teaches "don't be early" more than "succeed", and only 14/24 groups carry signal. Arm D's rise in `get_room_states` calls is not explained by its reward (all three rewards favour the 8 pool rollouts that call it, `v2g` least) and may be seed noise. The Kaggle pool gives the same signs (`stage3_mechanism_kaggle.txt`).
+- Arm A (iteration 1) on Babel: QT4-1 12/50 (strict 9, R̄ .567), QT4-3 0/50 (R̄ .033).

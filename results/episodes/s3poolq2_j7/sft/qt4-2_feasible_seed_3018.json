@@ -1,0 +1,22 @@
+{
+  "seed": 3018,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "sft",
+  "strategy": "react",
+  "config_path": "data/train_q2/qt4-2_feasible_seed_3018.json",
+  "query": "I am folding laundry in the utility room and getting ahead on bedtime prep. 29 minutes before the dishwasher 1 in the kitchen finishes cleaning, power on fan 1 in the kids room and set its speed to 30 percent, plus fully close blinds 1 in the utility room.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 3016,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "sft",
+  "strategy": "react",
+  "config_path": "data/train_q2/qt4-2_feasible_seed_3016.json",
+  "query": "I am folding laundry and getting ready to relax. 12 minutes after the washer 2 in the utility room finishes washing, power on AC 1 in the study room, switch it to cooling, set the fan to 50 percent, plus turn on dimmer light 1 in the bathroom to level 60.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}
