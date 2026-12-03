@@ -1,0 +1,22 @@
+{
+  "seed": 41,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "b3A",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-2_feasible_seed_41.json",
+  "query": "I am folding the kids clothes. 17 minutes after the dryer 1 in the utility room finishes, switch on light 1 in the kids room and power up air purifier 1 in the kids room and set its fan to 80%",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

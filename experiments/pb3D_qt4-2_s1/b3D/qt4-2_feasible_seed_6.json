@@ -1,0 +1,22 @@
+{
+  "seed": 6,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "b3D",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-2_feasible_seed_6.json",
+  "query": "Folding the laundry and getting my desk ready. 6 minutes before the dryer 1 in the utility room finishes, power on light 2 in the office and power on light 1 in the living room",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

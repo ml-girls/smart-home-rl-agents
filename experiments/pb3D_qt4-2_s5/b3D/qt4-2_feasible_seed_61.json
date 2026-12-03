@@ -1,0 +1,22 @@
+{
+  "seed": 61,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "b3D",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-2_feasible_seed_61.json",
+  "query": "Folding laundry now. 30 minutes after the dryer 1 in the utility room finishes turn on dehumidifier 1 in the living room and set its fan to 30%, and set heat pump 1 in the kids room to heating mode",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

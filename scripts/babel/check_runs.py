@@ -11,6 +11,8 @@ assert len(expected) == (50 if mode == 'eval' else 24), f'Unexpected episode cou
 
 def infra(d):
     er = d.get('evaluation_result', {})
+    if er.get('error_type') == 'Context Overflow':
+        return False
     return er.get('error_type') in ('Simulator Unavailable', 'Network Error', 'Fast Forward Failure') or (
         er.get('error_category') == 'infra' and 'explicit finish' not in str(er.get('detail')))
 

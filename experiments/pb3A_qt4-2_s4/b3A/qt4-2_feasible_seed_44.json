@@ -1,0 +1,22 @@
+{
+  "seed": 44,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "b3A",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-2_feasible_seed_44.json",
+  "query": "I am sorting clothes to check delicates and grab a snack. 12 minutes after the washer 1 in the utility room finishes, power on light 1 in the bathroom and power on light 1 in the kitchen.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

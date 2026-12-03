@@ -344,10 +344,24 @@ class Home:
         tool = step.get("tool")
         args = step.get("args", {})
 
-        if tool == "execute_command":
-            exec_result = self._execute_command(**args)
-        elif tool == "write_attribute":
-            exec_result = self._write_attribute(**args)
+        if tool in ("execute_command", "write_attribute"):
+            from inspect import signature
+
+            handler = (
+                self._execute_command
+                if tool == "execute_command"
+                else self._write_attribute
+            )
+            try:
+                signature(handler).bind(**args)
+            except TypeError as e:
+                exec_result = Result.fail(
+                    ErrorCode.VALIDATION_ERROR,
+                    "Invalid workflow arguments",
+                    str(e),
+                )
+            else:
+                exec_result = handler(**args)
         else:
             exec_result = Result.fail(
                 ErrorCode.VALIDATION_ERROR,
