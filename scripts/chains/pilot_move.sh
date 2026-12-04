@@ -7,7 +7,7 @@ log() { echo "[$(date +%T)] $*" >> $L; }
 killv() { pkill -f "[b]in/vllm serve"; sleep 10; }
 
 # stop the running A/B/C queue (arm A replicate 1 started with the low-movement settings) and remove its partial outputs
-pkill -f "bin/bash scripts/[q]ueue_ab"; pkill -f "bin/bash scripts/[s]tage2_ab"; sleep 1
+pkill -f "bin/bash scripts/chains/[q]ueue_ab"; pkill -f "bin/bash scripts/chains/[s]tage2_ab"; sleep 1
 pkill -f "[g]rpo_train2.py"; pkill -f "[s]pecs/run_policy.sh"; pkill -f "[s]imuhome eval-start"; killv
 rm -rf experiments/s2A1* traces/s2A1* ckpt/s2A1* data/s2A1* results/metrics_s2A1* results/s2A1_train_log.jsonl ~/logs/s2A1* 2>/dev/null
 rm -f ~/logs/queue_ab.done ~/logs/move_T0.txt results/pilot_move_log.jsonl
@@ -15,7 +15,7 @@ rm -f ~/logs/queue_ab.done ~/logs/move_T0.txt results/pilot_move_log.jsonl
 TRY="LR=5e-5 BETA=0.02 CLIP_LO=0.2 CLIP_HI=0.2 EPOCHS=2 ACC=2 MAX_SEQ=120 LOSS_NORM=tokens KL_STOP=0.03"
 log "MOVE pilot start (R11): $TRY on data/pscr_r0_base.jsonl"
 env $TRY SEED=0 LOG=results/pilot_move_log.jsonl $PY scripts/grpo_train2.py data/pscr_r0_base.jsonl ckpt/pscr_r11_move $SFT - > ~/logs/pilot_move_train.log 2>&1
-[ -f ckpt/pscr_r11_move/adapter_config.json ] || { log "MOVE pilot TRAIN FAILED; queue keeps the original recipe"; nohup scripts/queue_ab.sh > ~/logs/queue_ab.out 2>&1 < /dev/null & exit 1; }
+[ -f ckpt/pscr_r11_move/adapter_config.json ] || { log "MOVE pilot TRAIN FAILED; queue keeps the original recipe"; nohup scripts/chains/queue_ab.sh > ~/logs/queue_ab.out 2>&1 < /dev/null & exit 1; }
 STATS=$(python3 - <<PY
 import json
 r = [json.loads(l) for l in open("results/pilot_move_log.jsonl")]
@@ -47,4 +47,4 @@ PY
 LR=${LRCHOICE%%|*}
 echo "LR=$LR BETA=0.02 CLIP_LO=0.2 CLIP_HI=0.2 EPOCHS=2 ACC=2 MAX_SEQ=120 LOSS_NORM=tokens KL_STOP=0.03" > ~/logs/move_T0.txt
 log "MOVE gate: $LRCHOICE -> A/B/C recipe: $(cat ~/logs/move_T0.txt)"
-nohup scripts/queue_ab.sh > ~/logs/queue_ab.out 2>&1 < /dev/null &
+nohup scripts/chains/queue_ab.sh > ~/logs/queue_ab.out 2>&1 < /dev/null &

@@ -1,7 +1,7 @@
 """Stage 3 benchmark analysis (QT4-2): per-episode table, then paired tests, timing, the read -> reason -> on-time funnel,
 episode overlap and power.
 
-usage (SimuHome venv, repo root): python scripts/stage3_bench.py [OUT_PREFIX]   (default results/analysis/stage3)
+usage (SimuHome venv, repo root): python scripts/analysis/stage3_bench.py [OUT_PREFIX]   (default results/analysis/stage3)
 Runs: base, sft (psft4t), armA (ps2A1, Kaggle), b3A / b3C / b3D (Stage 3 arms, Babel) under results/episodes.
 Writes <OUT_PREFIX>_episodes.csv and prints every table.
   anchor   : the agent read the goal's anchor appliance (failure_taxonomy.anchor_checked: get_attribute / get_all_attributes /
@@ -14,7 +14,7 @@ from math import comb
 sys.path.insert(0, ".")
 from scripts.reward_v2 import reward_v2
 from scripts.timing_audit import signed_errors, INFRA
-from scripts.failure_taxonomy import anchor_checked, category
+from scripts.analysis.failure_taxonomy import anchor_checked, category
 
 RUNS = {"base": "pbase", "sft": "psft4t", "armA": "ps2A1", "b3A": "pb3A", "b3C": "pb3C", "b3D": "pb3D"}
 REASON = re.compile(r"countdown|remaining|count down|finishes in|will finish|ends? at|end time|finish(?:es)? at|operational ?state|cycle", re.I)

@@ -1,6 +1,6 @@
 """Training dynamics figure: GRPO loss and KL per optimizer step (arm A vs Stage-1 R0) and dev success per iteration.
 
-usage (repo root): python3 scripts/plot_training.py OUT.pdf
+usage (repo root): python3 scripts/analysis/plot_training.py OUT.pdf
 reads results/s2A1_train_log.jsonl, results/pscr_train_log.jsonl, results/metrics_{pscr_sft_dev,s2A1dev1..3}.json
 """
 import json, sys

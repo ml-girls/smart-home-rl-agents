@@ -1,6 +1,6 @@
 """Stage 3 mechanism analysis: which behaviours does each reward's GRPO advantage reinforce on the shared rollout pool?
 
-usage (SimuHome venv, repo root): python scripts/stage3_mechanism.py [POOL_GLOB] [EPDIR] [OUT_CSV]
+usage (SimuHome venv, repo root): python scripts/analysis/stage3_mechanism.py [POOL_GLOB] [EPDIR] [OUT_CSV]
   defaults: Babel's Stage 3 pool "results/episodes/b3poolq2_j*/sft" (the rollouts arms A / C / D trained on), data/train_q2,
   results/analysis/stage3_mechanism.csv. The Kaggle pool (same SFT, episodes and temperature) is "results/episodes/s3poolq2_j*/sft".
 For each trajectory of the pool: behaviour features (S, St, early, anchor read, format error, timing error) and the
@@ -12,7 +12,7 @@ import collections, csv, glob, json, os, statistics as st, sys
 sys.path.insert(0, ".")
 from scripts.reward_v2 import reward_v2
 from scripts.timing_audit import signed_errors, INFRA
-from scripts.failure_taxonomy import anchor_checked, category
+from scripts.analysis.failure_taxonomy import anchor_checked, category
 import re
 REASON = re.compile(r"countdown|remaining|count down|finishes in|will finish|ends? at|end time|finish(?:es)? at|operational ?state|cycle", re.I)  # as in stage3_bench.py
 

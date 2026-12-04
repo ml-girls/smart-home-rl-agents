@@ -1,8 +1,8 @@
 #!/bin/bash
 # Controlled reward comparison (midway feedback): Stage-2 on-policy GRPO from the SAME SFT checkpoint with the SAME budget,
 # differing ONLY in the reward. Copy of stage2_chain.sh with the recipe forced instead of picked by pick_recipe.py.
-# usage: ARM=A scripts/stage2_ab.sh     (A = outcome-only REWARD=bin, B = partial-credit REWARD=eq1, C = timing-aware REWARD=v2)
-#        RSEED=2 ARM=A scripts/stage2_ab.sh   (second replicate: new rollout sampling seeds, same episodes and budget)
+# usage: ARM=A scripts/chains/stage2_ab.sh     (A = outcome-only REWARD=bin, B = partial-credit REWARD=eq1, C = timing-aware REWARD=v2)
+#        RSEED=2 ARM=A scripts/chains/stage2_ab.sh   (second replicate: new rollout sampling seeds, same episodes and budget)
 # Both arms: ITERS iterations x N training episodes x 8 samples, MAX_RECORDS 120 per iteration, same lr/KL/clip,
 # POS_BOOST=0 KAPPA=0 SELECT=random, rollout T=1.0. Per arm: dev eval (80 eps) after each iteration, then the
 # QT4-1/2/3 benchmark of the best dev iteration (tag ps2<ARM><RSEED>) -> results/metrics_ps2<ARM><RSEED>.json.

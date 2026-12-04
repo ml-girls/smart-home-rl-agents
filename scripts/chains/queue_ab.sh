@@ -18,7 +18,7 @@ for rseed in 1 2; do
   for arm in A B C; do
     [ -f ~/logs/s2${arm}${rseed}.done ] && continue
     log "QUEUE: ARM=$arm RSEED=$rseed"
-    ARM=$arm RSEED=$rseed scripts/stage2_ab.sh
+    ARM=$arm RSEED=$rseed scripts/chains/stage2_ab.sh
   done
 done
 killv; log "QUEUE A/B/C DONE"; echo DONE > ~/logs/queue_ab.done

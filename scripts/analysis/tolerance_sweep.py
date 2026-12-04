@@ -1,6 +1,6 @@
 """Strict-success tolerance sweep: St recomputed at several timing tolerances from timing_audit episode CSVs.
 
-usage: python3 scripts/tolerance_sweep.py [results/analysis/bench_timing_episodes.csv ...]
+usage: python3 scripts/analysis/tolerance_sweep.py [results/analysis/bench_timing_episodes.csv ...]
 St_tau = official success (S=1) and every goal has a scheduled workflow whose start is within tau of gold
 (same closest-workflow rule as metrics.St; tau=60 s must reproduce the St column, asserted below).
 """

@@ -15,7 +15,7 @@ devrun() {  # tag model
 }
 
 while [ ! -f ~/logs/pscreen_stage1.done ]; do sleep 120; done
-eval "$($PY scripts/pick_recipe.py)"
+eval "$($PY scripts/chains/pick_recipe.py)"
 log "STAGE2 start: recipe=$NAMES builder='$BENV' trainer='$TENV' temp=$TEMP"
 
 prev=-
