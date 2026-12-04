@@ -2,7 +2,7 @@
 
 Everything we wrote on top of the upstream SimuHome code. Run every command from the repository root; Python modules import each other as `scripts.<module>`.
 
-The files directly in this folder are the core pipeline. They stay at these paths because the cluster jobs in `babel/` and the Kaggle notebooks in `kaggle/` call them by path.
+The pipeline, in the order it runs: `build_sft.py` and `train_seq.py` make the SFT model; `serve_lora.sh` serves a model so the SimuHome agent can run it (launchers in `specs/`); `build_rl_recipe.py` scores a pool of rollouts with a reward and `grpo_train2.py` takes the GRPO update; `metrics.py` scores every benchmark run. The files directly in this folder are that core pipeline. They stay at these paths because the cluster jobs in `babel/` and the Kaggle notebooks in `kaggle/` call them by path.
 
 | File | Role |
 |---|---|
@@ -21,5 +21,5 @@ The files directly in this folder are the core pipeline. They stay at these path
 | [`analysis/`](analysis/) | Offline analyses behind the report's tables and figures |
 | [`chains/`](chains/) | Stage 1 and Stage 2 job chains from the original single-GPU machine |
 | [`specs/`](specs/) | Evaluation and episode-generation launchers and spec templates |
-| [`babel/`](babel/) | Slurm jobs for the Babel cluster (Stage 3 and the Stage 2 benchmark); see its README |
-| `kaggle/` | Kaggle notebooks that ran the Stage 2 QT4-2 benchmark and a Kaggle replica of one Stage 3 model |
+| [`babel/`](babel/) | Slurm jobs for CMU's Babel cluster: environment setup, Stage 3, and the Stage 2 / Stage 3 benchmark runs |
+| [`kaggle/`](kaggle/) | Kaggle notebooks that ran the Stage 2 QT4-2 benchmark and a Kaggle replica of one Stage 3 model |

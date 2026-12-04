@@ -10,7 +10,7 @@ Offline analyses. They read the committed per-episode results (`results/episodes
 | `plot_timing.py` | Timing-error histogram, failure-breakdown figure and the worked-example figure |
 | `plot_stage3.py` | Stage 3 timing figure: signed start error per goal and behaviour counts per model, from `stage3_episodes.csv` |
 | `plot_training.py` | Stage 2 training-curves figure (loss, KL, dev success) from the training logs |
-| `stage3_bench.py` | Stage 3 table, paired tests and read-reason-on-time funnel (`stage3_summary.txt`, `stage3_episodes.csv`) |
+| `stage3_bench.py` | Stage 3 per-episode table (`stage3_episodes.csv`, read by `plot_stage3.py`), paired tests, tolerance sweep and the read / reasoned / on-time funnel (`stage3_summary.txt`) |
 | `stage3_mechanism.py` | GRPO advantage each reward gives each behaviour on the Stage 3 pool (`stage3_mechanism.{txt,csv}`) |
 | `reward_offline.py` | Outcome-only vs partial-credit vs timing-aware rewards on the benchmark episodes (`reward_offline_*`) |
 | `loophole_advantage.py` | Advantage a loophole success would get under each reward (`loophole_advantage.md`) |

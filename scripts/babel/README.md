@@ -1,11 +1,14 @@
 # Babel (Slurm) runs for the final report
 
-Two jobs are left for the report, both on one GPU per task:
+Jobs for the report, each on one GPU per task:
 
 | Job | What it produces | Report use |
 |---|---|---|
 | `stage3.sbatch` | Stage 3 arms D / A / C on QT4-2 (`results/metrics_pb3{D,A,C}.json`) | Stage 3 rows of Table 1 and the Stage 3 paragraph |
 | `eval_armA.sbatch` | Arm A (iteration 1) on QT4-1 and QT4-3 (`results/metrics_armA_babel_{1,3}.json`) | QT4-1 / QT4-3 cells of the GRPO-A row (QT4-2 is already in the repo) |
+| `stage3_transfer.sbatch` | Eval only: the existing Stage 3 adapters A / C / D on QT4-1 and QT4-3 (`results/metrics_pb3{A,C,D}_q{1,3}.json`) | QT4-1 / QT4-3 cells of the Stage 3 rows |
+
+Helpers: `setup.sbatch` (runs `setup_babel.sh`) and `setup_vllm.sbatch` build the environments, `merge_sft.sbatch` merges the SFT adapter into the base model for serving, and `check_runs.py` stops a job if a rollout pool or benchmark is incomplete or only has infrastructure failures.
 
 All jobs run from `~/SimuHome` (a clone of this repo, branch `main`) and keep large files in `/data/user_data/$USER/simuhome`.
 
