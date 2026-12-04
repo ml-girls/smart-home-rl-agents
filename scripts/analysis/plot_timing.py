@@ -1,12 +1,12 @@
 """Figures for the strict-timing analysis (needs matplotlib; no SimuHome imports).
 
 usage:
-  plot_timing.py hist EPISODES_CSV OUT.pdf [--qt qt4-2]
+  plot_timing.py hist EPISODES_CSV OUT.pdf [--qt qt4-2] [--labels base,sft]
       signed timing error of every scheduled goal, one histogram per label (from timing_audit.py)
   plot_timing.py example RESULT_JSON EPISODE_JSON OUT.pdf [--event "dishwasher finishes" --event-offset-min 20]
       timeline of one episode: query time, scheduled start(s), gold time with the +-tolerance check window,
       and optionally the triggering event (gold minus offset)
-  plot_timing.py failures FAILURES_CSV OUT.pdf
+  plot_timing.py failures FAILURES_CSV OUT.pdf [--labels base,sft]
       stacked bars of failure categories per model and split (from failure_taxonomy.py)
 """
 import csv, json, sys
@@ -17,10 +17,14 @@ import matplotlib.pyplot as plt
 F = "%Y-%m-%d %H:%M:%S"
 a = sys.argv[1:]
 opt = lambda k, dflt=None: a[a.index(k) + 1] if k in a else dflt
+NAME = {"base": "zero-shot", "sft": "SFT", "armA": "on-policy GRPO", "b3A": "outcome-only", "b3C": "timing-aware", "b3D": "early-gated"}  # run label -> report name
+QT = {"qt4-1": "time-based", "qt4-2": "event-based", "qt4-3": "coordinated"}  # split -> report name
+KEEP = opt("--labels", "").split(",")  # optional: only these run labels
+keep = lambda r: KEEP == [""] or r["label"] in KEEP
 
 
 def hist(path, out, qt):
-    rows = [r for r in csv.DictReader(open(path)) if r["qt"] == qt]
+    rows = [r for r in csv.DictReader(open(path)) if r["qt"] == qt and keep(r)]
     labels = sorted({r["label"] for r in rows})
     fig, axes = plt.subplots(1, len(labels), figsize=(3.2 * len(labels), 2.6), sharey=True, squeeze=False)
     for ax, lab in zip(axes[0], labels):
@@ -31,9 +35,9 @@ def hist(path, out, qt):
                   [clip(e) for s, e in errs if not s]]
         ax.hist(groups, bins=list(range(-120, 125, 5)), stacked=True, color=["#1b9e77", "#d95f02", "#bbbbbb"],
                 label=["success, on time (St)", "success, >60 s off (loophole)", "failure"])
-        ax.set_title(lab, fontsize=9); ax.set_xlabel("scheduled - gold (min, clipped at ±120)", fontsize=8)
+        ax.set_title(NAME.get(lab, lab), fontsize=9); ax.set_xlabel("scheduled - gold (min, clipped at ±120)", fontsize=8)
     axes[0][0].set_ylabel("goals", fontsize=8); axes[0][-1].legend(fontsize=7)
-    fig.suptitle("Timing error on %s" % qt.upper(), fontsize=10); fig.tight_layout(); fig.savefig(out)
+    fig.suptitle("Timing error, %s episodes" % QT.get(qt, qt), fontsize=10); fig.tight_layout(); fig.savefig(out)
 
 
 def example(res_path, ep_path, out):
@@ -63,7 +67,7 @@ def example(res_path, ep_path, out):
 
 def failures(path, out):
     """stacked bars of failure_taxonomy.py categories, one bar per (label, split)"""
-    rows = list(csv.DictReader(open(path)))
+    rows = [r for r in csv.DictReader(open(path)) if keep(r)]
     cats = ["success", "format_error", "no_finish", "gave_up", "no_schedule", "missed_device", "early", "late", "right_time_wrong_action"]
     cols = ["#1b9e77", "#666666", "#999999", "#cccccc", "#e6ab02", "#7570b3", "#d95f02", "#e7298a", "#66a61e"]
     keys = sorted({(r["qt"], r["label"]) for r in rows})
@@ -71,7 +75,7 @@ def failures(path, out):
     for c, col in zip(cats, cols):
         v = [sum(r["category"] == c for r in rows if (r["qt"], r["label"]) == k) for k in keys]
         ax.bar(range(len(keys)), v, bottom=bottom, color=col, label=c.replace("_", " ")); bottom = [b + x for b, x in zip(bottom, v)]
-    ax.set_xticks(range(len(keys))); ax.set_xticklabels(["%s\n%s" % (l, q.upper()) for q, l in keys], fontsize=7)
+    ax.set_xticks(range(len(keys))); ax.set_xticklabels(["%s\n%s" % (NAME.get(l, l), QT.get(q, q)) for q, l in keys], fontsize=7)
     ax.set_ylabel("episodes", fontsize=8); ax.legend(fontsize=6, bbox_to_anchor=(1.01, 1), loc="upper left")
     fig.tight_layout(); fig.savefig(out)
 

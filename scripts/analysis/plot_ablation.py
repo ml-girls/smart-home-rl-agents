@@ -8,8 +8,8 @@ import csv, sys
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-REWARDS = [("bin", "outcome-only", "#257de0"), ("eq1", "partial credit", "#f47230"), ("v2", "timing-aware", "#00b894")]
-MODELS = [("sft", "SFT", "#9a9a9a"), ("b3A", "outcome-only", "#257de0"), ("b3C", "timing-aware", "#00b894")]
+REWARDS = [("bin", "outcome-only", "#257de0"), ("eq1", "partial credit", "#f47230"), ("v2", "timing-aware", "#00b894"), ("v2g", "early-gated", "#f2a600")]
+MODELS = [("sft", "SFT", "#9a9a9a"), ("b3A", "outcome-only", "#257de0"), ("b3C", "timing-aware", "#00b894"), ("b3D", "early-gated", "#f2a600")]
 pool = list(csv.DictReader(open("results/analysis/stage3_mechanism.csv")))
 eps = list(csv.DictReader(open("results/analysis/stage3_episodes.csv")))
 BEHAV = [("loophole\npass", lambda r: r["S"] == "1" and r["St"] == "0"), ("on-time\nsuccess", lambda r: r["St"] == "1"),
@@ -40,8 +40,8 @@ def adv(key, f):
 
 bars(ax[0], BEHAV, REWARDS, adv)
 ax[0].yaxis.grid(True, color="#e6e6e6", lw=0.5); ax[0].set_axisbelow(True)
-ax[0].axhline(0, color="#666", lw=0.5); ax[0].set_ylim(-0.4, 2.4)
+ax[0].axhline(0, color="#666", lw=0.5); ax[0].set_ylim(-0.4, 3.2)
 ax[0].set_ylabel("mean GRPO advantage"); ax[0].set_title("(a) what each reward reinforces (training pool)")
 bars(ax[1], TEST, MODELS, lambda key, f: sum(f(r) for r in eps if r["label"] == key), "{:d}")
-ax[1].set_ylim(0, 42); ax[1].set_ylabel("episodes (of 50)"); ax[1].set_title("(b) QT4-2 test set, models trained with each reward")
+ax[1].set_ylim(0, 42); ax[1].set_ylabel("episodes (of 50)"); ax[1].set_title("(b) event-based test set, trained models")
 fig.savefig(sys.argv[1]); print("wrote", sys.argv[1])

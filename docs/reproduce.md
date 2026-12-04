@@ -11,7 +11,7 @@ Every table and figure in the final report, the script that produces it and wher
 | Figure 1b, signed timing error on QT4-2 | `scripts/analysis/analyze_all.sh` (`plot_timing.py hist`) | `results/analysis/hist_bench_qt4-2.png` |
 | Figure 2, training curves of on-policy outcome-only GRPO (Stage 2) | `scripts/analysis/plot_training.py OUT.pdf` | figure file given as argument |
 | Figure 3, reward ablations (advantage per behaviour on the shared pool; QT4-2 test outcomes) | `scripts/analysis/stage3_mechanism.py` and `scripts/analysis/stage3_bench.py`, then `scripts/analysis/plot_ablation.py OUT.pdf` | figure file given as argument |
-| Figure 4, reward-ablation timing and behaviour on QT4-2 | `scripts/analysis/stage3_bench.py`, then `scripts/analysis/plot_stage3.py OUT.pdf sft b3A b3C` | `results/analysis/stage3_episodes.csv`, `stage3_summary.txt`, figure file |
+| Figure 4, reward-ablation timing and behaviour on QT4-2 | `scripts/analysis/stage3_bench.py`, then `scripts/analysis/plot_stage3.py OUT.pdf` | `results/analysis/stage3_episodes.csv`, `stage3_summary.txt`, figure file |
 | Table 2, improvements over the baselines | `scripts/analysis/stage3_bench.py` and `scripts/analysis/paired_stats.py` | `results/analysis/stage3_summary.txt` |
 | Appendix, what each reward reinforces (incl. early-gated) | `scripts/analysis/stage3_mechanism.py` | `results/analysis/stage3_mechanism.{txt,csv}` |
 | Appendix, dev results (Stages 1 and 2) | `scripts/metrics.py` per run, tabulated by `scripts/analysis/summarize_stage.py` (both *training machine*) | `results/metrics_pscr_*_dev.json`, `results/metrics_s2A1dev*.json`, `results/RESULTS.md` |

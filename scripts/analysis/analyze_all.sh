@@ -30,6 +30,6 @@ done
 for p in "armA armB" "armA armC" "armB armC" "abA abC" "armA abA" "b3A b3D" "b3A b3C" "b3C b3D" "armA b3A"; do set -- $p
   [[ " ${labels[*]} " == *" $1 "* && " ${labels[*]} " == *" $2 "* ]] && for m in S St; do echo "## $m: $1 vs $2"; $PY scripts/analysis/paired_stats.py $A/bench_timing_episodes.csv $1 $2 --metric $m; done
 done
-$PLOT scripts/analysis/plot_timing.py hist $A/bench_timing_episodes.csv $A/hist_bench_qt4-2.png --qt qt4-2
-$PLOT scripts/analysis/plot_timing.py failures $A/bench_failures_episodes.csv $A/failures_bench.png
+$PLOT scripts/analysis/plot_timing.py hist $A/bench_timing_episodes.csv $A/hist_bench_qt4-2.png --qt qt4-2 --labels base,sft
+$PLOT scripts/analysis/plot_timing.py failures $A/bench_failures_episodes.csv $A/failures_bench.png --labels base,sft
 echo "figures in $A/"

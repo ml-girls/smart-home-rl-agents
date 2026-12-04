@@ -1,4 +1,4 @@
-"""Training dynamics figure: GRPO loss and KL per optimizer step (Stage-2 on-policy GRPO vs Stage-1 R0) and dev success per iteration.
+"""Training dynamics figure: GRPO loss and KL per optimizer step (on-policy outcome-only GRPO vs one small tuning update) and dev success per iteration.
 
 usage (repo root): python3 scripts/analysis/plot_training.py OUT.pdf
 reads results/s2A1_train_log.jsonl, results/pscr_train_log.jsonl, results/metrics_{pscr_sft_dev,s2A1dev1..3}.json
@@ -40,10 +40,10 @@ step = 0
 for k, it in enumerate(its):
     x = [r for r in A if r["data"] == it]
     xs = list(range(step + 1, step + len(x) + 1)); step += len(x)
-    ax[1].plot(xs, [max(r["kl"], 1e-5) for r in x], color="C0", lw=0.8, label="on-policy GRPO (movement recipe)" if k == 0 else None)
-ax[1].plot(range(1, len(R0) + 1), [max(r["kl"], 1e-5) for r in R0], color="C3", lw=1.0, label="one small update (tuning, R0)")
+    ax[1].plot(xs, [max(r["kl"], 1e-5) for r in x], color="C0", lw=0.8, label="on-policy GRPO" if k == 0 else None)
+ax[1].plot(range(1, len(R0) + 1), [max(r["kl"], 1e-5) for r in R0], color="C3", lw=1.0, label="one tuning update")
 ax[1].set_yscale("log"); ax[1].set_title(r"(b) KL$(\pi_\theta\,\|\,\pi_{\mathrm{SFT}})$ per step"); ax[1].set_xlabel("optimizer step")
-ax[1].legend(frameon=False, loc="lower right", fontsize=6)
+ax[1].legend(loc="lower right", fontsize=6, framealpha=0.9, edgecolor="none")
 
 # (c) dev accuracy: S and St out of 80 after each iteration (0 = SFT)
 dev = [json.load(open("results/metrics_%s.json" % t))["qt4-1"] for t in ["pscr_sft_dev", "s2A1dev1", "s2A1dev2", "s2A1dev3"]]
