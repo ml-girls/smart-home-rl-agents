@@ -71,7 +71,7 @@ def failures(path, out):
     cats = ["success", "format_error", "no_finish", "gave_up", "no_schedule", "missed_device", "early", "late", "right_time_wrong_action"]
     cols = ["#1b9e77", "#666666", "#999999", "#cccccc", "#e6ab02", "#7570b3", "#d95f02", "#e7298a", "#66a61e"]
     keys = sorted({(r["qt"], r["label"]) for r in rows})
-    fig, ax = plt.subplots(figsize=(1.0 + 0.55 * len(keys), 3.0)); bottom = [0] * len(keys)
+    fig, ax = plt.subplots(figsize=(1.6 + 0.75 * len(keys), 3.0)); bottom = [0] * len(keys)
     for c, col in zip(cats, cols):
         v = [sum(r["category"] == c for r in rows if (r["qt"], r["label"]) == k) for k in keys]
         ax.bar(range(len(keys)), v, bottom=bottom, color=col, label=c.replace("_", " ")); bottom = [b + x for b, x in zip(bottom, v)]
