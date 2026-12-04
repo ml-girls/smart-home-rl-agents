@@ -1,8 +1,8 @@
 # Analysis findings (unified setup: Qwen3-4B bf16, vLLM, greedy, official evaluator)
 
 Generated 2026-11-19 from Preetika's pushed per-episode results (`results/episodes/`), with
-`scripts/timing_audit.py`, `scripts/failure_taxonomy.py`, `scripts/paired_stats.py`, `scripts/reward_v2.py`, `scripts/plot_timing.py`.
-Runs: `pbase` = zero-shot base model, `psft4t` = teacher-only SFT, benchmark 50 feasible episodes per split.
+`scripts/timing_audit.py`, `scripts/analysis/failure_taxonomy.py`, `scripts/analysis/paired_stats.py`, `scripts/reward_v2.py`, `scripts/analysis/plot_timing.py`.
+Runs: `pbase` = zero-shot base model, `psft4t` = teacher-only SFT, benchmark 50 feasible episodes per split. Reward labels: `bin` = outcome-only, Eq. 1 / `eq1` = partial credit, `v2` = timing-aware, `v2g` = early-gated; "arm A" = the Stage 2 on-policy GRPO run (see `docs/method.md`).
 
 ## 1. Benchmark: success (S) next to strict-timing success (St)
 
@@ -43,12 +43,12 @@ Dev (80 QT4-1 episodes, success only; dev episode files are not in the repo, so 
 | R4 clip-higher | 15 | 1 / 4 | +3.8% [−1.3, +8.7] | 0.38 |
 | R8 positive boost | 16 | 2 / 6 | +5.0% [−1.3, +12.5] | 0.29 |
 | R11 movement pilot | 13 | 1 / 2 | +1.3% | 1.0 |
-| Arm A, iteration 1 | 18 | 1 / 7 | +7.5% [+1.3, +15.0] | **0.070** |
-| Arm A, iteration 2 | 12 | 3 / 3 | 0 | 1.0 |
-| Arm A, iteration 3 | 18 | 4 / 10 | +7.5% [−1.3, +16.3] | 0.18 |
+| Stage 2, iteration 1 | 18 | 1 / 7 | +7.5% [+1.3, +15.0] | **0.070** |
+| Stage 2, iteration 2 | 12 | 3 / 3 | 0 | 1.0 |
+| Stage 2, iteration 3 | 18 | 4 / 10 | +7.5% [−1.3, +16.3] | 0.18 |
 | R1 Eq. 1 vs R0 binary | 13 vs 15 | 4 / 2 | −2.5% | 0.69 |
 
-No Stage-1 recipe and no arm-A iteration differs significantly from SFT at α = 0.05. Arm A iteration 1 is the closest (p = 0.07), and dev also picked that iteration, which biases it upward.
+No Stage-1 recipe and no Stage 2 iteration differs significantly from SFT at α = 0.05. Stage 2 iteration 1 is the closest (p = 0.07), and dev also picked that iteration, which biases it upward.
 
 ## 3. Failure breakdown (benchmark; one category per episode)
 
@@ -65,7 +65,7 @@ No Stage-1 recipe and no arm-A iteration differs significantly from SFT at α = 
 
 - **Base model:** mostly cannot produce valid tool calls (format errors 27–36 per split).
 - **SFT fixes the format** on QT4-1 (36 → 8). Its dominant QT4-1 failure becomes "right time, wrong action" (18/38 failures): the workflow fires on time but a command, argument name or value is wrong, or the workflow fails silently at execution (the scheduler accepts it and only fails later).
-- **On QT4-2, SFT reads the triggering appliance in 19 of 50 episodes but reasons about its finish time in only 10, and schedules on time in 1.** It mostly reuses the QT4-1 "N minutes from now" template, so 19 failures fire early, and the 9 successes are early too. Reading helps when it happens: SFT's worst-goal error is 17 min with a read and 55 min without. The zero-shot base model, when it manages to schedule at all, is on time in 7 of 14 episodes (SFT: 1 of 31), so SFT on QT4-1 traces made scheduling reliable but taught the wrong timing template (`scripts/stage3_bench.py`).
+- **On QT4-2, SFT reads the triggering appliance in 19 of 50 episodes but reasons about its finish time in only 10, and schedules on time in 1.** It mostly reuses the QT4-1 "N minutes from now" template, so 19 failures fire early, and the 9 successes are early too. Reading helps when it happens: SFT's worst-goal error is 17 min with a read and 55 min without. The zero-shot base model, when it manages to schedule at all, is on time in 7 of 14 episodes (SFT: 1 of 31), so SFT on QT4-1 traces made scheduling reliable but taught the wrong timing template (`scripts/analysis/stage3_bench.py`).
 - **QT4-3** fails through format errors and no-finish (long coordinated episodes), so timing is rarely even reached.
 
 Figure: `results/analysis/failures_bench.png`.
@@ -77,7 +77,7 @@ Unsatisfied targets in the 18 right-time-wrong-action episodes, by device type: 
 
 ### 3b. Difficulty breakdown (SFT, benchmark)
 - QT4-1 by number of goals: 1 goal 1/3, 2 goals 1/7, 3 goals 6/26, 4 goals 4/14 (strict 1, 1, 5, 3). No clear trend; failures are dominated by device-API errors, not by sequence length.
-- QT4-1 literal-reading validity (`scripts/validate_qt41.py`): 47 of the 50 benchmark episodes read unambiguously (S 12, St 10); the 3 ambiguous ones are all failures. The benchmark is much cleaner than the generated training episodes (about half ambiguous).
+- QT4-1 literal-reading validity (`scripts/analysis/validate_qt41.py`): 47 of the 50 benchmark episodes read unambiguously (S 12, St 10); the 3 ambiguous ones are all failures. The benchmark is much cleaner than the generated training episodes (about half ambiguous).
 - QT4-2 has one goal per episode, so its failures are about *when* (anchor appliance), not *how many*.
 
 ## 4. Reward v2 vs Eq. 1 on the same benchmark episodes (mean reward per outcome)
@@ -111,11 +111,11 @@ What the gap is made of (teacher SFT, QT4-1 benchmark):
 ## 6. Caveats
 - Single seed per run; 50-episode benchmark and 80-episode dev cannot resolve differences of a few episodes.
 - Dev runs use evaluator stride 50, the benchmark uses stride 1.
-- The arm A benchmark was interrupted, so there is no test-set RL number yet; arms B and C were not run.
+- The Stage 2 model's benchmark results are in section 8 and in `docs/results.md`; a separately trained partial-credit model was not run.
 
 ## 7. Offline reward comparison: binary vs Eq. 1 vs v2 on the benchmark episodes
 
-`scripts/reward_offline.py` (outputs `results/analysis/reward_offline_{episodes.csv,summary.md}`, figure `report_final/figs/reward_offline.pdf`). It scores the existing SFT (teacher-only) benchmark episodes under each reward. No new rollouts. Eq. 1 is the training default (RTIME off, so there is no time term on QT4-2/3). Signal density = share of 10,000 bootstrap groups of G = 8 episodes from the same split whose reward variance is nonzero (sd ≥ 1e-3, the GRPO "informative group" test in `build_rl_recipe.py`).
+`scripts/analysis/reward_offline.py` (outputs `results/analysis/reward_offline_{episodes.csv,summary.md}`, figure `report_final/figs/reward_offline.pdf`). It scores the existing SFT (teacher-only) benchmark episodes under each reward. No new rollouts. Eq. 1 is the training default (RTIME off, so there is no time term on QT4-2/3). Signal density = share of 10,000 bootstrap groups of G = 8 episodes from the same split whose reward variance is nonzero (sd ≥ 1e-3, the GRPO "informative group" test in `build_rl_recipe.py`).
 
 | Split | Reward | Mean | On-time success | Loophole success | Failure | Spearman / AUC vs St | Informative groups |
 |---|---|---|---|---|---|---|---|
@@ -139,17 +139,18 @@ What the gap is made of (teacher SFT, QT4-1 benchmark):
 
 ## Stage 3: controlled reward comparison on QT4-2 (Babel, bf16)
 
-One pool of 192 SFT rollouts on the 24 `data/train_q2` episodes, scored as A = `bin`, C = `v2`, D = `v2g` (early-gated); one GRPO update per arm from SFT; QT4-2 benchmark (`scripts/stage3_bench.py`, output `results/analysis/stage3_summary.txt`; mechanism: `scripts/stage3_mechanism.py`).
+One pool of 192 SFT rollouts on the 24 `data/train_q2` episodes, scored as outcome-only (`bin`), timing-aware (`v2`) and early-gated (`v2g`); one GRPO update per reward from SFT; QT4-2 benchmark (`scripts/analysis/stage3_bench.py`, output `results/analysis/stage3_summary.txt`; mechanism: `scripts/analysis/stage3_mechanism.py`).
 
 | Run | S | St | on time (any outcome) | anchor read | read + reasoned | R̄ Eq. 1 |
 |---|---|---|---|---|---|---|
 | SFT | 9 | 0 | 1 | 19 | 10 | .361 |
-| A (`bin`) | 10 | 0 | 3 | 20 | 11 | .392 |
-| C (`v2`) | 13 | **2** | **7** | **35** | 21 | .523 |
-| D (`v2g`) | 13 | 0 | 6 | 26 | **25** | .490 |
+| outcome-only (`bin`) | 10 | 0 | 3 | 20 | 11 | .392 |
+| timing-aware (`v2`) | 13 | **2** | **7** | **35** | 21 | .523 |
+| early-gated (`v2g`) | 13 | 0 | 6 | 26 | **25** | .490 |
 
-- **Success does not separate the rewards** (every pairwise McNemar p ≥ 0.34; power ≈ 0.08 for arm-vs-arm at n = 50; the three arms share only 1 solved episode).
+- **Success does not separate the rewards** (every pairwise McNemar p ≥ 0.34; power ≈ 0.08 for model-vs-model at n = 50; the three models share only 1 solved episode).
 - **Behaviour does:** C reads the anchor in 35/50 (vs SFT p = 0.0004, vs A p = 0.003) and schedules on time in 7 (vs SFT p = 0.03), with the first two strict QT4-2 successes; D reasons about the finish time in 25/50 and has the smallest timing errors (median −17 min vs −37 for A).
 - **Funnel (pooled):** read + reasoned → on time 22% (16/74); read only 2% (1/46); no read 2% (2/130). After a correct read, errors are arithmetic slips and device-API mistakes (11 on-time-but-failed episodes in C and D).
-- **Mechanism (Babel pool the arms trained on; `results/analysis/stage3_mechanism.txt`):** `bin` and `v2` give a loophole pass ≈ +1 advantage (+0.98, +0.93); `v2g` makes it negative (−0.21). `v2` pays most for reading the anchor (+0.33 vs +0.14), and `v2` and `v2g` both pay for reading *and* reasoning about it (+0.30 vs +0.07 for `bin`). For schedules within 5 min of gold, `v2g` gives +1.52, `v2` +0.55 and `bin` −0.14; `v2g` also rewards scheduled-but-not-early failures (+1.38 vs −0.43 for `bin`), so it teaches "don't be early" more than "succeed", and only 14/24 groups carry signal. Arm D's rise in `get_room_states` calls is not explained by its reward (all three rewards favour the 8 pool rollouts that call it, `v2g` least) and may be seed noise. The Kaggle pool gives the same signs (`stage3_mechanism_kaggle.txt`).
-- Arm A (iteration 1) on Babel: QT4-1 12/50 (strict 9, R̄ .567), QT4-3 0/50 (R̄ .033).
+- **Mechanism (Babel pool the models trained on; `results/analysis/stage3_mechanism.txt`):** `bin` and `v2` give a loophole pass ≈ +1 advantage (+0.98, +0.93); `v2g` makes it negative (−0.21). `v2` pays most for reading the anchor (+0.33 vs +0.14), and `v2` and `v2g` both pay for reading *and* reasoning about it (+0.30 vs +0.07 for `bin`). For schedules within 5 min of gold, `v2g` gives +1.52, `v2` +0.55 and `bin` −0.14; `v2g` also rewards scheduled-but-not-early failures (+1.38 vs −0.43 for `bin`), so it teaches "don't be early" more than "succeed", and only 14/24 groups carry signal. Arm D's rise in `get_room_states` calls is not explained by its reward (all three rewards favour the 8 pool rollouts that call it, `v2g` least) and may be seed noise. The Kaggle pool gives the same signs (`stage3_mechanism_kaggle.txt`).
+- **Partial credit (`eq1`, scored offline on the same pool, never trained):** its advantages correlate with `v2`'s at r = 0.94 and also pay a loophole pass +0.97, but give on-time successes less (+1.33 vs +1.93) and schedules within 5 minutes of the target little (+0.18 vs +0.55): partial credit is the timing-aware reward without its timing incentive (`stage3_mechanism.txt`, column `eq1`).
+- Stage 2 model (iteration 1) on Babel: QT4-1 12/50 (strict 9, R̄ .567), QT4-3 0/50 (R̄ .033).
