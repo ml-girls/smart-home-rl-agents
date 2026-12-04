@@ -56,9 +56,9 @@ Code and result files use development labels (arm A, `b3C`, `v2g`, ...). [docs/m
 
 | Folder | Contents |
 |---|---|
-| [`scripts/`](scripts/) | Everything we wrote: SFT, serving, rewards, the GRPO data builder and trainer, metrics, analyses and cluster jobs |
-| [`src/`](src/) | The SimuHome simulator, agent and evaluators (upstream code with small environment knobs) |
-| [`prompts/`](prompts/) | Upstream SimuHome prompts, unchanged |
+| [`scripts/`](scripts/) | **Our code**: SFT and GRPO training, the rewards, our metrics, the analyses behind the report, and job launchers |
+| [`src/`](src/) | **SimuHome (upstream)**: the simulator, the ReAct agent and the official evaluator, with optional settings and one robustness fix added |
+| [`prompts/`](prompts/) | **SimuHome (upstream)**: the agent and episode-generation prompts, unchanged |
 | [`data/`](data/) | Benchmark episodes, Stage 3 training episodes and records, device documentation |
 | [`results/`](results/) | Metrics and per-episode results of every run, training logs, and analysis outputs |
 | [`docs/`](docs/) | Method, full result tables, and how to reproduce each table and figure of the report |
