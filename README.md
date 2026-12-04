@@ -46,7 +46,7 @@ What we learned:
 - **Outcome-only RL learns the shortcut.** It raises QT4-2 from 9 to 14, and all 14 successes are early. Without the strict metric this would look like transfer.
 - **The reward changes when the agent acts, not how often it succeeds.** The three Stage 3 models do not differ significantly in success (p ≥ 0.34). Their behaviour does differ: the timing-aware model reads the triggering appliance in 35 of 50 episodes, against 20 for outcome-only, and produces the first two strictly on-time QT4-2 successes. The early-gated model cuts the median timing error from 37 to 17 minutes early.
 - **Partial credit would not have helped on QT4-2.** With no timing term on event-based episodes, it pays a loophole success as much as outcome-only does.
-- **What still limits the agent is device commands.** Most remaining failures schedule at the right time but write a wrong or read-only device attribute, and the scheduler accepts the plan without complaint.
+- **Even on-time schedules often fail on device commands.** On QT4-1 the largest failure class for SFT (18 of 38 failures) schedules at the right time but uses a wrong command or value, and 11 of the 13 on-time QT4-2 episodes of the timing-aware and early-gated models still fail because they write a read-only or nonexistent attribute. The scheduler accepts these plans without complaint. On QT4-2 the most common failures are still early schedules and unfinished episodes.
 
 The full numbers and statistical tests are in [results/](results/); the method, the result tables and the report-to-script mapping are in [docs/](docs/).
 
@@ -67,9 +67,9 @@ Code and result files use development labels (arm A, `b3C`, `v2g`, ...). [docs/m
 ## Quickstart
 
 ```bash
-uv sync --locked                             # Python 3.13 environment for the simulator and analyses
-python scripts/analysis/stage3_bench.py      # re-derive the Stage 3 results from the committed per-episode files
-scripts/analysis/analyze_all.sh --no-sync    # timing audit, failure breakdown, paired tests and figures
+uv sync --locked                                          # Python 3.13 environment (.venv) for the simulator and analyses
+uv run python scripts/analysis/stage3_bench.py            # re-derive the Stage 3 results from the committed per-episode files
+PY=".venv/bin/python" scripts/analysis/analyze_all.sh --no-sync   # timing audit, failure breakdown, paired tests and figures
 ```
 
-Run commands from the repository root. The analyses need only committed files. Training and evaluation need a GPU, vLLM, and the LoRA adapters from the GitHub release `outputs-2026-11-18`.
+Run commands from the repository root. The analyses need only committed files. The figures are drawn with `python3` and need matplotlib, which is not part of the locked environment (`pip install matplotlib`). Training and evaluation need a GPU, vLLM, and the LoRA adapters from the GitHub release `outputs-2026-11-18`; see [docs/method.md](docs/method.md).

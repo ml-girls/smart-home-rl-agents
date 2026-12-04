@@ -1,6 +1,6 @@
 # Result tables
 
-All numbers below come from `results/metrics_*.json` and the per-episode results in `results/episodes/`. The analysis behind them (timing audit, failure breakdown, significance tests, Stage 3) is in [../results/analysis/FINDINGS.md](../results/analysis/FINDINGS.md); the auto-generated dev tables are in [../results/RESULTS.md](../results/RESULTS.md).
+All numbers below come from `results/metrics_*.json` and the per-episode results in `results/episodes/`. The analysis behind them (timing audit, failure breakdown, significance tests, Stage 3) is in [../results/analysis/FINDINGS.md](../results/analysis/FINDINGS.md); the auto-generated dev tables are in [../results/RESULTS.md](../results/RESULTS.md) (written during Stages 1 and 2 under the original plan, so its "Stage 3" and "A / B / C, two replicates" wording refers to runs that were later replaced by the Stage 3 described here).
 
 Names follow the report; [method.md](method.md#names-used-in-this-repository) maps them to the labels used in code and file names.
 
@@ -9,11 +9,11 @@ Names follow the report; [method.md](method.md#names-used-in-this-repository) ma
 | Done | Not run (scripts are in the repo) |
 |---|---|
 | SFT on teacher traces (paper recipe); base and SFT benchmarks (QT4-1/2/3, success and strict) | A trained partial-credit model (analysed offline on the Stage 3 pool instead) |
-| Stage 1: 11 one-factor RL recipes (R0-R10) + the movement pilot R11, dev eval each | A second random seed for Stage 2 and for each Stage 3 model |
+| Stage 1: 12 one-factor RL runs (recipes R0-R10, with R3 at two KL weights) + the movement pilot R11, dev eval each | A second random seed for Stage 2 and for each Stage 3 model |
 | **Stage 2**, on-policy GRPO with the outcome-only reward: 3 iterations, dev eval after each; benchmark of iteration 1 on QT4-1/2/3 (QT4-2 on Kaggle fp16, QT4-1/3 on Babel) | Second-model study (Gemma3-4B-it: only groundwork) |
 | Leakage audit, strict-timing audit with a worked example; **Stage 3** (outcome-only, timing-aware and early-gated rewards on one shared QT4-2 rollout pool, benchmarked) | |
 
-**Bottom line:** on the 80-episode dev set, Stage 2 on-policy GRPO beats SFT by 6 successes at iterations 1 and 3 (18/80 vs 12/80, p = 0.07), but on the benchmark it matches SFT on QT4-1 (12/50) and QT4-3 (0/50), and its 14/50 on QT4-2 are all early loophole passes. In Stage 3, timing-aware rewards leave QT4-2 success unchanged (outcome-only 10, timing-aware 13, early-gated 13 of 50; all p ≥ 0.34) but make the policy read the triggering appliance and schedule on time more often, including the first two strictly on-time QT4-2 successes (timing-aware model). Details: `results/analysis/FINDINGS.md`.
+**Bottom line:** on the 80-episode dev set, Stage 2 on-policy GRPO beats SFT by 6 successes at iterations 1 and 3 (18/80 vs 12/80; p = 0.07 at iteration 1 and p = 0.18 at iteration 3), but on the benchmark it matches SFT on QT4-1 (12/50) and QT4-3 (0/50), and its 14/50 on QT4-2 are all early loophole passes. In Stage 3, timing-aware rewards leave QT4-2 success unchanged (outcome-only 10, timing-aware 13, early-gated 13 of 50; all p ≥ 0.34) but make the policy read the triggering appliance and schedule on time more often, including the first two strictly on-time QT4-2 successes (timing-aware model). Details: `results/analysis/FINDINGS.md`.
 
 ## Benchmark
 
@@ -30,9 +30,9 @@ Names follow the report; [method.md](method.md#names-used-in-this-repository) ma
 
 Mean reward (QT4-1 / QT4-2 / QT4-3): base 0.045 / 0.117 / 0.026; SFT 0.557 / 0.361 / 0.047; Stage 2 0.567 / 0.506 / 0.033. Stage 3 mean partial-credit reward on QT4-2: outcome-only 0.392, timing-aware 0.523, early-gated 0.490. Stage 2's QT4-2 run was on Kaggle (fp16), its QT4-1 / QT4-3 runs and all Stage 3 models on Babel (bf16). Stage 3 behaviour (anchor reads, on-time scheduling) and its significance tests are in FINDINGS.md, section "Stage 3".
 
-SimuHome paper, for reference: Gemma3-4B-it 0/2/0% zero-shot and 4/4/0% after SFT; Qwen3-32B SFT 26/20/12%. `main` branch (Qwen3-4B-Instruct SFT): 3/50 (strict 3), 10/50 (strict 5), 0/50.
+SimuHome paper, for reference: Gemma3-4B-it 0/2/0% zero-shot and 4/4/0% after SFT; Qwen3-32B SFT 26/20/12%. Midway pipeline (`midway-legacy` branch, Qwen3-4B-Instruct SFT): 3/50 (strict 3), 10/50 (strict 5), 0/50.
 
-**Why strict matters (QT4-2).** All 9 of our SFT's QT4-2 successes fired 8-89 minutes early (strict 0). Worked example (seed 48): *"27 minutes after the dishwasher 1 in the kitchen finishes, power on AC 1 in the kitchen to cooling and set fan to 70 percent and power on light 1 in the office."* The dishwasher finishes at minute 89, so the gold time is minute 116. The agent scheduled everything for minute 27 (89 minutes early); the benchmark still scored it a success because the devices stay on, and strict success is a fail. More in [results/wrong_time_examples.md](../results/wrong_time_examples.md).
+**Why strict matters (QT4-2).** All 9 of our SFT's QT4-2 successes fired 1.5 to 89 minutes early (strict 0). Worked example (seed 48): *"27 minutes after the dishwasher 1 in the kitchen finishes, power on AC 1 in the kitchen to cooling and set fan to 70 percent and power on light 1 in the office."* The dishwasher finishes at minute 89, so the gold time is minute 116. The agent scheduled everything for minute 27 (89 minutes early); the benchmark still scored it a success because the devices stay on, and strict success is a fail. More in [results/wrong_time_examples.md](../results/wrong_time_examples.md).
 
 **Dev, 80 held-out QT4-1 episodes, one GRPO update per recipe from the SFT checkpoint (Stage 1); SFT = 12/80:**
 
@@ -69,10 +69,10 @@ Single-update gains over SFT are 0 to +4 episodes of 80, within noise (95% inter
 |---|---|
 | `results/` | metrics JSONs per run, `RESULTS.md`, `wrong_time_examples.md`, `leak_audit.txt`, training logs (KL / clip / ratio per step), `pscreen.log` (pipeline log) |
 | `results/analysis/` | strict-timing audit, failure breakdown, McNemar tests and timing-aware vs partial-credit rewards on the benchmarks, Stage 3 behaviour and reward signal (`FINDINGS.md`; scripts `timing_audit.py`, `failure_taxonomy.py`, `paired_stats.py`, `reward_v2.py`, `plot_timing.py`) |
-| `results/episodes/` | per-episode results (scores, tool calls, raw responses) for the base and SFT benchmarks, every Stage 1 dev run, Stage 2 and Stage 3 |
+| `results/episodes/` | per-episode results (scores, tool calls, raw responses) for the base and SFT benchmarks, every Stage 1 and Stage 2 dev run, the Stage 2 QT4-2 benchmark (its QT4-1 / QT4-3 Babel runs are summarised in `results/metrics_armA_babel_{1,3}.json` only; their per-episode files were not committed), and Stage 3 |
 | `results/datasets/` | SFT training data, the RL training datasets of every Stage 1 recipe and of the 3 Stage 2 iterations (Stage 3 records are in `data/b3*.jsonl`) |
 | `results/logs/` | training and queue logs |
-| GitHub release `outputs-2026-11-18` | LoRA adapters: SFT (`sft4b_paper`) and Stage 2 iteration 1 (best by dev). Too large for git (253 MB each). Merge `sft4b_paper` into Qwen3-4B with PEFT `merge_and_unload()` to rebuild the SFT base. |
+| GitHub release `outputs-2026-11-18` | LoRA adapters: SFT (`sft4b_paper`) and Stage 2 iteration 1 (best by dev). Too large for git (about 245 MB each). Merge `sft4b_paper` into Qwen3-4B with PEFT `merge_and_unload()` to rebuild the SFT base. |
 
 Rollout traces (1.4 GB) and all other checkpoints (83 GB) are not committed.
 

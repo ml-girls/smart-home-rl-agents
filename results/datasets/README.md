@@ -1,6 +1,6 @@
 # results/datasets
 
-Training records, one JSON line per agent turn. Each line has the conversation so far (`messages`), the agent's next output (`response`, the part that is trained), the episode's request (`query`) and a weight `adv`: 1.0 for supervised fine-tuning, or the turn's GRPO advantage for reinforcement learning.
+Training records, one JSON line per episode trajectory. Each line holds one episode: `messages` is the conversation up to the agent's last turn (system prompt, request, and every earlier agent turn with its tool result), `response` is that last turn, the episode's request (`query`) and a weight `adv`: 1.0 for supervised fine-tuning, or the trajectory's GRPO advantage for reinforcement learning. Training (`scripts/train_seq.py`, `scripts/grpo_train2.py`) applies the loss to every agent turn of the trajectory, with prompts and tool outputs masked out.
 
 | File | Contents |
 |---|---|

@@ -2,7 +2,7 @@
 
 Per-episode output of every evaluation and rollout run in this project, copied from the simulator's `experiments/` folder. Each episode file contains the request, every step the agent took (its thought, the tool it called, the tool's reply), the workflows it scheduled, and the official evaluation result. Every analysis in `scripts/analysis/` reads from here.
 
-Folder names follow `<tag>_<query type>_s<shard>`: a 50-episode benchmark run is split into 5 shards of 10 episodes, and each shard folder holds a subfolder named after the served model with one `<query type>_feasible_seed_<n>.json` per episode, plus the run's spec and manifest.
+Folder names follow `<tag>_<query type>_s<shard>`: a 50-episode benchmark run is split into 5 shards of 10 episodes. Each shard folder holds a subfolder named after the served model with one `<query type>_feasible_seed_<n>.json` per episode; most also keep the run's spec and manifest (the Stage 3 `pb3*` folders have the episode files only). Folders ending in `_rr1` or `_rr2` are rerun rounds: episodes that hit an infrastructure error (simulator or server failure, not a model error) were run again there.
 
 | Folder prefix | Run |
 |---|---|

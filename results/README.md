@@ -22,7 +22,7 @@ Each file holds, per query type, the number of episodes evaluated, official succ
 | `pb3A`, `pb3C`, `pb3D` | Stage 3 outcome-only, timing-aware and early-gated models on the QT4-2 benchmark | Table 1, Figure 3 |
 | `pscr_sft_dev`, `pscr_basemodel_dev`, `pscr_r*_dev` | Stage 1: SFT, the base model and each recipe R0-R11 on the 80-episode dev set | Appendix dev table |
 | `s2A1dev1`, `s2A1dev2`, `s2A1dev3` | Stage 2 dev success after each iteration | Figure 2c, appendix |
-| `sft4b`, `rl4bi*dev`, `rl4bfinal`, `base_q4b` | Midway-era runs: SFT on expert traces with hand-written device rules (the report's grey "oracle" row) and GRPO on top of it | Oracle row of Table 1 only |
+| `sft4b`, `rl4bi*dev`, `rl4bfinal`, `base_q4b` | Midway-era runs: SFT on expert traces with hand-written device rules (`sft4b`), GRPO on top of it (`rl4b*`) and a zero-shot base run (`base_q4b`) | Only `sft4b`, as the grey oracle row of Table 1 |
 | `lite*`, `s3sft_dev` | Exploratory runs (a light-SFT study and an earlier dev evaluation of SFT); not used in the final report | - |
 
 ## Other files
@@ -32,6 +32,6 @@ Each file holds, per query type, the number of episodes evaluated, official succ
 | `s2A1_train_log.jsonl`, `pscr_train_log.jsonl`, `b3{A,C,D}_train_log.jsonl`, `pilot_move_log.jsonl` | Per-step GRPO statistics (policy loss, KL, clip fraction, entropy, tokens) for Stage 2, Stage 1, Stage 3 and the R11 pilot |
 | `rl_recipe_stats.jsonl` | One line per GRPO dataset built: rollout pool, number of informative groups, pool success rate and the recipe settings |
 | `pscreen.log` | Driver log of the Stage 1 screen |
-| `RESULTS.md`, `wrong_time_examples.md` | Tables generated on the training machine during Stages 1 and 2 (dev results, and examples of successes at the wrong time) |
+| `RESULTS.md`, `wrong_time_examples.md` | Tables generated on the training machine during Stages 1 and 2 (dev results, and examples of successes at the wrong time). `RESULTS.md` uses the original plan's names: its "Stage 3" and "A / B / C" runs are not the Stage 3 of the report |
 | `leak_audit.txt`, `leak_audit_train_q2.txt` | Leakage audit: no query, home or seed shared between SFT, RL, dev, Stage 3 training and benchmark episodes |
 | `valid_dev_seeds.txt`, `valid_train_seeds.txt`, `valid_train_s3.txt`, `valid_subset.json` | QT4-1 seeds whose request, read literally, agrees with the target times, and the scores restricted to them |

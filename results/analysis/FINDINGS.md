@@ -20,7 +20,7 @@ Query: "I am finishing dinner and will sort the plates. 27 minutes after the dis
 - Query issued 17:20; the dishwasher finishes at 18:49; gold time 19:16 (±30 s check window).
 - The agent called `get_rooms`, `get_room_devices`, `get_environment_control_rules`, `get_room_devices`, then scheduled both actions for **17:47** ("27 minutes from now"). It never read the dishwasher's state.
 - The evaluator only checks device state inside 19:16 ± 30 s. The AC and the light were switched on at 17:47 and are still on, so the episode is **scored a success although the actions ran 89 minutes early**.
-- Figure: `results/analysis/example_sft_seed48.png` (report: `report_final/figs/example_sft_seed48.pdf`).
+- Figure: `results/analysis/example_sft_seed48.png`.
 
 ## 2. Significance (exact McNemar, paired on the same episodes; bootstrap 95% CI of the difference)
 
@@ -91,11 +91,11 @@ Unsatisfied targets in the 18 right-time-wrong-action episodes, by device type: 
 | base | QT4-2 | loophole success | 2 | 1.496 | 1.298 |
 
 - Eq. 1 gives a QT4-2 loophole success the full 1.5, the same as a perfect episode. v2 keeps on-time successes at 2.0 and puts loophole successes 0.5–0.7 lower.
-- Limitation: the offline group comparison on a rollout pool (`reward_v2.py groups`) could not be run, because the rollout pools (`ppool*`) were not pushed.
+- The comparison on a real training rollout pool, rather than on benchmark episodes, is in the Stage 3 section below (`scripts/analysis/stage3_mechanism.py`).
 
 ## 5. Oracle upper bound: expert-trace SFT and the gap to teacher SFT
 
-The earlier SFT-expert model (same setup: Qwen3-4B bf16, vLLM, greedy, official scoring; `results/metrics_sft4b.json` on the `preetika` branch) was trained on 398 programmatic trajectories built from the gold annotation of training episodes, using four hand-written device rules: dimmer levels via `MoveToLevel`, freezer/fridge setpoints via `SetTemperature`, TVs `On` before playback, other attributes written directly. The rules were identified by inspecting a model's failures on benchmark QT4-1 seeds 1–50, so this run is **not** a valid test-set result. We keep it only as an oracle upper bound.
+The earlier SFT-expert model (same setup: Qwen3-4B bf16, vLLM, greedy, official scoring; `results/metrics_sft4b.json`) was trained on 398 programmatic trajectories built from the gold annotation of training episodes, using four hand-written device rules: dimmer levels via `MoveToLevel`, freezer/fridge setpoints via `SetTemperature`, TVs `On` before playback, other attributes written directly. The rules were identified by inspecting a model's failures on benchmark QT4-1 seeds 1–50, so this run is **not** a valid test-set result. We keep it only as an oracle upper bound.
 
 | Model | QT4-1 S / St | QT4-2 S / St | QT4-3 S / St |
 |---|---|---|---|
@@ -115,7 +115,7 @@ What the gap is made of (teacher SFT, QT4-1 benchmark):
 
 ## 7. Offline reward comparison: binary vs Eq. 1 vs v2 on the benchmark episodes
 
-`scripts/analysis/reward_offline.py` (outputs `results/analysis/reward_offline_{episodes.csv,summary.md}`, figure `report_final/figs/reward_offline.pdf`). It scores the existing SFT (teacher-only) benchmark episodes under each reward. No new rollouts. Eq. 1 is the training default (RTIME off, so there is no time term on QT4-2/3). Signal density = share of 10,000 bootstrap groups of G = 8 episodes from the same split whose reward variance is nonzero (sd ≥ 1e-3, the GRPO "informative group" test in `build_rl_recipe.py`).
+`scripts/analysis/reward_offline.py` (outputs `results/analysis/reward_offline_{episodes.csv,summary.md}`). It scores the existing SFT (teacher-only) benchmark episodes under each reward. No new rollouts. Eq. 1 is the training default (RTIME off, so there is no time term on QT4-2/3). Signal density = share of 10,000 bootstrap groups of G = 8 episodes from the same split whose reward variance is nonzero (sd ≥ 1e-3, the GRPO "informative group" test in `build_rl_recipe.py`).
 
 | Split | Reward | Mean | On-time success | Loophole success | Failure | Spearman / AUC vs St | Informative groups |
 |---|---|---|---|---|---|---|---|
@@ -149,8 +149,8 @@ One pool of 192 SFT rollouts on the 24 `data/train_q2` episodes, scored as outco
 | early-gated (`v2g`) | 13 | 0 | 6 | 26 | **25** | .490 |
 
 - **Success does not separate the rewards** (every pairwise McNemar p ≥ 0.34; power ≈ 0.08 for model-vs-model at n = 50; the three models share only 1 solved episode).
-- **Behaviour does:** C reads the anchor in 35/50 (vs SFT p = 0.0004, vs A p = 0.003) and schedules on time in 7 (vs SFT p = 0.03), with the first two strict QT4-2 successes; D reasons about the finish time in 25/50 and has the smallest timing errors (median −17 min vs −37 for A).
-- **Funnel (pooled):** read + reasoned → on time 22% (16/74); read only 2% (1/46); no read 2% (2/130). After a correct read, errors are arithmetic slips and device-API mistakes (11 on-time-but-failed episodes in C and D).
-- **Mechanism (Babel pool the models trained on; `results/analysis/stage3_mechanism.txt`):** `bin` and `v2` give a loophole pass ≈ +1 advantage (+0.98, +0.93); `v2g` makes it negative (−0.21). `v2` pays most for reading the anchor (+0.33 vs +0.14), and `v2` and `v2g` both pay for reading *and* reasoning about it (+0.30 vs +0.07 for `bin`). For schedules within 5 min of gold, `v2g` gives +1.52, `v2` +0.55 and `bin` −0.14; `v2g` also rewards scheduled-but-not-early failures (+1.38 vs −0.43 for `bin`), so it teaches "don't be early" more than "succeed", and only 14/24 groups carry signal. Arm D's rise in `get_room_states` calls is not explained by its reward (all three rewards favour the 8 pool rollouts that call it, `v2g` least) and may be seed noise. The Kaggle pool gives the same signs (`stage3_mechanism_kaggle.txt`).
-- **Partial credit (`eq1`, scored offline on the same pool, never trained):** its advantages correlate with `v2`'s at r = 0.94 and also pay a loophole pass +0.97, but give on-time successes less (+1.33 vs +1.93) and schedules within 5 minutes of the target little (+0.18 vs +0.55): partial credit is the timing-aware reward without its timing incentive (`stage3_mechanism.txt`, column `eq1`).
+- **Behaviour does:** the timing-aware model (`b3C`) reads the anchor in 35/50 (vs SFT p = 0.0004, vs outcome-only `b3A` p = 0.003) and schedules on time in 7 (vs SFT p = 0.03), with the first two strict QT4-2 successes; the early-gated model (`b3D`) reasons about the finish time in 25/50 and has the smallest timing errors (median −17 min vs −37 for `b3A`).
+- **Funnel (pooled):** read + reasoned → on time 22% (16/74); read only 2% (1/46); no read 2% (2/130). After a correct read, errors are arithmetic slips and device-API mistakes (11 on-time-but-failed episodes in `b3C` and `b3D`).
+- **Mechanism (Babel pool the models trained on; `results/analysis/stage3_mechanism.txt`):** `bin` and `v2` give a loophole pass ≈ +1 advantage (+0.98, +0.93); `v2g` makes it negative (−0.21). `v2` pays most for reading the anchor (+0.33 vs +0.14), and `v2` and `v2g` both pay for reading *and* reasoning about it (+0.30 vs +0.07 for `bin`). For schedules within 5 min of gold, `v2g` gives +1.52, `v2` +0.55 and `bin` −0.14; `v2g` also rewards scheduled-but-not-early failures (+1.38 vs −0.43 for `bin`), so it teaches "don't be early" more than "succeed", and only 14/24 groups carry signal. The early-gated model's (`b3D`) rise in `get_room_states` calls is not explained by its reward (all three rewards favour the 8 pool rollouts that call it, `v2g` least) and may be seed noise. The Kaggle pool gives the same signs (`stage3_mechanism_kaggle.txt`).
+- **Partial credit (`eq1`, scored offline on the same pool, never trained):** its advantages correlate with `v2`'s at r = 0.94 (0.936, computed from columns `adv_eq1` and `adv_v2` of `stage3_mechanism.csv`; the script itself does not print it) and also pay a loophole pass +0.97, but give on-time successes less (+1.33 vs +1.93) and schedules within 5 minutes of the target little (+0.18 vs +0.55): partial credit is the timing-aware reward without its timing incentive (`stage3_mechanism.txt`, column `eq1`).
 - Stage 2 model (iteration 1) on Babel: QT4-1 12/50 (strict 9, R̄ .567), QT4-3 0/50 (R̄ .033).
