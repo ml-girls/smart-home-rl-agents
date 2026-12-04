@@ -8,6 +8,7 @@ Offline analyses. They read the committed per-episode results (`results/episodes
 | `failure_taxonomy.py` | One failure category per episode, plus the anchor-read flag on QT4-2 (`bench_failures_*`) |
 | `paired_stats.py` | Exact McNemar test and bootstrap CI between two runs on the same episodes |
 | `plot_timing.py` | Timing-error histogram, failure-breakdown figure and the worked-example figure |
+| `plot_stage3.py` | Stage 3 timing figure: signed start error per goal and behaviour counts per model, from `stage3_episodes.csv` |
 | `plot_training.py` | Stage 2 training-curves figure (loss, KL, dev success) from the training logs |
 | `stage3_bench.py` | Stage 3 table, paired tests and read-reason-on-time funnel (`stage3_summary.txt`, `stage3_episodes.csv`) |
 | `stage3_mechanism.py` | GRPO advantage each reward gives each behaviour on the Stage 3 pool (`stage3_mechanism.{txt,csv}`) |

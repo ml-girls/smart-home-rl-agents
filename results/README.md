@@ -8,4 +8,4 @@ Outputs of every run that the report uses. Paths here are read by the analysis s
 - `logs/`, `*_train_log.jsonl`, `pscreen.log`, `rl_recipe_stats.jsonl`: training logs (loss, KL, clip fraction per step) and pipeline logs.
 - `RESULTS.md`, `wrong_time_examples.md`: tables generated on the training machine by `scripts/analysis/summarize_stage.py` and `wrong_time_examples.py`.
 - `leak_audit*.txt`, `valid_*`: leakage audit output and the validated (unambiguous-timing) seed lists.
-- [`analysis/`](analysis/): outputs of `scripts/analysis/`, with the written findings in `analysis/FINDINGS.md`.
+- [`analysis/`](analysis/): outputs of `scripts/analysis/` and the written findings behind every number in the report.

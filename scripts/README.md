@@ -22,4 +22,4 @@ The files directly in this folder are the core pipeline. They stay at these path
 | [`chains/`](chains/) | Stage 1 and Stage 2 job chains from the original single-GPU machine |
 | [`specs/`](specs/) | Evaluation and episode-generation launchers and spec templates |
 | [`babel/`](babel/) | Slurm jobs for the Babel cluster (Stage 3 and the Stage 2 benchmark); see its README |
-| `kaggle/` | Kaggle notebooks for the Stage 2 QT4-2 benchmark (`armAC_bench.ipynb`) and one Stage 3 model (`stage3_arm.ipynb`) |
+| `kaggle/` | Kaggle notebooks that ran the Stage 2 QT4-2 benchmark and a Kaggle replica of one Stage 3 model |

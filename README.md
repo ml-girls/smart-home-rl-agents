@@ -1,61 +1,75 @@
-# Smart-home RL agents: GRPO + LoRA on SimuHome (10-617 course project)
+# Teaching a small smart-home agent *when* to act: GRPO + LoRA on SimuHome
 
-Small (4B) language-model agents score near 0% on the workflow-scheduling queries of the SimuHome smart-home benchmark. We fine-tune Qwen3-4B with LoRA in three steps (zero-shot, then SFT on verified teacher traces, then GRPO with simulator rewards) and ask whether RL helps beyond SFT and whether the reward design matters. Training uses QT4-1 (time-based scheduling); QT4-2 (event-triggered) and QT4-3 (coordinated) test transfer. Stage 1 screens 11 one-factor GRPO recipes (plus one pilot) on dev, Stage 2 runs on-policy GRPO with an outcome-only reward (1 for success, 0 otherwise), and Stage 3 compares three rewards on QT4-2 with everything else held fixed: outcome-only, timing-aware (pays on-time successes more than early ones) and early-gated (pays nothing for an early schedule). Because SimuHome only checks device state in a +-30 s window, an action that fires far too early can still pass, so we report official success (S) and strict on-time success (St) side by side.
+10-617 Intermediate Deep Learning course project (Carnegie Mellon University, Fall 2026) by Shikha Bhat and Preetika Verma.
 
-## Headline results (benchmark, 50 episodes per split, success / strict)
+## The problem
+
+A voice assistant that runs on a home hub instead of in the cloud keeps household data private, but it has to fit in a few billion parameters. Models that small handle immediate commands well and fail at **scheduling**: "twenty minutes after the dishwasher finishes, turn on the dining-room light" requires reading when the dishwasher will finish, adding twenty minutes, and registering a workflow for that moment. On the [SimuHome](https://openreview.net/forum?id=LCS1WsGvha) (ICLR 2026) benchmark, 4B-parameter models solve almost none of these episodes. We asked whether reinforcement learning with the simulator as the reward source can teach a small model to schedule, and which reward it should use.
+
+We use three SimuHome scheduling types, 50 test episodes each:
+
+- **QT4-1, time-based** ("in 20 minutes"): the type we train on.
+- **QT4-2, event-based** ("20 minutes after the dishwasher finishes"): the agent must read the appliance's remaining run time.
+- **QT4-3, coordinated**: several devices whose times depend on each other.
+
+## What we did
+
+1. **Baseline.** Ran Qwen3-4B zero-shot inside SimuHome's unmodified ReAct agent. It solves 0, 2 and 0 of 50 episodes, mostly because it cannot produce valid tool calls.
+2. **Supervised fine-tuning (SFT).** Had a large teacher model (gpt-oss-120b) run the same agent on generated QT4-1 episodes, kept only the 122 runs the simulator scored as successes, and trained a LoRA adapter on them.
+3. **Found a loophole in the official evaluator.** SimuHome checks each device only in a ±30 s window around the target time, so an action that sets a lasting state (a light left on) passes even if it fires an hour early. We added **strict success**: a success in which every action starts within 60 s of its target. Every result in this project is reported both ways.
+4. **Stage 1: GRPO recipe screen.** Twelve one-factor variations of GRPO (reward, normalisation, KL weight, clipping, group selection, exploration, update size, RL without SFT) applied as one update to the SFT model and compared on a validation set.
+5. **Stage 2: on-policy GRPO** with an outcome-only reward (1 for success, 0 otherwise) for three iterations, using the update size from Stage 1 that actually moved the model.
+6. **Stage 3: controlled reward comparison on QT4-2.** One shared pool of SFT rollouts, scored three ways, one model trained per reward from the same starting point and random seed, so only the reward differs:
+   - **outcome-only** (the control);
+   - **timing-aware**: on-time successes score above early ("loophole") successes, which score above failures;
+   - **early-gated**: anything scheduled more than 60 s early scores 0.
+
+   We also scored the pool with our midway **partial-credit** reward without training on it, to see what it would have reinforced.
+7. **Analysis.** Timing audit of every scheduled action, failure breakdown, paired significance tests, detection of whether the agent read the triggering appliance, and the GRPO advantage each reward gives each behaviour.
+
+## Results
+
+Benchmark test set, 50 episodes per type, shown as official successes / strict successes:
 
 | Model | QT4-1 | QT4-2 | QT4-3 |
 |---|---|---|---|
 | Qwen3-4B zero-shot | 0 / 0 | 2 / 0 | 0 / 0 |
-| SFT (122 teacher traces) | 12 / 10 | 9 / 0 | 0 / 0 |
-| Stage 2: on-policy GRPO, outcome-only reward | 12 / 9 | 14 / 0 | 0 / 0 |
-| Stage 3: outcome-only reward | | 10 / 0 | |
-| Stage 3: timing-aware reward | | 13 / **2** | |
-| Stage 3: early-gated reward | | 13 / 0 | |
+| SFT (122 teacher demonstrations) | 12 / 10 | 9 / 0 | 0 / 0 |
+| Stage 2: on-policy GRPO, outcome-only | 12 / 9 | 14 / 0 | 0 / 0 |
+| Stage 3: outcome-only | not run | 10 / 0 | not run |
+| Stage 3: timing-aware | not run | 13 / **2** | not run |
+| Stage 3: early-gated | not run | 13 / 0 | not run |
 
-GRPO with an outcome-only reward matches SFT on QT4-1 and QT4-3, and all of its extra QT4-2 successes fire early. In Stage 3, timing-aware rewards do not change QT4-2 success significantly (all pairwise McNemar p >= 0.34), but they change behaviour: the timing-aware model reads the triggering appliance in 35/50 episodes (SFT 19, outcome-only 20) and produces the first two strictly on-time QT4-2 successes. Full numbers and tests: [results/analysis/FINDINGS.md](results/analysis/FINDINGS.md); method details: [docs/method.md](docs/method.md); all result tables: [docs/results.md](docs/results.md).
+What we learned:
 
-Code and result files still use the development labels (arm A, `b3C`, `v2g`, ...); [docs/method.md](docs/method.md#names-used-in-this-repository) maps them to these names.
+- **SFT works on the trained type, and its apparent transfer is the loophole.** SFT lifts QT4-1 from 0 to 12 (p < 0.001). Its 9 QT4-2 successes all fired between 1.5 and 89 minutes early: the model learned "N minutes from now" and applies it even when the request says "after the dishwasher finishes".
+- **Outcome-only RL learns the shortcut.** It raises QT4-2 from 9 to 14, and all 14 successes are early. Without the strict metric this would look like transfer.
+- **The reward changes when the agent acts, not how often it succeeds.** The three Stage 3 models do not differ significantly in success (p ≥ 0.34). Their behaviour does differ: the timing-aware model reads the triggering appliance in 35 of 50 episodes, against 20 for outcome-only, and produces the first two strictly on-time QT4-2 successes. The early-gated model cuts the median timing error from 37 to 17 minutes early.
+- **Partial credit would not have helped on QT4-2.** With no timing term on event-based episodes, it pays a loophole success as much as outcome-only does.
+- **What still limits the agent is device commands.** Most remaining failures schedule at the right time but write a wrong or read-only device attribute, and the scheduler accepts the plan without complaint.
 
-## Repository map
+The full numbers and statistical tests are in [results/](results/); the method, the result tables and the report-to-script mapping are in [docs/](docs/).
 
-| Folder | What is in it |
+Code and result files use development labels (arm A, `b3C`, `v2g`, ...). [docs/method.md](docs/method.md#names-used-in-this-repository) maps them to the names used here.
+
+## Repository layout
+
+| Folder | Contents |
 |---|---|
-| [`scripts/`](scripts/) | Our pipeline: SFT, serving, GRPO data builder and trainer, rewards, metrics |
-| [`scripts/analysis/`](scripts/analysis/) | Offline analyses that produce every table and figure in the report |
-| [`scripts/chains/`](scripts/chains/) | Job chains that ran Stage 1 and Stage 2 on the original single-GPU machine (kept for provenance) |
-| [`scripts/specs/`](scripts/specs/) | Launchers for SimuHome evaluation and episode generation, plus spec templates |
-| [`scripts/babel/`](scripts/babel/), [`scripts/kaggle/`](scripts/kaggle/) | Cluster (Slurm) jobs and Kaggle notebooks that ran Stage 3 and the Stage 2 test-set evaluation |
-| [`src/`](src/), [`prompts/`](prompts/) | The SimuHome simulator, evaluator, agents and prompts (upstream code, small env-knob patches) |
-| [`data/`](data/) | Benchmark episodes, Stage 3 training episodes and datasets, Matter cluster docs and their vector index |
-| [`results/`](results/) | Metrics per run, per-episode results, training data and logs, and the analysis outputs |
-| [`docs/`](docs/) | Longer write-ups: method, data rules, full result tables, reproduction commands |
+| [`scripts/`](scripts/) | Everything we wrote: SFT, serving, rewards, the GRPO data builder and trainer, metrics, analyses and cluster jobs |
+| [`src/`](src/) | The SimuHome simulator, agent and evaluators (upstream code with small environment knobs) |
+| [`prompts/`](prompts/) | Upstream SimuHome prompts, unchanged |
+| [`data/`](data/) | Benchmark episodes, Stage 3 training episodes and records, device documentation |
+| [`results/`](results/) | Metrics and per-episode results of every run, training logs, and analysis outputs |
+| [`docs/`](docs/) | Method, full result tables, and how to reproduce each table and figure of the report |
 | [`reports/`](reports/) | Submitted course reports |
 
 ## Quickstart
 
 ```bash
-uv sync --locked                       # Python 3.13 environment for the simulator and analysis scripts
-python scripts/analysis/stage3_bench.py      # re-derive the Stage 3 table from the committed per-episode results
-python scripts/analysis/stage3_mechanism.py  # GRPO advantages each reward assigns on the Stage 3 rollout pool
-scripts/analysis/analyze_all.sh --no-sync    # timing audit, failure breakdown, paired tests and figures for every benchmark run
+uv sync --locked                             # Python 3.13 environment for the simulator and analyses
+python scripts/analysis/stage3_bench.py      # re-derive the Stage 3 results from the committed per-episode files
+scripts/analysis/analyze_all.sh --no-sync    # timing audit, failure breakdown, paired tests and figures
 ```
 
-All commands run from the repository root. The analyses need only the committed files; training and evaluation need a GPU, vLLM and the LoRA adapters from the GitHub release `outputs-2026-11-18` (see [docs/method.md](docs/method.md) and [scripts/babel/README.md](scripts/babel/README.md)).
-
-## Reproduce the report
-
-| Report item | Script | Output |
-|---|---|---|
-| Table 1, main benchmark (S, St, mean reward, McNemar) | `scripts/metrics.py`, `scripts/analysis/analyze_all.sh` | `results/metrics_*.json`, `results/analysis/bench_timing_*` |
-| Figure 1a, worked loophole example | `scripts/analysis/plot_timing.py example` | `results/analysis/example_sft_seed48.png` |
-| Figure 1b, signed timing error on QT4-2 | `scripts/analysis/analyze_all.sh` (`plot_timing.py hist`) | `results/analysis/hist_bench_qt4-2.png` |
-| Figure 2, Stage 2 training curves | `scripts/analysis/plot_training.py OUT.pdf` | figure file given as argument |
-| Table 2, Stage 3 behaviour on QT4-2 | `scripts/analysis/stage3_bench.py` | `results/analysis/stage3_summary.txt`, `stage3_episodes.csv` |
-| Stage 3 mechanism (advantage per behaviour) | `scripts/analysis/stage3_mechanism.py` | `results/analysis/stage3_mechanism.{txt,csv}` |
-| Appendix, dev results (Stages 1 and 2) | `scripts/metrics.py` per run, tabulated by `scripts/analysis/summarize_stage.py` | `results/metrics_pscr_*_dev.json`, `results/metrics_s2A1dev*.json`, `results/RESULTS.md` |
-| Appendix, failure breakdown figure | `scripts/analysis/analyze_all.sh` (`failure_taxonomy.py`) | `results/analysis/failures_bench.png`, `bench_failures_*` |
-| Appendix, mean reward per outcome | `scripts/analysis/reward_offline.py` | `results/analysis/reward_offline_*` |
-| Appendix, strict-success tolerance sweep | `scripts/analysis/tolerance_sweep.py` | printed table |
-| Loophole advantage per reward (offline motivation for Stage 3) | `scripts/analysis/loophole_advantage.py` | `results/analysis/loophole_advantage.md` |
-| Leakage audit | `scripts/analysis/leak_audit.py` | `results/leak_audit*.txt` |
+Run commands from the repository root. The analyses need only committed files. Training and evaluation need a GPU, vLLM, and the LoRA adapters from the GitHub release `outputs-2026-11-18`.
