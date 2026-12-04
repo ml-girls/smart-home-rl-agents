@@ -1,4 +1,4 @@
-"""Training dynamics figure: GRPO loss and KL per optimizer step (arm A vs Stage-1 R0) and dev success per iteration.
+"""Training dynamics figure: GRPO loss and KL per optimizer step (Stage-2 on-policy GRPO vs Stage-1 R0) and dev success per iteration.
 
 usage (repo root): python3 scripts/analysis/plot_training.py OUT.pdf
 reads results/s2A1_train_log.jsonl, results/pscr_train_log.jsonl, results/metrics_{pscr_sft_dev,s2A1dev1..3}.json
@@ -27,7 +27,7 @@ for k, it in enumerate(its):
     x = [r for r in A if r["data"] == it]
     xs = list(range(step + 1, step + len(x) + 1))
     ax[0].plot(xs, [r["pg"] + BETA * r["kl"] for r in x], color="C0", alpha=0.18, lw=0.6)
-    ax[0].plot(xs, smooth([r["pg"] + BETA * r["kl"] for r in x]), color="C0", lw=1.1, label="arm A (9-step mean)" if k == 0 else None)
+    ax[0].plot(xs, smooth([r["pg"] + BETA * r["kl"] for r in x]), color="C0", lw=1.1, label="on-policy GRPO (9-step mean)" if k == 0 else None)
     step += len(x); bounds.append(step)
 for b in bounds[:-1]:
     for a in ax[:2]: a.axvline(b + 0.5, color="0.6", lw=0.5, ls=":")
@@ -35,12 +35,12 @@ ax[0].axhline(0, color="0.4", lw=0.4)
 ax[0].set_title("(a) GRPO loss per step"); ax[0].set_xlabel("optimizer step (iterations 1-3)")
 ax[0].legend(frameon=False, loc="lower right", fontsize=6)
 
-# (b) KL to the SFT reference (log scale): arm A vs the Stage-1 recipe (R0)
+# (b) KL to the SFT reference (log scale): on-policy GRPO vs the Stage-1 recipe (R0)
 step = 0
 for k, it in enumerate(its):
     x = [r for r in A if r["data"] == it]
     xs = list(range(step + 1, step + len(x) + 1)); step += len(x)
-    ax[1].plot(xs, [max(r["kl"], 1e-5) for r in x], color="C0", lw=0.8, label="arm A (movement recipe)" if k == 0 else None)
+    ax[1].plot(xs, [max(r["kl"], 1e-5) for r in x], color="C0", lw=0.8, label="on-policy GRPO (movement recipe)" if k == 0 else None)
 ax[1].plot(range(1, len(R0) + 1), [max(r["kl"], 1e-5) for r in R0], color="C3", lw=1.0, label="Stage 1, R0")
 ax[1].set_yscale("log"); ax[1].set_title(r"(b) KL$(\pi_\theta\,\|\,\pi_{\mathrm{SFT}})$ per step"); ax[1].set_xlabel("optimizer step")
 ax[1].legend(frameon=False, loc="lower right", fontsize=6)
@@ -54,7 +54,7 @@ ax[2].plot(xi, [100 * d["S"] / n for d in dev], marker="o", ms=3, color="C0", la
 ax[2].plot(xi, [100 * d["St"] / n for d in dev], marker="s", ms=3, color="C2", label=r"strict $S_t$")
 ax[2].set_xticks(list(xi)); ax[2].set_xticklabels(["SFT", "1", "2", "3"])
 ax[2].set_ylim(0, 40); ax[2].set_ylabel("% of 80 dev episodes"); ax[2].set_xlabel("after iteration")
-ax[2].set_title("(c) dev success, arm A"); ax[2].legend(frameon=False, loc="upper left", fontsize=6)
+ax[2].set_title("(c) dev success, on-policy GRPO"); ax[2].legend(frameon=False, loc="upper left", fontsize=6)
 
 fig.savefig(sys.argv[1]); print("wrote", sys.argv[1])
 for it in its:
