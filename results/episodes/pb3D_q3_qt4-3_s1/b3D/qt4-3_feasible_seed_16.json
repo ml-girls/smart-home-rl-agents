@@ -1,0 +1,22 @@
+{
+  "seed": 16,
+  "query_type": "qt4-3",
+  "case": "feasible",
+  "model": "b3D",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-3_feasible_seed_16.json",
+  "query": "I have to finish a costume tonight so get this load going now but pause it when the dryer is done. Start washer 1 in the utility room on Heavy mode now and pause washer 1 in the utility room when dryer 1 in the utility room finishes.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

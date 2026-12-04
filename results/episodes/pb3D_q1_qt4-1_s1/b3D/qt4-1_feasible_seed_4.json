@@ -1,0 +1,22 @@
+{
+  "seed": 4,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "b3D",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_4.json",
+  "query": "Quick thing while I am finishing my shower, lower kitchen freezer 1 to minus 16.0 degrees Celsius 9 minutes from now and 7 minutes after the previous action lower it to minus 21.0 degrees Celsius because I am bringing out homemade popsicles to soften a bit before refreezing. Also while I am still drying off, switch on bathroom dimmer light 1 to power on level 60 28 minutes from now and 17 minutes after the previous action set it to power on level 40 so I have bright light for dressing and a softer light for winding down.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 11,
+  "query_type": "qt4-3",
+  "case": "feasible",
+  "model": "b3A",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-3_feasible_seed_11.json",
+  "query": "Running out the door for a weekend hike so I need the sleeping bag drying now. Start dryer 1 in the utility room now on Max dryness level and pause dryer 1 in the utility room when washer 1 in the utility room finishes",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

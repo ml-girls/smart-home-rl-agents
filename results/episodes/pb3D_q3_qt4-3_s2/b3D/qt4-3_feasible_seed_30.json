@@ -1,0 +1,22 @@
+{
+  "seed": 30,
+  "query_type": "qt4-3",
+  "case": "feasible",
+  "model": "b3D",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-3_feasible_seed_30.json",
+  "query": "I have a quick video call and need to keep things simple. Get dryer 1 in the utility room going now on Normal dryness level and pause dryer 1 in the utility room when dryer 2 in the utility room finishes",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

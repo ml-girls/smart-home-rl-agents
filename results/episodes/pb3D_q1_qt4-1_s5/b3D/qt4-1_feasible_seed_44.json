@@ -1,0 +1,22 @@
+{
+  "seed": 44,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "b3D",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_44.json",
+  "query": "I am over by the washer juggling a pile of towels, so quick favor. Switch on AC 1 in kitchen 17 minutes from now and put it in cooling with the fan at 50 percent and increase its fan to 70 percent 12 minutes after the previous action. Also flip on light 1 in kitchen 27 minutes from now because I will be carrying a basket through and want the counters well lit",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

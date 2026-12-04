@@ -1,0 +1,22 @@
+{
+  "seed": 20,
+  "query_type": "qt4-3",
+  "case": "feasible",
+  "model": "b3A",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-3_feasible_seed_20.json",
+  "query": "I'm about to jump on a call and need to grab warm towels the minute the dryer dings, so start and run dishwasher 1 in the kitchen now and get it going, and when dryer 1 in the utility room finishes pause dishwasher 1 in the kitchen",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

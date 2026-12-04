@@ -1,0 +1,22 @@
+{
+  "seed": 11,
+  "query_type": "qt4-3",
+  "case": "feasible",
+  "model": "b3C",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-3_feasible_seed_11.json",
+  "query": "Running out the door for a weekend hike so I need the sleeping bag drying now. Start dryer 1 in the utility room now on Max dryness level and pause dryer 1 in the utility room when washer 1 in the utility room finishes",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

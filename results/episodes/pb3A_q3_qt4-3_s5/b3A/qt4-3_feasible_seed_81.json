@@ -1,0 +1,22 @@
+{
+  "seed": 81,
+  "query_type": "qt4-3",
+  "case": "feasible",
+  "model": "b3A",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-3_feasible_seed_81.json",
+  "query": "Quick thing I'm putting a yoga mat down in the office after laundry. Wait for washer 1 in the utility room to finish and after 5 minutes start robot vacuum 1 in the office and set it to Running state",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

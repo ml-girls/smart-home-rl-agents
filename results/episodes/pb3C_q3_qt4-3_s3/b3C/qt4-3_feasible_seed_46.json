@@ -1,0 +1,22 @@
+{
+  "seed": 46,
+  "query_type": "qt4-3",
+  "case": "feasible",
+  "model": "b3C",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-3_feasible_seed_46.json",
+  "query": "Quick heads up I have guests arriving so I want plates and towels ready together. Start dryer 1 in the bathroom at the right time, set it to Running state and Normal dryness level. Time it so dishwasher 1 in the kitchen and dryer 1 in the bathroom finish at the same time, with dryer 1 Stopped state.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

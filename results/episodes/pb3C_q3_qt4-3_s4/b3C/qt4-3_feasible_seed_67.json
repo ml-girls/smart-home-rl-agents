@@ -1,0 +1,22 @@
+{
+  "seed": 67,
+  "query_type": "qt4-3",
+  "case": "feasible",
+  "model": "b3C",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-3_feasible_seed_67.json",
+  "query": "Babysitter's coming and I want the whites ready to hang without juggling two machines, so start and run washer 1 in the bathroom in Whites mode now and pause washer 1 in the bathroom when washer 1 in the utility room finishes",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

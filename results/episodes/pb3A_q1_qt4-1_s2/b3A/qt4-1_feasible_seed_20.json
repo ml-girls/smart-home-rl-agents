@@ -1,0 +1,22 @@
+{
+  "seed": 20,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "b3A",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_20.json",
+  "query": "Finishing up at the kitchen counter and juggling plates, set dimmer light 1 in the living room to power on and level 60 at 15 minutes from now and bump it to power on and level 100 at 23 minutes after the previous action. Also the dining room feels a bit muggy from cooking so switch on dehumidifier 1 in the dining room to power on and fan 60% at 26 minutes from now and nudge it to power on and fan 40% at 25 minutes after the previous action.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

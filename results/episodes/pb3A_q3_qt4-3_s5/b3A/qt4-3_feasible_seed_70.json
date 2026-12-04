@@ -1,0 +1,22 @@
+{
+  "seed": 70,
+  "query_type": "qt4-3",
+  "case": "feasible",
+  "model": "b3A",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-3_feasible_seed_70.json",
+  "query": "I'm about to film a quick cooking reel and need the kitchen quiet when the laundry ends so the counter's free; start and run dishwasher 1 in the kitchen now and pause dishwasher 1 in the kitchen when washer 1 in the utility room finishes",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 23,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "b3D",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_23.json",
+  "query": "Rinsing my face and getting things ready for my call in the study. Lower the study room blinds 1 to 35.0% closed 5 minutes from now because the sun is glaring on the desk. At 18 minutes from now, switch the bathroom heat pump 2 to heating mode so it is warm while I towel off. Then 23 minutes after lowering the study room blinds 1, move study room blinds 1 to 5.0% closed to finish darkening the study.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Context Overflow",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: LLM context window exceeded: Error code: 400 - {'error': {'message': \"This model's maximum context length is 16384 tokens. However, your prompt contains at least 16385 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=16385)\", 'type': 'BadRequestError', 'param': 'input_tokens', 'code': 400}} | This model's maximum context length is 16384 tokens. However, your prompt contains at least 16385 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=16385)"
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

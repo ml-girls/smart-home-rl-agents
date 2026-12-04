@@ -1,0 +1,22 @@
+{
+  "seed": 48,
+  "query_type": "qt4-3",
+  "case": "feasible",
+  "model": "b3D",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-3_feasible_seed_48.json",
+  "query": "Wrapping up a quiet work call and I want arrivals not to hear anything. Start robot vacuum 1 in the office at the right time and set robot vacuum 1 in the office to Running state. Time it so dishwasher 1 in the kitchen and robot vacuum 1 in the office finish at the same time with robot vacuum 1 Stopped state.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

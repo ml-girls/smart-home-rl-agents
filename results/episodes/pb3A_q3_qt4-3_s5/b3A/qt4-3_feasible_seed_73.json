@@ -1,0 +1,22 @@
+{
+  "seed": 73,
+  "query_type": "qt4-3",
+  "case": "feasible",
+  "model": "b3A",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-3_feasible_seed_73.json",
+  "query": "Running late and juggling a laundry basket, so please line things up for me. Wait for dishwasher 1 in the kitchen to finish. After 14 minutes, start washer 1 in the utility room and set it to Running state and Quick Normal mode.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

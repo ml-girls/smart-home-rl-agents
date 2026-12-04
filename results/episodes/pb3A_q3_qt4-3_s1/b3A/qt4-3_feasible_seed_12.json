@@ -1,0 +1,22 @@
+{
+  "seed": 12,
+  "query_type": "qt4-3",
+  "case": "feasible",
+  "model": "b3A",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-3_feasible_seed_12.json",
+  "query": "Trying to catch golden hour for photos so the outfit needs to be dry now, but I want to pause it when the other load finishes so I can swap in the heavy blanket. Start dryer 1 in the utility room at Normal dryness level now and pause dryer 1 in the utility room when dryer 1 in the bathroom finishes.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

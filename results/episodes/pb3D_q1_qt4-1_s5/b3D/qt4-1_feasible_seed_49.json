@@ -1,0 +1,22 @@
+{
+  "seed": 49,
+  "query_type": "qt4-1",
+  "case": "feasible",
+  "model": "b3D",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-1_feasible_seed_49.json",
+  "query": "Making cold brew and getting ready for a short call. I am sitting on the couch so tune the house. Power up AC 1 in the living room 8 minutes from now set to cooling and fan 60%. Also set refrigerator 1 in the kitchen to temp 1.0°C 22 minutes from now and 21 minutes after the previous action raise it to temp 5.0°C so the brew chills fast and the fridge returns to safe temps.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

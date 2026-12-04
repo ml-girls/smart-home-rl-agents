@@ -1,0 +1,22 @@
+{
+  "seed": 2,
+  "query_type": "qt4-3",
+  "case": "feasible",
+  "model": "b3D",
+  "strategy": "react",
+  "config_path": "data/benchmark/qt4-3_feasible_seed_2.json",
+  "query": "Kids are doing a paint craft and I need the kitchen free to rinse stuff, so start washer 1 in the bathroom on Heavy mode now and pause it when dishwasher 1 in the kitchen finishes",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}
