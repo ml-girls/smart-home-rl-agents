@@ -1,7 +1,7 @@
 """Stage 3 timing figure: signed start error of every scheduled goal on the QT4-2 test set, per model,
 with episode counts (read anchor, read + reasoned, on time) at the right.
 
-usage (repo root): python3 scripts/analysis/plot_stage3.py OUT.pdf
+usage (repo root): python3 scripts/analysis/plot_stage3.py OUT.pdf [LABEL ...]   (optional: plot only these runs, e.g. sft b3A b3C)
 reads results/analysis/stage3_episodes.csv (written by scripts/analysis/stage3_bench.py)
 """
 import csv, random, statistics as st, sys
@@ -9,6 +9,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 MODELS = [("sft", "SFT"), ("b3A", "outcome-only"), ("b3C", "timing-aware"), ("b3D", "early-gated")]
+MODELS = [m for m in MODELS if m[0] in sys.argv[2:]] or MODELS
 rows = list(csv.DictReader(open("results/analysis/stage3_episodes.csv")))
 rng = random.Random(0)
 COLS = (50, 63, 76)  # x positions of the per-model episode counts (right of the plot)

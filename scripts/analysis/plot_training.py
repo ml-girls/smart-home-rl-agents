@@ -41,7 +41,7 @@ for k, it in enumerate(its):
     x = [r for r in A if r["data"] == it]
     xs = list(range(step + 1, step + len(x) + 1)); step += len(x)
     ax[1].plot(xs, [max(r["kl"], 1e-5) for r in x], color="C0", lw=0.8, label="on-policy GRPO (movement recipe)" if k == 0 else None)
-ax[1].plot(range(1, len(R0) + 1), [max(r["kl"], 1e-5) for r in R0], color="C3", lw=1.0, label="Stage 1, R0")
+ax[1].plot(range(1, len(R0) + 1), [max(r["kl"], 1e-5) for r in R0], color="C3", lw=1.0, label="one small update (tuning, R0)")
 ax[1].set_yscale("log"); ax[1].set_title(r"(b) KL$(\pi_\theta\,\|\,\pi_{\mathrm{SFT}})$ per step"); ax[1].set_xlabel("optimizer step")
 ax[1].legend(frameon=False, loc="lower right", fontsize=6)
 
