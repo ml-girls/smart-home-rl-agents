@@ -1,0 +1,22 @@
+{
+  "seed": 4032,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "sft",
+  "strategy": "react",
+  "config_path": "data/test_q2_fresh/qt4-2_feasible_seed_4032.json",
+  "query": "I am clearing the kitchen counters and planning office work and quiet time. 29 minutes before the dryer 1 in the utility room finishes drying, power on the air purifier 1 in the office with fan at 60 percent and power on the AC 1 in the living room with cooling and fan at 80 percent.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

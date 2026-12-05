@@ -1,0 +1,22 @@
+{
+  "seed": 4036,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "b3C",
+  "strategy": "react",
+  "config_path": "data/test_q2_fresh/qt4-2_feasible_seed_4036.json",
+  "query": "I am planning a quiet evening and getting the house ready. 16 minutes after the dryer 1 in the utility room finishes drying, power on light 1 in the bathroom and also set blinds 1 in the living room to 80.0 percent closed.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 4023,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "b3A",
+  "strategy": "react",
+  "config_path": "data/test_q2_fresh/qt4-2_feasible_seed_4023.json",
+  "query": "I am prepping the bathroom for a shower and some quiet wind down time. 23 minutes before the dishwasher 2 in the kitchen finishes cleaning, power on the air purifier 1 in the bathroom and set its fan to 30 percent, plus switch on the light 1 in the bathroom.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 4040,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "b3A",
+  "strategy": "react",
+  "config_path": "data/test_q2_fresh/qt4-2_feasible_seed_4040.json",
+  "query": "I am putting away cleaning supplies and getting the house ready for the evening. 22 minutes after the dryer 1 in the utility room finishes drying, power on the dehumidifier 1 in the utility room and set its fan to 80 percent plus switch on light 2 in the living room.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

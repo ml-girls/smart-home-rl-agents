@@ -1,0 +1,22 @@
+{
+  "seed": 4022,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "b3D",
+  "strategy": "react",
+  "config_path": "data/test_q2_fresh/qt4-2_feasible_seed_4022.json",
+  "query": "I am sorting clean clothes and getting ready to relax. 11 minutes after the washer 1 in the utility room finishes washing, power on dimmer light 1 in the living room and set its level to 40, also power on dehumidifier 1 in the study room and set its fan to 70 percent.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

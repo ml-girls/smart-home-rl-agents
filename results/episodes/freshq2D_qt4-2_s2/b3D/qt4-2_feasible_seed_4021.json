@@ -1,0 +1,22 @@
+{
+  "seed": 4021,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "b3D",
+  "strategy": "react",
+  "config_path": "data/test_q2_fresh/qt4-2_feasible_seed_4021.json",
+  "query": "I am picking out clothes for tomorrow and getting the house ready for bed. 5 minutes before the dryer 1 in the utility room finishes drying, open blinds 1 in the bedroom fully and also power on air purifier 2 in the bathroom with fan at 40 percent.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

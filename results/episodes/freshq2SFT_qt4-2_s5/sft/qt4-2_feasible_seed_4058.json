@@ -1,0 +1,22 @@
+{
+  "seed": 4058,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "sft",
+  "strategy": "react",
+  "config_path": "data/test_q2_fresh/qt4-2_feasible_seed_4058.json",
+  "query": "I am settling in for a movie night and getting the living room cozy. 10 minutes before the dryer 1 in the utility room finishes drying, switch heat pump 1 in the living room to heating mode and close blinds 1 in the living room fully.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

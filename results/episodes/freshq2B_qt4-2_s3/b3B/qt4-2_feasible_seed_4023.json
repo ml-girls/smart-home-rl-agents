@@ -1,0 +1,22 @@
+{
+  "seed": 4023,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "b3B",
+  "strategy": "react",
+  "config_path": "data/test_q2_fresh/qt4-2_feasible_seed_4023.json",
+  "query": "I am prepping the bathroom for a shower and some quiet wind down time. 23 minutes before the dishwasher 2 in the kitchen finishes cleaning, power on the air purifier 1 in the bathroom and set its fan to 30 percent, plus switch on the light 1 in the bathroom.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

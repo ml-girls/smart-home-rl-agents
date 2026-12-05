@@ -1,0 +1,22 @@
+{
+  "seed": 4050,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "b3D",
+  "strategy": "react",
+  "config_path": "data/test_q2_fresh/qt4-2_feasible_seed_4050.json",
+  "query": "I am getting dinner going and both the kitchen and bathroom could use fresher air. 17 minutes before the dishwasher 1 in the kitchen finishes cleaning, power on humidifier 1 in the kitchen and set its fan to 30 percent, also power on air purifier 1 in the bathroom and set its fan to 50 percent.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

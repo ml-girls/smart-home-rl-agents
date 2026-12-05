@@ -1,0 +1,22 @@
+{
+  "seed": 4006,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "b3A",
+  "strategy": "react",
+  "config_path": "data/test_q2_fresh/qt4-2_feasible_seed_4006.json",
+  "query": "I am planning a movie and a warm shower. 26 minutes before the dryer 1 in the utility room finishes drying, power on AC 1 in the living room, switch it to cooling, set the fan to 80 percent, and turn on light 2 in the bathroom.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

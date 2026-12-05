@@ -1,0 +1,22 @@
+{
+  "seed": 4055,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "b3A",
+  "strategy": "react",
+  "config_path": "data/test_q2_fresh/qt4-2_feasible_seed_4055.json",
+  "query": "I am sorting laundry and getting the house settled for the night. 9 minutes before the washer 1 in the bathroom finishes washing, power on light 1 in the utility room and power on dimmer light 1 in the bedroom and set it to level 90.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": 0,
+    "error_type": "Model Output Format Error",
+    "error_category": "model",
+    "attempted": true,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: reached 3 consecutive failures (invalid structured output)."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 4048,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "b3D",
+  "strategy": "react",
+  "config_path": "data/test_q2_fresh/qt4-2_feasible_seed_4048.json",
+  "query": "I am sorting laundry and getting my desk ready for some work. 23 minutes before the dryer 1 in the utility room finishes drying, power on dimmer light 1 in the utility room and set it to level 40 plus switch heat pump 1 in the office to heating mode.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}

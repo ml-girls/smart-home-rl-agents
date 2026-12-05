@@ -1,0 +1,22 @@
+{
+  "seed": 4039,
+  "query_type": "qt4-2",
+  "case": "feasible",
+  "model": "b3A",
+  "strategy": "react",
+  "config_path": "data/test_q2_fresh/qt4-2_feasible_seed_4039.json",
+  "query": "I am getting dinner ready and the table needs to be set. 30 minutes before the washer 1 in the bathroom finishes washing, set refrigerator 1 in the kitchen to 5.0 degrees Celsius and power on light 1 in the dining room.",
+  "duration": 0.0,
+  "evaluation_result": {
+    "score": -1,
+    "error_type": "Evaluation Runtime Error",
+    "error_category": "infra",
+    "attempted": false,
+    "required_actions": [],
+    "judge": [],
+    "detail": "Episode failed: explicit finish action is required."
+  },
+  "tools_invoked": [],
+  "steps": [],
+  "trace_type": "react"
+}
